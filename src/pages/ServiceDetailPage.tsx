@@ -5,8 +5,10 @@ import { allServices, workProjects } from '../data/siteContent'
 import { serviceDetails } from '../data/serviceDetails'
 import { blogPosts } from '../data/blog'
 import { routes } from '../lib/routes'
+import { inlineLinkTargets } from '../lib/inlineLinks'
 import { trackEvent } from '../lib/analytics'
 import FaqList from '../components/FaqList'
+import RichText from '../components/RichText'
 import NotFoundPage from './NotFoundPage'
 
 export default function ServiceDetailPage() {
@@ -21,7 +23,11 @@ export default function ServiceDetailPage() {
   if (!service || !detail) return <NotFoundPage />
 
   const relatedProjects = workProjects.filter((project) => project.relatedServiceIds?.includes(service.id))
-  const relatedPosts = blogPosts.filter((post) => post.relatedServiceIds.includes(service.id)).slice(0, 4)
+  // Articles already linked in the running text are not listed a second time.
+  const linkedInline = inlineLinkTargets(detail.sections.flatMap((section) => [...(section.paragraphs ?? []), ...(section.items ?? [])]))
+  const relatedPosts = blogPosts
+    .filter((post) => post.relatedServiceIds.includes(service.id) && !linkedInline.has(routes.post(post.slug)))
+    .slice(0, 4)
   const relatedServices = detail.relatedIds
     .map((id) => allServices.find((entry) => entry.id === id))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
@@ -52,14 +58,14 @@ export default function ServiceDetailPage() {
               <div key={section.heading} className="border-t border-brand-light/15 pt-8">
                 <h2 className="font-display font-semibold text-3xl md:text-4xl leading-tight">{section.heading}</h2>
                 {section.paragraphs?.map((paragraph) => (
-                  <p key={paragraph} className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-light/75">{paragraph}</p>
+                  <p key={paragraph} className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-light/75"><RichText text={paragraph} /></p>
                 ))}
                 {section.items && (
                   <ul className="mt-6 space-y-3">
                     {section.items.map((item) => (
                       <li key={item} className="flex gap-3 text-lg leading-relaxed text-brand-light/75">
                         <span className="text-brand-primary" aria-hidden="true">↳</span>
-                        <span>{item}</span>
+                        <span><RichText text={item} /></span>
                       </li>
                     ))}
                   </ul>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import Footer from '../sections/Footer'
 import { services, solutions } from '../data/siteContent'
+import { industries } from '../data/industries'
 import { routes } from '../lib/routes'
 
 export default function ServicesIndexPage() {
@@ -38,7 +39,7 @@ export default function ServicesIndexPage() {
           </div>
         </section>
 
-        <section className="px-6 md:px-10 pb-32" aria-labelledby="solutions">
+        <section className="px-6 md:px-10 pb-24" aria-labelledby="solutions">
           <h2 id="solutions" className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60 mb-6">Schwerpunkte</h2>
           <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             {solutions.map((solution) => (
@@ -49,6 +50,26 @@ export default function ServicesIndexPage() {
                 <p className="mt-4 max-w-xl text-brand-light/70 leading-relaxed">{solution.description}</p>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="px-6 md:px-10 pb-32" aria-labelledby="industries-region">
+          <h2 id="industries-region" className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60 mb-6">Branchen & Region</h2>
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+            {industries.map((industry) => (
+              <article key={industry.slug} className="group border-t border-brand-light/15 py-8">
+                <h3 className="font-display font-semibold text-2xl md:text-4xl leading-tight transition-colors duration-300 group-hover:text-brand-primary">
+                  <Link to={routes.industry(industry.slug)}>{industry.linkText}</Link>
+                </h3>
+                <p className="mt-4 max-w-xl text-brand-light/70 leading-relaxed">Website, Online-Terminbuchung und Preisrechner für Kosmetik-, Beauty- und Ästhetikstudios – mit Praxisbeispielen von Skinbloom Aesthetics.</p>
+              </article>
+            ))}
+            <article className="group border-t border-brand-light/15 py-8">
+              <h3 className="font-display font-semibold text-2xl md:text-4xl leading-tight transition-colors duration-300 group-hover:text-brand-primary">
+                <Link to={routes.region}>Leistungsgebiet Wuppertal, Düsseldorf & NRW</Link>
+              </h3>
+              <p className="mt-4 max-w-xl text-brand-light/70 leading-relaxed">Von wo aus wir arbeiten, welche Regionen wir betreuen und wie die Zusammenarbeit remote und vor Ort abläuft.</p>
+            </article>
           </div>
         </section>
       </main>

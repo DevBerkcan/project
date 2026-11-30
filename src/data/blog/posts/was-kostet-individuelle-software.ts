@@ -12,6 +12,7 @@ const post: BlogPost = {
   metaDescription:
     'Was kostet individuelle Software? Welche Faktoren den Preis bestimmen – Umfang, Rollen, Schnittstellen, Betrieb – und wie Sie die Kosten gezielt steuern.',
   datePublished: '2026-11-27',
+  dateModified: '2026-11-30',
   relatedServiceIds: ['software', 'webapp', 'operations'],
   relatedProjectSlugs: ['daily-gourmet', 'emma-solution'],
   body: [
@@ -35,7 +36,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'Beispiele aus der Praxis' },
     {
       type: 'paragraph',
-      text: 'Für Daily Gourmet verbindet eine Catering-Software Speiseplanung, Bestellungen, Produktion, Einkauf und Auslieferung in einem System. Der Aufwand ergibt sich hier vor allem aus der Zahl der verbundenen Abläufe. Bei Emma Solution kamen zur Web-Anwendung eine Backend-API und eine Android-App hinzu – jede zusätzliche Plattform erweitert den Umfang.',
+      text: 'Für Daily Gourmet verbindet eine [Catering-Software](/projekte/daily-gourmet) Speiseplanung, Bestellungen, Produktion, Einkauf und Auslieferung in einem System. Der Aufwand ergibt sich hier vor allem aus der Zahl der verbundenen Abläufe. Bei [Emma Solution](/projekte/emma-solution) kamen zur Web-Anwendung eine Backend-API und eine Android-App hinzu – jede zusätzliche Plattform erweitert den Umfang.',
     },
     { type: 'heading', text: 'So steuern Sie die Kosten' },
     {
@@ -51,9 +52,8 @@ const post: BlogPost = {
     { type: 'heading', text: 'Wie Sie zu einer belastbaren Einschätzung kommen' },
     {
       type: 'paragraph',
-      text: 'Eine verlässliche Kostenschätzung setzt voraus, dass der Ablauf verstanden ist. Deshalb beginnt jedes Projekt bei uns mit einem kostenlosen Erstgespräch und einer kurzen Analyse. Auf dieser Grundlage erhalten Sie eine Einschätzung zu Vorgehen, Umfang und Aufwand, die auf Ihrem konkreten Vorhaben beruht.',
+      text: 'Eine verlässliche Kostenschätzung setzt voraus, dass der Ablauf verstanden ist. Deshalb beginnt jedes Projekt bei uns mit einem kostenlosen Erstgespräch und einer kurzen Analyse. Auf dieser Grundlage erhalten Sie eine Einschätzung zu Vorgehen, Umfang und Aufwand, die auf Ihrem konkreten Vorhaben beruht. Welche Probleme wir lösen und wie ein Projekt von der Analyse bis zum Betrieb abläuft, zeigt unsere Seite zur [individuellen Softwareentwicklung aus Wuppertal](/leistungen/individuelle-softwareentwicklung).',
     },
-    { type: 'link', text: 'Individuelle Softwareentwicklung bei Gentle Group Studios', to: '/leistungen/individuelle-softwareentwicklung' },
   ],
 }
 

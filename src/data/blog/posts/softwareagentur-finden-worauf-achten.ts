@@ -10,6 +10,7 @@ const post: BlogPost = {
   metaDescription:
     'Softwareagentur finden in Wuppertal, Düsseldorf oder NRW: 8 Fragen zu Referenzen, Vorgehen, Code-Eigentum, Betrieb und Kosten, die Sie vorab klären.',
   datePublished: '2026-11-27',
+  dateModified: '2026-11-30',
   relatedServiceIds: ['software', 'webapp', 'web'],
   relatedProjectSlugs: ['daily-gourmet', 'emma-solution'],
   body: [
@@ -50,7 +51,7 @@ const post: BlogPost = {
     { type: 'heading', text: '7. Wie entstehen die Kosten?' },
     {
       type: 'paragraph',
-      text: 'Seriöse Schätzungen beruhen auf Umfang, Rollen, Schnittstellen und Plattformen. Lassen Sie sich erklären, welche Annahmen hinter einer Zahl stehen und welche Positionen variabel sind.',
+      text: 'Seriöse Schätzungen beruhen auf Umfang, Rollen, Schnittstellen und Plattformen. Lassen Sie sich erklären, welche Annahmen hinter einer Zahl stehen und welche Positionen variabel sind. Welche Faktoren den Preis bestimmen, erklärt unser Artikel [Was kostet individuelle Software?](/blog/was-kostet-individuelle-software)',
     },
     { type: 'heading', text: '8. Passt die Zusammenarbeit?' },
     {
@@ -60,7 +61,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'So beantworten wir diese Fragen' },
     {
       type: 'paragraph',
-      text: 'Gentle Group Studios hat seinen Sitz in Wuppertal und arbeitet für Unternehmen in Wuppertal, Düsseldorf und ganz NRW. Jedes Projekt beginnt mit einem kostenlosen Erstgespräch und einer Analyse, wir entwickeln in Etappen mit sichtbaren Zwischenständen und bleiben nach dem Launch für Betrieb und Weiterentwicklung ansprechbar. Fallstudien mit Ausgangslage, Lösung und Ergebnis finden Sie in unseren Referenzen.',
+      text: 'Gentle Group Studios hat seinen Sitz in Wuppertal und arbeitet für Unternehmen in Wuppertal, Düsseldorf und ganz NRW. Jedes Projekt beginnt mit einem kostenlosen Erstgespräch und einer Analyse, wir entwickeln in Etappen mit sichtbaren Zwischenständen und bleiben nach dem Launch für Betrieb und Weiterentwicklung ansprechbar. Wie das im Detail aussieht, beschreibt unsere Seite zur [individuellen Softwareentwicklung in Wuppertal und NRW](/leistungen/individuelle-softwareentwicklung). Fallstudien mit Ausgangslage, Lösung und Ergebnis finden Sie in unseren Referenzen.',
     },
     { type: 'link', text: 'Referenzen von Gentle Group Studios ansehen', to: '/projekte' },
   ],

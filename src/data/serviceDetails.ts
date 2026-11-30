@@ -25,38 +25,58 @@ export interface ServiceDetail {
 
 export const serviceDetails: Record<string, ServiceDetail> = {
   software: {
-    seoTitle: 'Softwareentwicklung Wuppertal & NRW | Gentle Group Studios',
+    seoTitle: 'Individuelle Software aus Wuppertal für NRW | Gentle Group Studios',
     metaDescription:
-      'Software entwickeln lassen, die zu Ihren Abläufen passt: Portale, Dashboards, APIs und Business-Software für Unternehmen in Wuppertal, Düsseldorf und NRW.',
+      'Softwareagentur aus Wuppertal: individuelle Software, Portale und Schnittstellen für Unternehmen in NRW. Mit Analyse, Etappen und Betrieb.',
     eyebrow: 'Leistung 01 — Softwareentwicklung',
-    h1: 'Individuelle Softwareentwicklung aus Wuppertal',
+    h1: 'Softwareagentur aus Wuppertal für individuelle Softwareentwicklung',
     lead:
-      'Wenn Standardsoftware Ihre Abläufe nur mit Umwegen abbildet, entwickeln wir eine Lösung, die genau zu Ihrem Unternehmen passt — von der ersten Analyse über die Umsetzung bis zum laufenden Betrieb. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Wenn wichtige Abläufe über Excel-Listen, E-Mails und mehrere Programme laufen oder Standardsoftware Ihren Prozess nur mit Umwegen abbildet, entwickeln wir eine Software, die genau zu Ihrem Unternehmen passt. Als Softwareagentur aus Wuppertal begleiten wir Unternehmen in Wuppertal, Düsseldorf und ganz NRW von der ersten Analyse über die Umsetzung bis zum laufenden Betrieb – remote und bei Bedarf vor Ort.',
     sections: [
       {
-        heading: 'Wann sich individuelle Software lohnt',
+        heading: 'Welche Probleme individuelle Software löst',
         items: [
-          'Wichtige Abläufe laufen über Excel-Listen, E-Mails und mehrere Werkzeuge, die nicht miteinander sprechen.',
-          'Standardsoftware deckt nur einen Teil Ihres Prozesses ab und muss mit manueller Arbeit ergänzt werden.',
-          'Kunden, Partner oder Mitarbeitende brauchen einen eigenen, auf ihre Rolle zugeschnittenen Zugang.',
-          'Ihr Geschäftsmodell ist selbst digital und braucht eine Software, die Sie besitzen und weiterentwickeln können.',
+          'Daten werden mehrfach erfasst: Dieselben Informationen wandern von Hand aus E-Mails in Tabellen und von dort in weitere Programme.',
+          'Der aktuelle Stand fehlt: Ob ein Auftrag, eine Bestellung oder ein Termin erledigt ist, steckt in verschiedenen Werkzeugen und Köpfen.',
+          'Standardsoftware passt nur halb: Ein Teil des Prozesses läuft im Programm, der Rest in Zusatzlisten und Workarounds.',
+          'Kunden, Partner oder Fahrer brauchen Zugriff: Sie sollen Daten selbst einsehen oder eingeben – aber nur das, was ihre Rolle betrifft.',
+          'Systeme sprechen nicht miteinander: Buchhaltung, Shop, CRM oder Microsoft 365 tauschen keine Daten aus.',
         ],
       },
       {
-        heading: 'Was wir für Sie entwickeln',
+        heading: 'Wofür Sie uns anfragen können',
         items: [
-          'Business-Software und interne Verwaltungssysteme',
+          'Business-Software und interne Verwaltungssysteme, die Ihre Abläufe abbilden',
           'Kunden- und Partnerportale mit Rollen und Rechten',
           'Dashboards, die relevante Daten an einem Ort zusammenführen',
           'Schnittstellen (APIs) und Integrationen zu bestehenden Systemen',
-          'Skalierbare Backend- und Datenbankarchitekturen',
+          'Die Ablösung gewachsener Excel- oder Access-Lösungen durch eine wartbare Anwendung',
+          'Betrieb und Weiterentwicklung Ihrer Software nach dem Launch',
         ],
       },
       {
-        heading: 'Wie ein Softwareprojekt bei uns abläuft',
+        heading: 'Aus der Praxis: Catering-Software für Daily Gourmet',
         paragraphs: [
-          'Am Anfang steht nicht die Technik, sondern Ihr Prozess. In der Analyse klären wir, welche Abläufe die Software unterstützen soll, wer sie nutzt und welche Daten wo entstehen. Daraus entsteht ein Konzept mit klarem Umfang und Prioritäten.',
-          'Anschließend entwickeln wir in überschaubaren Etappen, sodass Sie früh funktionierende Zwischenstände sehen und Entscheidungen auf Basis echter Nutzung treffen können. Qualitätssicherung und Betrieb gehören von Beginn an zum Projekt.',
+          'Bei Daily Gourmet liefen Speiseplanung, Bestellungen, Produktion, Einkauf und Auslieferung als getrennte Abläufe. Wir haben eine [individuelle Catering-Software für Daily Gourmet](/projekte/daily-gourmet) entwickelt, die alle Schritte in einem zentralen System verbindet: Speisepläne werden wöchentlich veröffentlicht, Einrichtungen bestellen ihre Portionen, das System berechnet den Zutatenbedarf und unterstützt die Planung der Lieferrouten.',
+          'Das Ergebnis ist ein durchgängiger digitaler Prozess mit einer zentralen Datenbasis statt mehrerer getrennter Werkzeuge.',
+        ],
+      },
+      {
+        heading: 'So läuft ein Softwareprojekt ab',
+        items: [
+          'Kostenloses Erstgespräch: Per Video oder Telefon klären wir Ziel, Ausgangslage und Rahmen Ihres Vorhabens.',
+          'Analyse: Wir sehen uns den Ablauf an, den die Software unterstützen soll – wer damit arbeitet, wo welche Daten entstehen und welche Systeme beteiligt sind.',
+          'Konzeption: Daraus entsteht ein Konzept mit klarem Umfang, Prioritäten und einer Einschätzung des Aufwands.',
+          'Design und Entwicklung in Etappen: Sie sehen regelmäßig funktionierende Zwischenstände und entscheiden auf dieser Grundlage über die nächsten Schritte.',
+          'Qualitätssicherung und Launch: Wir testen die Anwendung, übernehmen bei Bedarf Bestandsdaten und begleiten den Start.',
+          'Betrieb und Weiterentwicklung: Nach dem Launch bleiben wir für Hosting, Updates und neue Funktionen ansprechbar.',
+        ],
+      },
+      {
+        heading: 'Was individuelle Software kostet',
+        paragraphs: [
+          'Die Kosten hängen vor allem vom Umfang des Ablaufs, der Zahl der Nutzerrollen, den nötigen Schnittstellen und den Plattformen ab. Welche Faktoren den Preis treiben und wie Sie ihn steuern, erklären wir im Artikel [Was kostet individuelle Software?](/blog/was-kostet-individuelle-software)',
+          'Eine belastbare Einschätzung für Ihr Vorhaben erhalten Sie nach dem kostenlosen Erstgespräch und einer kurzen Analyse – auf Grundlage Ihres Ablaufs statt pauschaler Preise.',
         ],
       },
       {
@@ -72,6 +92,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         question: 'Was kostet individuelle Softwareentwicklung?',
         answer:
           'Das hängt vor allem vom Funktionsumfang, der Anzahl der Nutzerrollen und den nötigen Integrationen ab. Nach einem kostenlosen Erstgespräch und einer kurzen Analyse erhalten Sie eine Einschätzung, die auf Ihrem konkreten Vorhaben beruht statt auf Pauschalpreisen.',
+      },
+      {
+        question: 'Arbeiten Sie nur für Unternehmen aus Wuppertal?',
+        answer:
+          'Nein. Unser Sitz ist in Wuppertal, wir arbeiten für Unternehmen in Düsseldorf und ganz NRW und setzen Softwareprojekte auch deutschlandweit um – remote und bei Bedarf vor Ort.',
       },
       {
         question: 'Können bestehende Systeme angebunden werden?',
@@ -148,36 +173,57 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   ai: {
     seoTitle: 'KI-Automatisierung für Unternehmen in NRW | Gentle Group Studios',
     metaDescription:
-      'KI-Automatisierung aus Wuppertal für Unternehmen in NRW: KI-Assistenten, KI-Agenten und Workflows, die mit Ihren bestehenden Systemen arbeiten.',
+      'KI-Automatisierung aus Wuppertal: Anfragen vorsortieren, Belege auslesen, Angebote erstellen – mit Ihren Systemen und menschlicher Freigabe.',
     eyebrow: 'Leistung 03 — KI & Automatisierung',
     h1: 'KI-Automatisierung für Unternehmen',
     lead:
-      'Viele Teams verlieren täglich Zeit mit wiederkehrenden Aufgaben: Daten übertragen, Dokumente erstellen, Anfragen sortieren. Wir automatisieren solche Abläufe und integrieren KI dort, wo sie einen klaren Nutzen bringt — verantwortungsvoll und auf Basis Ihrer bestehenden Systeme. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Viele Teams verlieren täglich Zeit mit wiederkehrenden Aufgaben: Anfragen sortieren, Daten übertragen, Dokumente erstellen. Wir automatisieren solche Abläufe auf Basis Ihrer bestehenden Systeme und setzen KI dort ein, wo sie Texte und Dokumente zuverlässig verarbeitet – mit einer menschlichen Freigabe an den Stellen, an denen es darauf ankommt. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
       {
-        heading: 'Wo Automatisierung typischerweise ansetzt',
+        heading: 'Eingehende Anfragen vorsortieren',
         items: [
-          'Daten werden manuell zwischen Systemen, Tabellen und E-Mails übertragen.',
-          'Angebote, Berichte oder Dokumente entstehen jedes Mal von Hand nach demselben Muster.',
-          'Eingehende Anfragen müssen gelesen, eingeordnet und an die richtige Stelle weitergegeben werden.',
-          'Wissen steckt in Dokumenten und ist für das Team nur mühsam auffindbar.',
+          'Bisher manuell: Jemand liest jede E-Mail und jede Formularanfrage, ordnet sie einem Thema zu, überträgt die Kontaktdaten ins CRM und leitet sie weiter.',
+          'Beteiligte Systeme: E-Mail-Postfach (zum Beispiel Microsoft 365) oder Website-Formular, ein KI-Dienst über eine Schnittstelle zum Einordnen und Auslesen, Ihr CRM.',
+          'Menschliche Freigabe: Die KI erstellt Zuordnung und Antwortentwurf; versendet wird erst, wenn eine Mitarbeiterin oder ein Mitarbeiter geprüft hat. Unklare Fälle landen in einer Prüfliste.',
         ],
       },
       {
-        heading: 'Was wir umsetzen',
+        heading: 'Belege und Dokumente auslesen',
         items: [
-          'Automatisierte Workflows zwischen bestehenden Anwendungen',
-          'KI-Assistenten, die auf Ihre eigenen Inhalte und Daten zugreifen',
-          'KI-Agenten, die mehrstufige Aufgaben mit klar definierten Grenzen erledigen',
-          'Automatische Dokument- und PDF-Erstellung',
-          'Integration von KI-Diensten über Schnittstellen in vorhandene Software',
+          'Bisher manuell: Daten aus Bestellungen, Lieferscheinen oder Rechnungen werden abgetippt und in ein anderes System übertragen.',
+          'Beteiligte Systeme: Postfach oder Upload-Bereich, ein KI-Dienst zur Dokumenterkennung und das Zielsystem – etwa Ihre Datenbank, Ihr ERP oder Ihre Buchhaltung – über eine Schnittstelle.',
+          'Menschliche Freigabe: Unsichere oder abweichende Werte werden markiert und von Ihrem Team bestätigt, bevor sie gebucht oder weiterverarbeitet werden.',
         ],
       },
       {
-        heading: 'Verantwortungsvoll statt Hype',
+        heading: 'Angebote und Dokumente erstellen',
+        items: [
+          'Bisher manuell: Angebote, Kostenvoranschläge oder Berichte werden jedes Mal aus Vorlagen und Preislisten zusammenkopiert.',
+          'Beteiligte Systeme: Ihre gepflegten Leistungen und Preise in einer Datenbank oder im CRM, eine automatische PDF-Erstellung und der Versand per E-Mail. Wie die regelbasierte PDF-Erstellung ohne KI funktioniert, zeigt der [Preisrechner mit PDF-Kostenvoranschlag für Skinbloom](/projekte/skinbloom-preisrechner); KI kann ergänzend Begleittexte vorformulieren.',
+          'Menschliche Freigabe: Preise und Inhalte gibt Ihr Team frei, bevor das Dokument das Haus verlässt.',
+        ],
+      },
+      {
+        heading: 'Daten zwischen Systemen abgleichen',
+        items: [
+          'Bisher manuell: Kunden- und Auftragsdaten werden aus einem Formular oder einer Tabelle in CRM, Excel und Teams-Kanäle übertragen.',
+          'Beteiligte Systeme: Power Automate, Webhooks oder REST-APIs zwischen Website, CRM und Microsoft 365, zum Beispiel SharePoint, Excel und Teams.',
+          'Menschliche Freigabe: Bei festen Regeln meist nicht nötig. Fehler und mögliche Dubletten meldet der Ablauf an eine verantwortliche Person, statt sie stillschweigend zu übernehmen.',
+        ],
+      },
+      {
+        heading: 'Internes Wissen auffindbar machen',
+        items: [
+          'Bisher manuell: Antworten werden in Handbüchern, SharePoint-Ordnern und PDFs gesucht oder bei Kolleginnen und Kollegen erfragt.',
+          'Beteiligte Systeme: Ihre freigegebenen Dokumente als Quelle und ein KI-Assistent, der nur auf diese Inhalte zugreift, bereitgestellt als Web-App oder in Microsoft Teams.',
+          'Menschliche Freigabe: Der Assistent nennt die Quelle jeder Antwort. Verbindliche Auskünfte an Kunden prüft weiterhin Ihr Team.',
+        ],
+      },
+      {
+        heading: 'Wie wir vorgehen',
         paragraphs: [
-          'Nicht jeder Prozess braucht KI. Häufig ist eine klassische Automatisierung zuverlässiger und günstiger. Wir prüfen deshalb zuerst, welcher Ansatz zu Ihrer Aufgabe passt, und setzen KI dort ein, wo sie Texte, Dokumente oder unstrukturierte Informationen tatsächlich besser verarbeitet.',
-          'Datenschutz, nachvollziehbare Ergebnisse und menschliche Kontrolle bei wichtigen Entscheidungen planen wir von Anfang an mit ein.',
+          'Am Anfang steht die Frage, welcher Arbeitsschritt wiederkehrend am meisten Zeit kostet und ob er regelbasiert genug ist. Danach entscheiden wir, ob ein klassischer Workflow, ein KI-Assistent oder eine Schnittstelle in Ihre vorhandene Software die passende Lösung ist. Warum dafür in der Regel kein Neubau nötig ist, beschreibt unser Artikel [KI & Automatisierung in bestehenden Systemen](/blog/ki-automatisierung-bestehende-systeme).',
+          'Nicht jeder Prozess braucht KI. Häufig ist eine klassische Automatisierung zuverlässiger und günstiger. Datenschutz, nachvollziehbare Ergebnisse und menschliche Kontrolle bei wichtigen Entscheidungen planen wir von Anfang an mit ein.',
         ],
       },
     ],
@@ -187,6 +233,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         question: 'Was ist der Unterschied zwischen Automatisierung und KI-Agenten?',
         answer:
           'Eine klassische Automatisierung folgt festen Regeln: Wenn A passiert, wird B ausgeführt. Ein KI-Agent kann Inhalte verstehen und innerhalb festgelegter Grenzen selbst entscheiden, welcher nächste Schritt sinnvoll ist. Für viele Abläufe ist eine Kombination aus beidem am besten.',
+      },
+      {
+        question: 'Wo sollte ein Mensch die Entscheidung behalten?',
+        answer:
+          'Überall dort, wo ein Fehler Kunden, Geld oder rechtliche Pflichten betrifft: beim Versand von Antworten und Angeboten, bei Buchungen und bei verbindlichen Auskünften. Die Automatisierung bereitet vor, der Mensch gibt frei.',
       },
       {
         question: 'Müssen wir dafür unsere bestehenden Systeme ersetzen?',

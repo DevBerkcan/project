@@ -9,6 +9,7 @@ const post: BlogPost = {
   metaDescription:
     'Wenn Preise von vielen Faktoren abhängen: wie ein digitaler Preisrechner die Kalkulation transparent und wiederholbar macht – bis zum fertigen PDF.',
   datePublished: '2026-08-03',
+  dateModified: '2026-11-30',
   relatedServiceIds: ['software', 'webapp'],
   relatedProjectSlugs: ['skinbloom-preisrechner'],
   body: [
@@ -31,7 +32,7 @@ const post: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'Für Skinbloom Aesthetics haben wir genau einen solchen Preisrechner entwickelt: Auf Grundlage der ausgewählten Leistungen berechnet das System den Gesamtpreis und erstellt daraus einen individuellen Kostenvoranschlag als PDF — inklusive zentraler Verwaltung von Kunden, Leistungen, Kategorien und Preisen.',
+      text: 'Für Skinbloom Aesthetics haben wir genau einen solchen [Preisrechner mit PDF-Kostenvoranschlag](/projekte/skinbloom-preisrechner) entwickelt: Auf Grundlage der ausgewählten Leistungen berechnet das System den Gesamtpreis und erstellt daraus einen individuellen Kostenvoranschlag als PDF — inklusive zentraler Verwaltung von Kunden, Leistungen, Kategorien und Preisen. Für Kosmetik- und Ästhetikstudios haben wir die Einsatzmöglichkeiten auf der Seite [Webdesign für Kosmetikstudios](/branchen/beauty-kosmetik) zusammengefasst.',
     },
     {
       type: 'paragraph',

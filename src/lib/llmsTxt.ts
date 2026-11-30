@@ -132,6 +132,11 @@ export function buildLlmsFullTxt(): string {
       '',
       ...industry.challenges.flatMap((challenge) => [`- **${challenge.heading}:** ${challenge.text}`]),
       '',
+      `#### ${industry.casesHeading}`,
+      '',
+      industry.casesIntro,
+      '',
+      ...industry.cases.flatMap((entry) => [`**${entry.heading}**`, '', ...entry.paragraphs.flatMap((paragraph) => [paragraph, ''])]),
       ...faqLines(industry.faqs),
     ]),
     '## Leistungsgebiet',
@@ -149,5 +154,7 @@ export function buildLlmsFullTxt(): string {
       ...post.body.flatMap(blockLines),
     ]),
   ]
-  return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`
+  // Inline content links (`[Text](/pfad)`) become absolute URLs for external readers.
+  const markdown = lines.join('\n').replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${url(path)})`)
+  return `${markdown.replace(/\n{3,}/g, '\n\n').trimEnd()}\n`
 }

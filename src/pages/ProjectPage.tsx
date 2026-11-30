@@ -4,6 +4,7 @@ import NotFoundPage from './NotFoundPage'
 import { Link, useParams } from 'react-router'
 import { workProjects, allServices } from '../data/siteContent'
 import { blogPosts } from '../data/blog'
+import { industries } from '../data/industries'
 import { routes } from '../lib/routes'
 import { trackEvent } from '../lib/analytics'
 
@@ -18,6 +19,7 @@ export default function ProjectPage() {
   if (project) {
     const relatedServices = allServices.filter((service) => project.relatedServiceIds?.includes(service.id))
     const relatedPosts = blogPosts.filter((post) => post.relatedProjectSlugs?.includes(project.slug))
+    const relatedIndustries = industries.filter((industry) => industry.projectSlugs.includes(project.slug))
 
     return (
       <div className="grain bg-brand-dark text-brand-light min-h-screen">
@@ -49,12 +51,15 @@ export default function ProjectPage() {
             </div>
           </div>
 
-          {relatedServices.length > 0 && (
+          {(relatedServices.length > 0 || relatedIndustries.length > 0) && (
             <div className="mt-10 border-t border-brand-light/15 pt-8">
               <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/50">Verwandte Leistungen</h2>
               <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
                 {relatedServices.map((service) => (
                   <li key={service.id}><Link to={routes.service(service.slug)} className="text-brand-light/80 hover:text-brand-primary">{service.title} →</Link></li>
+                ))}
+                {relatedIndustries.map((industry) => (
+                  <li key={industry.slug}><Link to={routes.industry(industry.slug)} className="text-brand-light/80 hover:text-brand-primary">{industry.linkText} →</Link></li>
                 ))}
               </ul>
             </div>

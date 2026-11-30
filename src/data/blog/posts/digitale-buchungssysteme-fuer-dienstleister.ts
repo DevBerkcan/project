@@ -10,6 +10,7 @@ const post: BlogPost = {
   metaDescription:
     'Online-Buchungssystem für Dienstleister: Warum sich der Nutzen der Terminbuchung erst an der internen Verwaltung dahinter entscheidet.',
   datePublished: '2026-07-20',
+  dateModified: '2026-11-30',
   relatedServiceIds: ['booking', 'software', 'web'],
   relatedProjectSlugs: ['skinbloom-buchungssystem'],
   body: [
@@ -32,7 +33,7 @@ const post: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'Für Skinbloom Aesthetics haben wir genau dieses Zusammenspiel umgesetzt: ein individuelles Buchungssystem, das die Online-Terminbuchung mit der internen Verwaltung des Studios verbindet. Administratoren verwalten Termine, Services, Zeitblockierungen, Mitarbeiter und Kundendaten zentral, während Mitarbeitende einen eigenen, auf ihre Termine begrenzten Kalenderzugriff erhalten.',
+      text: 'Für Skinbloom Aesthetics haben wir genau dieses Zusammenspiel umgesetzt: ein [individuelles Buchungssystem mit Studioverwaltung](/projekte/skinbloom-buchungssystem), das die Online-Terminbuchung mit der internen Verwaltung des Studios verbindet. Administratoren verwalten Termine, Services, Zeitblockierungen, Mitarbeiter und Kundendaten zentral, während Mitarbeitende einen eigenen, auf ihre Termine begrenzten Kalenderzugriff erhalten. Wie Website, Online-Buchung und Preisrechner im Kosmetikstudio zusammenspielen, zeigt unsere Seite [Webdesign für Kosmetikstudios](/branchen/beauty-kosmetik).',
     },
     {
       type: 'paragraph',

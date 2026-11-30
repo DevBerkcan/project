@@ -1,10 +1,20 @@
 import Footer from '../sections/Footer'
 import { Link } from 'react-router'
 import { regionFaqs } from '../data/faqContent'
+import { industries } from '../data/industries'
+import { siteConfig } from '../lib/siteConfig'
 import { allServices, workProjects } from '../data/siteContent'
 import { routes } from '../lib/routes'
 import { trackEvent } from '../lib/analytics'
 import FaqList from '../components/FaqList'
+
+// Served regions as confirmed by the owner; no further office locations.
+const servedRegions = [
+  ['Wuppertal', 'Unser Sitz. Termine vor Ort sind hier am einfachsten möglich.'],
+  ['Düsseldorf', 'Kein eigenes Büro – Zusammenarbeit remote und projektbezogen vor Ort.'],
+  ['Nordrhein-Westfalen', 'Unternehmen in ganz NRW betreuen wir remote und bei Bedarf vor Ort.'],
+  ['Deutschland', 'Softwareprojekte setzen wir auch deutschlandweit um, dann überwiegend remote.'],
+] as const
 
 const collaboration = [
   ['Kostenloses Erstgespräch', 'Per Video oder telefonisch klären wir Ziel, Ausgangslage und Rahmen Ihres Vorhabens – das Erstgespräch ist kostenlos.'],
@@ -29,6 +39,26 @@ export default function RegionPage() {
         </h1>
         <p className="mt-10 max-w-3xl text-xl leading-relaxed text-brand-light/80">Gentle Group Studios ist in Wuppertal ansässig und entwickelt individuelle Software, Web-Apps, Websites und KI-Automatisierungen für Unternehmen in Wuppertal, Düsseldorf und ganz Nordrhein-Westfalen. Wir haben kein eigenes Büro in Düsseldorf — die Zusammenarbeit läuft remote und, wenn es sinnvoll ist, projektbezogen vor Ort. Softwareprojekte setzen wir auch deutschlandweit um.</p>
         <Link to={routes.projectStart} onClick={() => trackEvent('projectCtaClicked', { location: 'region-hero' })} className="mt-10 inline-flex rounded-full bg-brand-primary px-7 py-4 text-sm uppercase tracking-[0.14em] text-brand-dark hover:bg-brand-secondary">Projekt besprechen ↗</Link>
+
+        <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="region-location">
+          <div className="lg:col-span-5">
+            <h2 id="region-location" className="font-display font-semibold text-3xl md:text-5xl leading-tight">Von Wuppertal aus für NRW.</h2>
+            <p className="mt-6 max-w-md text-brand-light/70 leading-relaxed">Wir arbeiten von unserem Büro in Wuppertal aus. Von hier betreuen wir Unternehmen im Umkreis persönlich und Projekte in ganz NRW und Deutschland remote.</p>
+            <address className="mt-8 not-italic leading-relaxed text-brand-light/85">
+              {siteConfig.name}<br />
+              {siteConfig.location.streetAddress}<br />
+              {siteConfig.location.postalCode} {siteConfig.location.locality}
+            </address>
+          </div>
+          <dl className="lg:col-span-7 border-t border-brand-light/15">
+            {servedRegions.map(([region, description]) => (
+              <div key={region} className="grid gap-2 border-b border-brand-light/15 py-6 md:grid-cols-[14rem_1fr] md:gap-6">
+                <dt className="font-display font-semibold text-2xl">{region}</dt>
+                <dd className="text-brand-light/70 leading-relaxed">{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="region-services">
           <div className="lg:col-span-5">
@@ -62,7 +92,7 @@ export default function RegionPage() {
 
         <section className="mt-28" aria-labelledby="region-work">
           <h2 id="region-work" className="font-display font-semibold text-3xl md:text-5xl leading-tight">Ausgewählte Projekte.</h2>
-          <p className="mt-6 max-w-2xl text-brand-light/70 leading-relaxed">Für Kosmetik-, Beauty- und Ästhetikstudios haben wir eine eigene Übersicht: <Link to={routes.industry('beauty-kosmetik')} className="text-brand-primary hover:text-brand-light">Software & Websites für Beautystudios →</Link></p>
+          <p className="mt-6 max-w-2xl text-brand-light/70 leading-relaxed">Für Kosmetik-, Beauty- und Ästhetikstudios haben wir eine eigene Übersicht: {industries.map((industry) => <Link key={industry.slug} to={routes.industry(industry.slug)} className="text-brand-primary hover:text-brand-light">{industry.linkText} →</Link>)}</p>
           <ul className="mt-8 flex flex-wrap gap-3">
             {workProjects.map((project) => (
               <li key={project.slug}>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import type { BlogBlock } from '../data/blog'
+import RichText from './RichText'
 
 export default function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
   return (
@@ -15,7 +16,7 @@ export default function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
           case 'paragraph':
             return (
               <p key={index} className="mt-6 text-lg leading-relaxed text-brand-light/80">
-                {block.text}
+                <RichText text={block.text} />
               </p>
             )
           case 'list':
@@ -24,7 +25,7 @@ export default function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                 {block.items.map((item) => (
                   <li key={item} className="flex gap-3 text-lg leading-relaxed text-brand-light/80">
                     <span className="text-brand-primary" aria-hidden="true">↳</span>
-                    <span>{item}</span>
+                    <span><RichText text={item} /></span>
                   </li>
                 ))}
               </ul>

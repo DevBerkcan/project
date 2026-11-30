@@ -6,6 +6,7 @@ import { blogPosts } from '../data/blog'
 import { routes } from '../lib/routes'
 import { trackEvent } from '../lib/analytics'
 import FaqList from '../components/FaqList'
+import RichText from '../components/RichText'
 import NotFoundPage from './NotFoundPage'
 
 export default function IndustryPage() {
@@ -43,23 +44,35 @@ export default function IndustryPage() {
             {industry.challenges.map((challenge) => (
               <li key={challenge.heading} className="border-t border-brand-light/15 pt-8">
                 <h3 className="font-display font-semibold text-2xl md:text-3xl leading-tight">{challenge.heading}</h3>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-light/75">{challenge.text}</p>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-light/75"><RichText text={challenge.text} /></p>
               </li>
             ))}
           </ul>
         </section>
 
         <section id="referenzen" className="mt-28 scroll-mt-28" aria-labelledby="industry-work">
-          <h2 id="industry-work" className="font-display font-semibold text-3xl md:text-5xl leading-tight">So sieht das in der Praxis aus.</h2>
-          <ul className="mt-10 grid gap-px bg-brand-light/15 md:grid-cols-2">
-            {projects.map((project) => (
-              <li key={project.slug} className="bg-brand-dark p-6 md:p-8">
-                <p className="text-xs uppercase tracking-[0.2em] text-brand-light/60">{project.industry} · {project.year}</p>
-                <h3 className="mt-3 font-display font-semibold text-2xl md:text-3xl"><Link to={routes.project(project.slug)} className="hover:text-brand-primary transition-colors">{project.seoTitle} →</Link></h3>
-                <p className="mt-3 text-brand-light/70 leading-relaxed">{project.result}</p>
-              </li>
-            ))}
-          </ul>
+          <h2 id="industry-work" className="max-w-5xl font-display font-semibold text-3xl md:text-5xl leading-tight">{industry.casesHeading}</h2>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-brand-light/75">{industry.casesIntro}</p>
+          <div className="mt-10 grid gap-px bg-brand-light/15 lg:grid-cols-2">
+            {industry.cases.map((entry) => {
+              const project = projects.find((item) => item.slug === entry.projectSlug)
+              return (
+                <article key={entry.projectSlug} className="bg-brand-dark p-6 md:p-8">
+                  {project && <p className="text-xs uppercase tracking-[0.2em] text-brand-light/60">{project.title} · {project.industry} · {project.year}</p>}
+                  <h3 className="mt-3 font-display font-semibold text-2xl md:text-3xl leading-tight">{entry.heading}</h3>
+                  {entry.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-4 text-lg leading-relaxed text-brand-light/75"><RichText text={paragraph} /></p>
+                  ))}
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="mt-28 border-t border-brand-light/15 pt-12" aria-labelledby="industry-cta">
+          <h2 id="industry-cta" className="max-w-4xl font-display font-semibold text-3xl md:text-5xl leading-tight">Website, Online-Buchung oder Preisrechner für Ihr Studio?</h2>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-brand-light/75">Im kostenlosen Erstgespräch klären wir, was Ihr Studio wirklich braucht: eine neue Website, eine Online-Buchung, einen Preisrechner oder eine Kombination daraus – und in welcher Reihenfolge sich die Umsetzung lohnt.</p>
+          <Link to={routes.projectStart} onClick={() => trackEvent('projectCtaClicked', { location: `industry-${industry.slug}-end` })} className="mt-8 inline-flex rounded-full bg-brand-primary px-7 py-4 text-sm uppercase tracking-[0.14em] text-brand-dark transition-colors hover:bg-brand-secondary">Kostenloses Erstgespräch anfragen ↗</Link>
         </section>
 
         <section className="mt-28 grid gap-12 lg:grid-cols-2" aria-label="Passende Leistungen und Fachartikel">

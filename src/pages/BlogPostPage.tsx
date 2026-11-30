@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { blogPosts } from '../data/blog'
 import { allServices, workProjects } from '../data/siteContent'
 import { routes } from '../lib/routes'
+import { inlineLinkTargets } from '../lib/inlineLinks'
 import ArticleBody from '../components/ArticleBody'
 
 function formatDate(isoDate: string): string {
@@ -17,8 +18,14 @@ export default function BlogPostPage() {
 
   if (!post) return <NotFoundPage />
 
-  const relatedServices = allServices.filter((service) => post.relatedServiceIds.includes(service.id))
-  const relatedProjects = workProjects.filter((project) => post.relatedProjectSlugs?.includes(project.slug))
+  // Pages the article already links in its text are not listed a second time below it.
+  const linkedInText = inlineLinkTargets(post.body.flatMap((block) => {
+    if (block.type === 'list') return block.items
+    if (block.type === 'link') return [`[${block.text}](${block.to})`]
+    return [block.text]
+  }))
+  const relatedServices = allServices.filter((service) => post.relatedServiceIds.includes(service.id) && !linkedInText.has(routes.service(service.slug)))
+  const relatedProjects = workProjects.filter((project) => post.relatedProjectSlugs?.includes(project.slug) && !linkedInText.has(routes.project(project.slug)))
 
   return (
     <div className="grain bg-brand-dark text-brand-light min-h-screen">
@@ -55,7 +62,7 @@ export default function BlogPostPage() {
                 <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/50">Verwandte Projekte</h2>
                 <ul className="mt-4 space-y-2">
                   {relatedProjects.map((project) => (
-                    <li key={project.slug}><Link to={`/projekte/${project.slug}`} className="text-brand-light/80 hover:text-brand-primary">{project.title} →</Link></li>
+                    <li key={project.slug}><Link to={routes.project(project.slug)} className="text-brand-light/80 hover:text-brand-primary">{project.title} →</Link></li>
                   ))}
                 </ul>
               </div>

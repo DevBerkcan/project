@@ -10,7 +10,11 @@
     { "source": "/leistungen/mobile", "destination": "/leistungen/app-entwicklung", "statusCode": 301 },
     { "source": "/projects", "destination": "/projekte", "statusCode": 301 },
     { "source": "/work/:slug", "destination": "/projekte/:slug", "statusCode": 301 },
-    { "source": "/project-questionnaire", "destination": "/projekt-starten", "statusCode": 301 }
+    { "source": "/project-questionnaire", "destination": "/projekt-starten", "statusCode": 301 },
+    { "source": "/products/gentleaccess", "destination": "/gentlesuite", "statusCode": 301 },
+    { "source": "/products/gentleaccess/", "destination": "/gentlesuite", "statusCode": 301 },
+    { "source": "/blog/wartungsvertraege-webseiten", "destination": "/blog/cloud-betrieb-weiterentwicklung-nach-launch", "statusCode": 301 },
+    { "source": "/blog/wartungsvertraege-webseiten/", "destination": "/blog/cloud-betrieb-weiterentwicklung-nach-launch", "statusCode": 301 }
   ],
   "headers": [
     {

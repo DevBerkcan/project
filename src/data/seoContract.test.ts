@@ -96,6 +96,22 @@ describe('SEO contract', () => {
     expect(vercel.rewrites ?? []).toEqual([])
   })
 
+  it('301-redirects the 404 URLs reported by Search Console (2026-11-30) to live routes', () => {
+    const vercel = JSON.parse(readFileSync(`${projectRoot}/vercel.json`, 'utf8')) as {
+      redirects: { source: string; destination: string; statusCode: number }[]
+    }
+    const routes = getStaticRoutes()
+    for (const source of ['/products/gentleaccess', '/blog/wartungsvertraege-webseiten']) {
+      // Google reported both with a trailing slash; one hop instead of 308 + 301.
+      for (const variant of [source, `${source}/`]) {
+        const redirect = vercel.redirects.find((entry) => entry.source === variant)
+        expect(redirect, variant).toBeDefined()
+        expect(redirect!.statusCode).toBe(301)
+        expect(routes).toContain(redirect!.destination)
+      }
+    }
+  })
+
   it('covers the findings of the external audit (2026-11-09)', () => {
     const html = readFileSync(`${projectRoot}/index.html`, 'utf8')
     const app = readFileSync(`${projectRoot}/src/App.tsx`, 'utf8')

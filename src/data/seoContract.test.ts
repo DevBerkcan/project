@@ -101,15 +101,15 @@ describe('SEO contract', () => {
       redirects: { source: string; destination: string; statusCode: number }[]
     }
     const routes = getStaticRoutes()
+    // Google reported both with a trailing slash. Vercel strips it first (308, trailingSlash: false)
+    // and only then applies these rules, so sources with a trailing slash would never match.
     for (const source of ['/products/gentleaccess', '/blog/wartungsvertraege-webseiten']) {
-      // Google reported both with a trailing slash; one hop instead of 308 + 301.
-      for (const variant of [source, `${source}/`]) {
-        const redirect = vercel.redirects.find((entry) => entry.source === variant)
-        expect(redirect, variant).toBeDefined()
-        expect(redirect!.statusCode).toBe(301)
-        expect(routes).toContain(redirect!.destination)
-      }
+      const redirect = vercel.redirects.find((entry) => entry.source === source)
+      expect(redirect, source).toBeDefined()
+      expect(redirect!.statusCode).toBe(301)
+      expect(routes).toContain(redirect!.destination)
     }
+    expect(vercel.redirects.filter((entry) => entry.source !== '/' && entry.source.endsWith('/'))).toEqual([])
   })
 
   it('covers the findings of the external audit (2026-11-09)', () => {

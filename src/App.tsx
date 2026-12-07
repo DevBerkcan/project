@@ -20,6 +20,7 @@ import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import { setLenis, scrollToTop } from './lib/scroll'
 import Seo from './components/Seo'
+import { watchClarityConsent } from './lib/clarityConsent'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -45,6 +46,8 @@ export default function App() {
       setLenis(null)
     }
   }, [])
+
+  useEffect(() => watchClarityConsent(), [])
 
   return (
     <>

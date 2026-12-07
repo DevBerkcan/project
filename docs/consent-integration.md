@@ -9,9 +9,20 @@ script cannot load. German and dark mode are intentional; console logging is off
 ## Current status
 
 - Configured categories: `Google Tag Manager`, `Microsoft`, `Google Analytics`.
-- These are planned services, not installed trackers. No GTM container, GA4
-  measurement ID, or Clarity project ID is configured. The banner's generic
-  tracking description must be reviewed before publication.
+- **Microsoft Clarity is installed** (project `zpa0ndk1m6`, since 2026-12-07):
+  - `index.html` holds the tag as `type="text/plain"` with
+    `data-cookiecategory="Microsoft"`. Legal Cockpit activates it only after
+    consent, and on later page loads while consent is stored. The tag also sends
+    Clarity's Consent API signal (`consentv2`, analytics granted, ads denied).
+  - `src/lib/clarityConsent.ts` detects a revoked consent after the consent
+    dialogs are used, sends `consentv2` denied and `consent false`, and reloads
+    the page so the running tracker is gone.
+  - `/projekt-starten` is masked with `data-clarity-mask="true"`.
+  - Verified in Chrome against the live vendor script: no Clarity request or
+    cookie before consent or after rejection; `_clck`/`_clsk` only after
+    acceptance; revocation reloads the page and Clarity is not loaded again.
+- GTM and GA4 are still planned services, not installed trackers. The banner's
+  generic tracking description must be reviewed before publication.
 - No third-party tracking script or external iframe was found in the current
   application. Do not mask the React entrypoint, SEO JSON-LD, or consent script.
 - The existing external Fontshare stylesheet is not blocked by script masking.

@@ -62,6 +62,38 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>Softwareagentur Wuppertal für Software &amp; KI | Gentle Group Studios</title>
+    <!--
+      Google Consent Mode v2: everything is denied until Legal Cockpit reports consent.
+      Only writes to the local dataLayer; nothing is loaded or sent from here.
+    -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500
+      });
+      // Categories stored by Legal Cockpit (cookieconsent v2, cookie "cc_cookie").
+      window.ggConsentCategories = function () {
+        var match = document.cookie.match(/(?:^|;\s*)cc_cookie=([^;]+)/);
+        if (!match) return [];
+        var raw = match[1];
+        try { raw = decodeURIComponent(raw); } catch (e) {}
+        try {
+          var categories = JSON.parse(raw).categories;
+          return Array.isArray(categories) ? categories : [];
+        } catch (e) { return []; }
+      };
+      // No Google Ads category exists in the consent banner yet, so ad signals stay denied.
+      window.ggApplyConsent = function () {
+        var granted = window.ggConsentCategories().indexOf("Google Analytics") > -1;
+        gtag("consent", "update", { analytics_storage: granted ? "granted" : "denied" });
+      };
+      window.ggApplyConsent();
+    </script>
   </head>
   <body>
     <div id="root"><!--app-html--></div>
@@ -69,7 +101,7 @@
     <a class="consent-settings-link" href="/datenschutz" data-cc="c-settings" aria-haspopup="dialog">Cookie-Einstellungen</a>
     <!--
       Microsoft Clarity: inert until Legal Cockpit receives consent for the category
-      "Microsoft" (page_scripts). Revocation is handled in src/lib/clarityConsent.ts.
+      "Microsoft" (page_scripts). Revocation is handled in src/lib/consent.ts.
     -->
     <script type="text/plain" data-cookiecategory="Microsoft">
       (function(c,l,a,r,i,t,y){
@@ -79,6 +111,21 @@
       })(window, document, "clarity", "script", "zpa0ndk1m6");
       window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
       window.ggClarityActive = true;
+    </script>
+    <!--
+      Google Tag Manager (GTM-N7R22NPX): inert until Legal Cockpit receives consent for the
+      category "Google Tag Manager". Consent Mode is updated before the container loads.
+      Revocation is handled in src/lib/consent.ts. No <noscript> iframe: it would load
+      without consent.
+    -->
+    <script type="text/plain" data-cookiecategory="Google Tag Manager">
+      window.ggApplyConsent();
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-N7R22NPX');
+      window.ggGtmActive = true;
     </script>
     <script
       defer

@@ -61,7 +61,7 @@ export default function ServicesIndexPage() {
                 <h3 className="font-display font-semibold text-2xl md:text-4xl leading-tight transition-colors duration-300 group-hover:text-brand-primary">
                   <Link to={routes.industry(industry.slug)}>{industry.linkText}</Link>
                 </h3>
-                <p className="mt-4 max-w-xl text-brand-light/70 leading-relaxed">Website, Online-Terminbuchung und Preisrechner für Kosmetik-, Beauty- und Ästhetikstudios – mit Praxisbeispielen von Skinbloom Aesthetics.</p>
+                <p className="mt-4 max-w-xl text-brand-light/70 leading-relaxed">{industry.teaser}</p>
               </article>
             ))}
             <article className="group border-t border-brand-light/15 py-8">

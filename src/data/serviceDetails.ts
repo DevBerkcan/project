@@ -31,7 +31,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     eyebrow: 'Leistung 01 — Softwareentwicklung',
     h1: 'Softwareagentur aus Wuppertal für individuelle Softwareentwicklung',
     lead:
-      'Wenn wichtige Abläufe über Excel-Listen, E-Mails und mehrere Programme laufen oder Standardsoftware Ihren Prozess nur mit Umwegen abbildet, entwickeln wir eine Software, die genau zu Ihrem Unternehmen passt. Als Softwareagentur aus Wuppertal begleiten wir Unternehmen in Wuppertal, Düsseldorf und ganz NRW von der ersten Analyse über die Umsetzung bis zum laufenden Betrieb – remote und bei Bedarf vor Ort.',
+      'Wenn wichtige Abläufe über Excel-Listen, E-Mails und mehrere Programme laufen oder Standardsoftware Ihren Prozess nur mit Umwegen abbildet, entwickeln wir eine Software, die genau zu Ihrem Unternehmen passt. Als Softwareagentur aus Wuppertal begleiten wir Unternehmen in Wuppertal und ganz NRW von der ersten Analyse über die Umsetzung bis zum laufenden Betrieb – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Welche Probleme individuelle Software löst',
@@ -96,7 +96,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         question: 'Arbeiten Sie nur für Unternehmen aus Wuppertal?',
         answer:
-          'Nein. Unser Sitz ist in Wuppertal, wir arbeiten für Unternehmen in Düsseldorf und ganz NRW und setzen Softwareprojekte auch deutschlandweit um – remote und bei Bedarf vor Ort.',
+          'Nein. Unser Sitz ist in Wuppertal, wir arbeiten für Unternehmen in ganz NRW und setzen Softwareprojekte auch deutschlandweit um – remote und bei Bedarf vor Ort.',
       },
       {
         question: 'Können bestehende Systeme angebunden werden?',
@@ -119,7 +119,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     eyebrow: 'Leistung 02 — Websites',
     h1: 'Webdesign & Webentwicklung aus Wuppertal',
     lead:
-      'Eine Unternehmenswebsite soll verständlich erklären, was Sie anbieten, und Interessenten zu einer Anfrage führen. Wir verbinden Strategie, Design und Entwicklung zu Websites, die schnell laden, auf allen Geräten funktionieren und gefunden werden. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Eine Unternehmenswebsite soll verständlich erklären, was Sie anbieten, und Interessenten zu einer Anfrage führen. Wir verbinden Strategie, Design und Entwicklung zu Websites, die schnell laden, auf allen Geräten funktionieren und gefunden werden. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Typische Ausgangslagen',
@@ -177,7 +177,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     eyebrow: 'Leistung 03 — KI & Automatisierung',
     h1: 'KI-Automatisierung für Unternehmen',
     lead:
-      'Viele Teams verlieren täglich Zeit mit wiederkehrenden Aufgaben: Anfragen sortieren, Daten übertragen, Dokumente erstellen. Wir automatisieren solche Abläufe auf Basis Ihrer bestehenden Systeme und setzen KI dort ein, wo sie Texte und Dokumente zuverlässig verarbeitet – mit einer menschlichen Freigabe an den Stellen, an denen es darauf ankommt. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Viele Teams verlieren täglich Zeit mit wiederkehrenden Aufgaben: Anfragen sortieren, Daten übertragen, Dokumente erstellen. Wir automatisieren solche Abläufe auf Basis Ihrer bestehenden Systeme und setzen KI dort ein, wo sie Texte und Dokumente zuverlässig verarbeitet – mit einer menschlichen Freigabe an den Stellen, an denen es darauf ankommt. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Eingehende Anfragen vorsortieren',
@@ -299,11 +299,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   mobile: {
     seoTitle: 'App-Entwicklung Wuppertal: Android & iOS | Gentle Group Studios',
     metaDescription:
-      'App-Entwicklung aus Wuppertal: Apps für Android und iOS, verbunden mit Web-Anwendung und Backend – für Unternehmen in Düsseldorf und ganz NRW.',
+      'App-Entwicklung aus Wuppertal: Apps für Android und iOS, verbunden mit Web-Anwendung und Backend – für Unternehmen in ganz NRW.',
     eyebrow: 'Leistung 05 — Mobile',
     h1: 'App-Entwicklung für Android & iOS aus Wuppertal',
     lead:
-      'Eine App lohnt sich, wenn Menschen unterwegs arbeiten, regelmäßig auf Informationen zugreifen oder Funktionen des Smartphones brauchen. Wir entwickeln mobile Anwendungen, die mit Ihrer Web-Anwendung und Ihrem Backend eine gemeinsame Datenbasis teilen. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Eine App lohnt sich, wenn Menschen unterwegs arbeiten, regelmäßig auf Informationen zugreifen oder Funktionen des Smartphones brauchen. Wir entwickeln mobile Anwendungen, die mit Ihrer Web-Anwendung und Ihrem Backend eine gemeinsame Datenbasis teilen. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Wann eine App sinnvoll ist',
@@ -352,7 +352,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     eyebrow: 'Schwerpunkt — Web-Apps & SaaS',
     h1: 'Web-App- & SaaS-Entwicklung mit Next.js',
     lead:
-      'Ob internes Werkzeug, Kundenportal oder eigenes SaaS-Produkt: Wir entwickeln browserbasierte Anwendungen, die ohne Installation auf jedem Gerät funktionieren und mit Nutzerzahl und Funktionsumfang wachsen können. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Ob internes Werkzeug, Kundenportal oder eigenes SaaS-Produkt: Wir entwickeln browserbasierte Anwendungen, die ohne Installation auf jedem Gerät funktionieren und mit Nutzerzahl und Funktionsumfang wachsen können. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Für wen wir Web-Apps entwickeln',
@@ -511,7 +511,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     eyebrow: 'Schwerpunkt — Power Platform',
     h1: 'Microsoft Power Platform: Beratung & Umsetzung',
     lead:
-      'Wenn Ihr Unternehmen bereits mit Microsoft 365 arbeitet, lassen sich viele Abläufe mit Power Apps und Power Automate schnell digitalisieren. Wir helfen bei Auswahl, Aufbau und sauberer Umsetzung — und sagen offen, wann eine individuelle Lösung langfristig besser ist. Von Wuppertal aus arbeiten wir für Unternehmen in Düsseldorf und ganz NRW – remote und bei Bedarf vor Ort.',
+      'Wenn Ihr Unternehmen bereits mit Microsoft 365 arbeitet, lassen sich viele Abläufe mit Power Apps und Power Automate schnell digitalisieren. Wir helfen bei Auswahl, Aufbau und sauberer Umsetzung — und sagen offen, wann eine individuelle Lösung langfristig besser ist. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Wofür sich die Power Platform eignet',

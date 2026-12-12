@@ -15,7 +15,14 @@ export type PageMeta = {
   noindex?: boolean
   /** ISO date of the last meaningful content change; used for the sitemap. */
   lastModified?: string
+  /** Social preview image; falls back to the default image. */
+  image?: { url: string; alt: string }
   jsonLd: JsonLdNode[]
+}
+
+/** Path of the generated social preview image for a blog post (see scripts/generate-social-images.mjs). */
+export function blogImagePath(slug: string): string {
+  return `/og/blog/${slug}.png`
 }
 
 type LegalPage = {
@@ -263,7 +270,7 @@ function blogPostingNode(post: BlogPost, pathname: string): JsonLdNode {
     datePublished: post.datePublished,
     dateModified: post.dateModified ?? post.datePublished,
     inLanguage: 'de-DE',
-    image: siteConfig.defaultImage,
+    image: absoluteUrl(blogImagePath(post.slug)),
     articleSection: post.category,
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
@@ -485,6 +492,7 @@ export function getPageMeta(pathname: string): PageMeta {
         description: post.metaDescription ?? clampDescription(post.excerpt),
         type: 'article',
         lastModified: post.dateModified ?? post.datePublished,
+        image: { url: absoluteUrl(blogImagePath(post.slug)), alt: `${post.title} – Fachartikel von ${siteConfig.name}` },
         jsonLd: [
           ...base,
           breadcrumbNode([

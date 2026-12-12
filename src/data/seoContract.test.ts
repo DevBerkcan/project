@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { getStaticRoutes, getIndexableRoutes, getPageMeta, buildSitemapXml } from '../lib/pageSeo'
+import { getStaticRoutes, getIndexableRoutes, getPageMeta, buildSitemapXml, blogImagePath } from '../lib/pageSeo'
 import { siteConfig } from '../lib/siteConfig'
 import { buildLlmsTxt, buildLlmsFullTxt } from '../lib/llmsTxt'
 import { workProjects, allServices } from './siteContent'
@@ -160,6 +160,14 @@ describe('SEO contract', () => {
     }
     expect(organization.hasOfferCatalog.itemListElement).toHaveLength(allServices.length)
     expect(organization.makesOffer).toMatchObject({ price: '0', priceCurrency: 'EUR' })
+  })
+
+  it('gives every blog post its own generated preview image (run scripts/generate-social-images.mjs)', () => {
+    for (const post of blogPosts) {
+      const meta = getPageMeta(`/blog/${post.slug}`)
+      expect(meta.image?.url, post.slug).toBe(`${siteConfig.url}${blogImagePath(post.slug)}`)
+      expect(existsSync(`${projectRoot}/public${blogImagePath(post.slug)}`), `missing image for ${post.slug}`).toBe(true)
+    }
   })
 
   it('links only owner-confirmed social profiles from the organization schema', () => {

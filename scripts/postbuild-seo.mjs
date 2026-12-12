@@ -85,6 +85,14 @@ function applyPageMeta(templateHtml, appHtml, canonical, meta, siteUrl) {
     `    <meta name="twitter:description" content="${description}" />`,
   )
 
+  if (meta.image) {
+    const imageUrl = escapeHtml(meta.image.url)
+    const imageAlt = escapeHtml(meta.image.alt)
+    html = html.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${imageUrl}" />`)
+    html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/?>/, `<meta property="og:image:alt" content="${imageAlt}" />`)
+    html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${imageUrl}" />`)
+  }
+
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': meta.jsonLd })
   html = html.replace(
     /(<script type="application\/ld\+json" data-seo-jsonld>)[\s\S]*?(<\/script>)/,

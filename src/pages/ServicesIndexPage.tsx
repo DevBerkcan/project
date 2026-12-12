@@ -14,7 +14,7 @@ export default function ServicesIndexPage() {
               <p className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60">Was wir entwickeln</p>
               <h1 className="mt-6 font-display font-semibold text-[16vw] md:text-[10vw] leading-[0.85] tracking-[-0.03em]">Alle<br /><span className="text-stroke">Leistungen</span><span className="mt-6 block text-base md:text-lg font-normal leading-snug tracking-normal text-brand-light/70">Softwareentwicklung, Webdesign & KI-Automatisierung aus Wuppertal</span></h1>
             </div>
-            <p className="max-w-sm text-brand-light/70 leading-relaxed">Softwareentwicklung, Webdesign, KI-Automatisierung, Cloud-Betrieb und App-Entwicklung für Unternehmen in Wuppertal, Düsseldorf und NRW — von der Analyse bis zum laufenden Betrieb.</p>
+            <p className="max-w-sm text-brand-light/70 leading-relaxed">Softwareentwicklung, Webdesign, KI-Automatisierung, Cloud-Betrieb und App-Entwicklung für Unternehmen in Wuppertal und NRW — von der Analyse bis zum laufenden Betrieb.</p>
           </div>
         </section>
 
@@ -66,7 +66,7 @@ export default function ServicesIndexPage() {
             ))}
             <article className="group border-t border-brand-light/15 py-8">
               <h3 className="font-display font-semibold text-2xl md:text-4xl leading-tight transition-colors duration-300 group-hover:text-brand-primary">
-                <Link to={routes.region}>Leistungsgebiet Wuppertal, Düsseldorf & NRW</Link>
+                <Link to={routes.region}>Leistungsgebiet Wuppertal & NRW</Link>
               </h3>
               <p className="mt-4 max-w-xl text-brand-light/70 leading-relaxed">Von wo aus wir arbeiten, welche Regionen wir betreuen und wie die Zusammenarbeit remote und vor Ort abläuft.</p>
             </article>

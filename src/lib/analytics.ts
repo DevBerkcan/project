@@ -1,3 +1,16 @@
+import { CONSENT_CATEGORIES, hasConsent } from './consent'
+
+// The four page/product events already have dedicated GTM tags. Only send
+// contact signals here. The project form opens a mail client, so it cannot
+// confirm delivery and must never count as a completed lead.
+const contactSignals: Partial<Record<AnalyticsEvent, string>> = {
+  contactStarted: 'project_form_start',
+  contactSubmitted: 'project_mailto_open',
+  phoneClicked: 'phone_click',
+  emailClicked: 'email_click',
+  formError: 'project_form_error',
+}
+
 export type AnalyticsEvent =
   | 'projectCtaClicked'
   | 'contactStarted'
@@ -26,6 +39,12 @@ export function trackEvent(event: AnalyticsEvent, payload?: Record<string, strin
   if (typeof window === 'undefined' || !window.ggGtmActive) return
   window.dataLayer = window.dataLayer ?? []
   window.dataLayer.push({ event, ...payload })
+
+  const signal = contactSignals[event]
+  if (!signal || !hasConsent(CONSENT_CATEGORIES.tagManager) || !hasConsent(CONSENT_CATEGORIES.analytics)) return
+  // Use the existing Google tag. Never forward field values or link targets.
+  const google = window as Window & { gtag?: (command: 'event', name: string, options: { send_to: string }) => void }
+  google.gtag?.('event', signal, { send_to: 'G-GHW7M6WP8M' })
 }
 
 /**

@@ -29,7 +29,7 @@ export default function AboutPage() {
             <span className="mt-6 block text-xl md:text-3xl font-normal leading-snug tracking-normal text-brand-light/80">Gentle Group Studios – Softwareagentur aus Wuppertal</span>
           </h1>
           <p className="mt-10 max-w-3xl text-xl leading-relaxed text-brand-light/80">
-            Gentle Group Studios entwickelt individuelle Software, Web-Apps, Websites und KI-Automatisierungen – von der Strategie über Design und Entwicklung bis zum laufenden Betrieb. Unser Sitz ist in {siteConfig.location.locality}; wir arbeiten für Unternehmen in Wuppertal, Düsseldorf, ganz NRW und deutschlandweit.
+            Gentle Group Studios entwickelt individuelle Software, Web-Apps, Websites und KI-Automatisierungen – von der Strategie über Design und Entwicklung bis zum laufenden Betrieb. Unser Sitz ist in {siteConfig.location.locality}; wir arbeiten für Unternehmen in ganz NRW und deutschlandweit.
           </p>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-brand-light/70">
             Unter dem Namen GentleSuite entwickeln wir außerdem eigene Softwareprodukte. So kennen wir beide Seiten: Projekte für Kunden und den Betrieb eigener Produkte.

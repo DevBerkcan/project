@@ -8,7 +8,7 @@ const post: BlogPost = {
   excerpt:
     'Wer eine Agentur für Software, Web-App oder Website sucht, vergleicht oft Preise und Portfolios. Wichtiger sind Arbeitsweise, Eigentum am Code und Betrieb nach dem Launch. Eine Checkliste.',
   metaDescription:
-    'Softwareagentur finden in Wuppertal, Düsseldorf oder NRW: 8 Fragen zu Referenzen, Vorgehen, Code-Eigentum, Betrieb und Kosten, die Sie vorab klären.',
+    'Softwareagentur finden in Wuppertal und NRW: 8 Fragen zu Referenzen, Vorgehen, Code-Eigentum, Betrieb und Kosten, die Sie vorab klären.',
   datePublished: '2026-11-27',
   dateModified: '2026-11-30',
   relatedServiceIds: ['software', 'webapp', 'web'],
@@ -16,7 +16,7 @@ const post: BlogPost = {
   body: [
     {
       type: 'paragraph',
-      text: 'Ob in Wuppertal, Düsseldorf oder anderswo in NRW: Die Auswahl an Agenturen für Software, Web-Apps und Websites ist groß. Portfolios und Preise allein sagen wenig darüber aus, ob ein Projekt gelingt. Diese acht Fragen helfen, Angebote vergleichbar zu machen.',
+      text: 'Ob in Wuppertal oder anderswo in NRW: Die Auswahl an Agenturen für Software, Web-Apps und Websites ist groß. Portfolios und Preise allein sagen wenig darüber aus, ob ein Projekt gelingt. Diese acht Fragen helfen, Angebote vergleichbar zu machen.',
     },
     { type: 'heading', text: '1. Gibt es Referenzen, die Ihrem Vorhaben ähneln?' },
     {
@@ -61,7 +61,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'So beantworten wir diese Fragen' },
     {
       type: 'paragraph',
-      text: 'Gentle Group Studios hat seinen Sitz in Wuppertal und arbeitet für Unternehmen in Wuppertal, Düsseldorf und ganz NRW. Jedes Projekt beginnt mit einem kostenlosen Erstgespräch und einer Analyse, wir entwickeln in Etappen mit sichtbaren Zwischenständen und bleiben nach dem Launch für Betrieb und Weiterentwicklung ansprechbar. Wie das im Detail aussieht, beschreibt unsere Seite zur [individuellen Softwareentwicklung in Wuppertal und NRW](/leistungen/individuelle-softwareentwicklung). Fallstudien mit Ausgangslage, Lösung und Ergebnis finden Sie in unseren Referenzen.',
+      text: 'Gentle Group Studios hat seinen Sitz in Wuppertal und arbeitet für Unternehmen in Wuppertal und ganz NRW. Jedes Projekt beginnt mit einem kostenlosen Erstgespräch und einer Analyse, wir entwickeln in Etappen mit sichtbaren Zwischenständen und bleiben nach dem Launch für Betrieb und Weiterentwicklung ansprechbar. Wie das im Detail aussieht, beschreibt unsere Seite zur [individuellen Softwareentwicklung in Wuppertal und NRW](/leistungen/individuelle-softwareentwicklung). Fallstudien mit Ausgangslage, Lösung und Ergebnis finden Sie in unseren Referenzen.',
     },
     { type: 'link', text: 'Referenzen von Gentle Group Studios ansehen', to: '/projekte' },
   ],

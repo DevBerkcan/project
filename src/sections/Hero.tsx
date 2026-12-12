@@ -43,7 +43,7 @@ export default function Hero({ started }: { started: boolean }) {
           {/* Rendered without an entrance animation so the page topic is visible before JavaScript runs. */}
           <h1 className="max-w-xl text-base md:text-lg font-normal leading-relaxed text-brand-light/80">
             <span className="block font-semibold text-brand-light">Softwareagentur aus Wuppertal</span>
-            für individuelle Software, Web-Apps, Websites und KI-Automatisierung — für Unternehmen in Düsseldorf und ganz NRW.
+            für individuelle Software, Web-Apps, Websites und KI-Automatisierung — für Unternehmen in ganz NRW.
           </h1>
           <MotionLink
             to={routes.projectStart}

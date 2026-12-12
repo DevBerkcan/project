@@ -11,14 +11,13 @@ import FaqList from '../components/FaqList'
 // Served regions as confirmed by the owner; no further office locations.
 const servedRegions = [
   ['Wuppertal', 'Unser Sitz. Termine vor Ort sind hier am einfachsten möglich.'],
-  ['Düsseldorf', 'Kein eigenes Büro – Zusammenarbeit remote und projektbezogen vor Ort.'],
   ['Nordrhein-Westfalen', 'Unternehmen in ganz NRW betreuen wir remote und bei Bedarf vor Ort.'],
   ['Deutschland', 'Softwareprojekte setzen wir auch deutschlandweit um, dann überwiegend remote.'],
 ] as const
 
 const collaboration = [
   ['Kostenloses Erstgespräch', 'Per Video oder telefonisch klären wir Ziel, Ausgangslage und Rahmen Ihres Vorhabens – das Erstgespräch ist kostenlos.'],
-  ['Analyse vor Ort, wenn sinnvoll', 'Wenn Abläufe im Betrieb verstanden werden müssen, kommen wir projektbezogen zu Ihnen — in Wuppertal, Düsseldorf oder anderswo in NRW.'],
+  ['Analyse vor Ort, wenn sinnvoll', 'Wenn Abläufe im Betrieb verstanden werden müssen, kommen wir projektbezogen zu Ihnen — in Wuppertal oder anderswo in NRW.'],
   ['Entwicklung in Etappen', 'Sie sehen regelmäßig funktionierende Zwischenstände und entscheiden auf dieser Grundlage über die nächsten Schritte.'],
   ['Betrieb & Weiterentwicklung', 'Nach dem Launch bleiben wir Ansprechpartner für Betrieb, Updates und neue Anforderungen.'],
 ] as const
@@ -35,9 +34,9 @@ export default function RegionPage() {
         <p className="mt-16 text-xs uppercase tracking-[0.25em] text-brand-primary">Leistungsgebiet</p>
         <h1 className="mt-6 max-w-5xl font-display font-semibold text-5xl md:text-[7vw] leading-[0.9]">
           <span className="block text-3xl md:text-[3vw] leading-tight text-brand-light/80">Softwareagentur für</span>
-          Wuppertal, Düsseldorf<br /><span className="text-stroke">& Nordrhein-Westfalen.</span>
+          Wuppertal<br /><span className="text-stroke">& Nordrhein-Westfalen.</span>
         </h1>
-        <p className="mt-10 max-w-3xl text-xl leading-relaxed text-brand-light/80">Gentle Group Studios ist in Wuppertal ansässig und entwickelt individuelle Software, Web-Apps, Websites und KI-Automatisierungen für Unternehmen in Wuppertal, Düsseldorf und ganz Nordrhein-Westfalen. Wir haben kein eigenes Büro in Düsseldorf — die Zusammenarbeit läuft remote und, wenn es sinnvoll ist, projektbezogen vor Ort. Softwareprojekte setzen wir auch deutschlandweit um.</p>
+        <p className="mt-10 max-w-3xl text-xl leading-relaxed text-brand-light/80">Gentle Group Studios ist in Wuppertal ansässig und entwickelt individuelle Software, Web-Apps, Websites und KI-Automatisierungen für Unternehmen in Wuppertal und ganz Nordrhein-Westfalen. Wir beraten Sie online oder nach Absprache bei Ihnen vor Ort. Softwareprojekte setzen wir auch deutschlandweit um.</p>
         <Link to={routes.projectStart} onClick={() => trackEvent('projectCtaClicked', { location: 'region-hero' })} className="mt-10 inline-flex rounded-full bg-brand-primary px-7 py-4 text-sm uppercase tracking-[0.14em] text-brand-dark hover:bg-brand-secondary">Projekt besprechen ↗</Link>
 
         <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="region-location">

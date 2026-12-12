@@ -30,7 +30,7 @@ export default function ContactPage() {
           <span className="mt-6 block text-xl md:text-3xl font-normal leading-snug tracking-normal text-brand-light/80">Gentle Group Studios · Softwareagentur in Wuppertal</span>
         </h1>
         <p className="mt-10 max-w-3xl text-xl leading-relaxed text-brand-light/80">
-          Sie planen eine Software, Web-App, Website oder KI-Automatisierung? Schreiben Sie uns oder rufen Sie an. Wir arbeiten von Wuppertal aus für Unternehmen in Düsseldorf, ganz NRW und deutschlandweit.
+          Sie planen eine Software, Web-App, Website oder KI-Automatisierung? Schreiben Sie uns oder rufen Sie an. Wir arbeiten von Wuppertal aus für Unternehmen in ganz NRW und deutschlandweit.
         </p>
 
         <section className="mt-20 grid gap-px bg-brand-light/15 md:grid-cols-3" aria-label="Kontaktdaten">
@@ -75,7 +75,7 @@ export default function ContactPage() {
         <section className="mt-28 max-w-3xl" aria-labelledby="contact-region">
           <h2 id="contact-region" className="font-display font-semibold text-3xl md:text-4xl">Vor Ort in Wuppertal, remote in ganz NRW.</h2>
           <p className="mt-6 text-lg leading-relaxed text-brand-light/75">
-            Unser Sitz ist in Wuppertal. In Düsseldorf haben wir kein eigenes Büro – dort und im übrigen NRW arbeiten wir remote und kommen projektbezogen vor Ort, wenn es dem Projekt hilft.
+            Unser Sitz ist in Wuppertal. Wir beraten Sie online oder nach Absprache bei Ihnen vor Ort.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={routes.region} className="inline-flex rounded-full border border-brand-light/20 px-5 py-3 text-sm transition-colors hover:border-brand-primary hover:text-brand-primary">Leistungsgebiet ansehen →</Link>

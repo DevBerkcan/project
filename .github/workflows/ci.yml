@@ -1,0 +1,34 @@
+# Runs the same checks as a local release: lint, typecheck (part of build), tests
+# (SEO contract, consent gates, prerendered links, template guard) and the full
+# prerender build. Pull requests show the result before they are merged.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Check generated SEO files
+        run: |
+          for file in dist/sitemap.xml dist/robots.txt dist/llms.txt dist/llms-full.txt dist/404.html; do
+            test -s "$file" || { echo "missing or empty: $file"; exit 1; }
+          done
+          grep -q '<loc>https://www.gentlegroup.de/</loc>' dist/sitemap.xml

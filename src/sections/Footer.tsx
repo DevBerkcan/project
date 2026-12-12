@@ -5,6 +5,7 @@ import { scrollToTop } from '../lib/scroll'
 import { siteConfig, copyrightNotice } from '../lib/siteConfig'
 import { findService } from '../data/siteContent'
 import { routes } from '../lib/routes'
+import { industries } from '../data/industries'
 import { trackEvent } from '../lib/analytics'
 import LegalCockpitSeal from '../components/LegalCockpitSeal'
 
@@ -46,7 +47,7 @@ const menu: { label: string; href: string }[] = [
   { label: 'Leistungen', href: routes.services },
   { label: 'GentleSuite', href: routes.gentlesuite },
   { label: 'Leistungsgebiet', href: routes.region },
-  { label: 'Beauty & Kosmetik', href: routes.industry('beauty-kosmetik') },
+  ...industries.map((industry) => ({ label: industry.name, href: routes.industry(industry.slug) })),
   { label: 'Über uns', href: routes.about },
   { label: 'Kontakt', href: routes.contact },
   { label: 'Blog', href: routes.blog },

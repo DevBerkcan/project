@@ -38,7 +38,7 @@ export default function BlogPostPage() {
             <> · Aktualisiert am <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time></>
           )}
         </p>
-        <h1 className="mt-6 max-w-4xl font-display font-semibold text-5xl md:text-7xl leading-[0.95]">{post.title}</h1>
+        <h1 lang="de" className="mt-6 max-w-4xl font-display font-semibold text-4xl sm:text-5xl md:text-7xl leading-[0.95] hyphens-auto break-words">{post.title}</h1>
         <p className="mt-8 max-w-2xl text-xl leading-relaxed text-brand-light/80">{post.excerpt}</p>
 
         <div className="mt-16 border-t border-brand-light/15 pt-10">

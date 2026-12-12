@@ -357,3 +357,9 @@ a:focus-visible {
     cursor: none !important;
   }
 }
+
+/* Keep the lighter violet on dark surfaces. On light sections the
+ * secondary text, including small links, needs a deeper shade. */
+:where(#products, #team, #faq).bg-brand-light :is(span, a).text-brand-secondary {
+  color: #6834bb;
+}

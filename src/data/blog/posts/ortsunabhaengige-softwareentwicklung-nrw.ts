@@ -14,7 +14,7 @@ const post: BlogPost = {
   body: [
     {
       type: 'paragraph',
-      text: 'Gentle Group Studios ist in Wuppertal ansässig und betreut Unternehmen in Wuppertal, Düsseldorf und Nordrhein-Westfalen als Leistungsgebiet. Das bedeutet nicht, dass es in jeder dieser Städte ein eigenes Büro gibt — die meisten Projekte laufen remote, ergänzt um projektbezogene Abstimmungen vor Ort, wenn es sinnvoll ist.',
+      text: 'Von Wuppertal aus betreut Gentle Group Studios Unternehmen in ganz NRW. Die meisten Projekte laufen online. Bei Bedarf stimmen wir uns direkt im Betrieb ab.',
     },
     {
       type: 'heading',
@@ -38,7 +38,7 @@ const post: BlogPost = {
     },
     {
       type: 'link',
-      text: 'Mehr zum Leistungsgebiet Wuppertal, Düsseldorf und NRW',
+      text: 'Mehr zum Leistungsgebiet Wuppertal und NRW',
       to: '/leistungsgebiet',
     },
   ],

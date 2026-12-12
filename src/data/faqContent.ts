@@ -15,9 +15,9 @@ export const faqs: FaqItem[] = [
       'Vor allem für kleine und mittelständische Unternehmen, deren Abläufe mit Standardsoftware nicht weiterkommen, die Prozesse digitalisieren möchten oder eine professionelle Website, ein Buchungssystem oder ein CRM brauchen.',
   },
   {
-    question: 'Arbeitet Gentle Group Studios auch für Unternehmen in Düsseldorf?',
+    question: 'Arbeitet Gentle Group Studios auch für Unternehmen außerhalb von Wuppertal?',
     answer:
-      'Ja. Gentle Group Studios hat seinen Sitz in Wuppertal und arbeitet für Unternehmen in Düsseldorf, Wuppertal und ganz Nordrhein-Westfalen — remote und, wenn es dem Projekt hilft, projektbezogen vor Ort. Softwareprojekte setzen wir auch deutschlandweit um.',
+      'Ja. Gentle Group Studios hat seinen Sitz in Wuppertal und arbeitet für Unternehmen in Wuppertal und ganz Nordrhein-Westfalen — remote und, wenn es dem Projekt hilft, projektbezogen vor Ort. Softwareprojekte setzen wir auch deutschlandweit um.',
   },
   {
     question: 'Was kostet ein Projekt?',
@@ -53,14 +53,14 @@ export const faqs: FaqItem[] = [
 
 export const regionFaqs: FaqItem[] = [
   {
-    question: 'Hat Gentle Group Studios ein Büro in Düsseldorf?',
+    question: 'Wo hat Gentle Group Studios seinen Sitz?',
     answer:
-      'Nein. Gentle Group Studios ist in Wuppertal ansässig und betreut Unternehmen in Düsseldorf und ganz NRW als Leistungsgebiet, remote und projektbezogen.',
+      'Unser Sitz ist in Wuppertal. Für Projektbesprechungen kommen wir nach Absprache zu Ihnen vor Ort.',
   },
   {
     question: 'Ist eine Zusammenarbeit auch remote möglich?',
     answer:
-      'Ja. Abstimmungen laufen remote und, wenn sinnvoll, projektbezogen vor Ort. Das Leistungsgebiet umfasst Wuppertal, Düsseldorf und Nordrhein-Westfalen; Softwareprojekte setzen wir auch deutschlandweit um.',
+      'Ja. Abstimmungen laufen remote und, wenn sinnvoll, projektbezogen vor Ort. Das Leistungsgebiet umfasst Wuppertal und Nordrhein-Westfalen; Softwareprojekte setzen wir auch deutschlandweit um.',
   },
   {
     question: 'Für welche Unternehmen in der Region entwickelt Gentle Group Studios?',

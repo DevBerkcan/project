@@ -75,7 +75,9 @@ export default function ProjectStartPage() {
       if (!form.email.trim() || !EMAIL_PATTERN.test(form.email)) next.email = 'Bitte geben Sie eine gültige E-Mail-Adresse an.'
     }
     setErrors(next)
-    return Object.keys(next).length === 0
+    const failed = Object.keys(next)
+    if (failed.length > 0) trackEvent('formError', { step: String(index + 1), fields: failed.join(',') })
+    return failed.length === 0
   }
 
   const goNext = () => {

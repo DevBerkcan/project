@@ -77,6 +77,7 @@ export default function Footer() {
             <div className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60 mb-4">Kontakt</div>
             <a href={`mailto:${siteConfig.email}`} data-cursor className="block [overflow-wrap:anywhere] hover:text-brand-primary transition-colors">{siteConfig.email}</a>
             <a href={`tel:${siteConfig.phone.e164}`} data-cursor className="block mt-1 hover:text-brand-primary transition-colors">{siteConfig.phone.display}</a>
+            <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" data-cursor className="block mt-1 hover:text-brand-primary transition-colors">Instagram<span className="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
             <Link to={routes.projectStart} data-cursor className="block mt-3 text-brand-primary hover:text-brand-light transition-colors" onClick={() => trackEvent('projectCtaClicked', { location: 'footer-kontakt' })}>Projekt starten ↗</Link>
           </div>
           <div>

@@ -161,6 +161,11 @@ describe('SEO contract', () => {
     expect(organization.makesOffer).toMatchObject({ price: '0', priceCurrency: 'EUR' })
   })
 
+  it('links only owner-confirmed social profiles from the organization schema', () => {
+    const organization = getPageMeta('/').jsonLd[0] as { sameAs?: string[] }
+    expect(organization.sameAs).toEqual(['https://www.instagram.com/gentlegroupstudios/'])
+  })
+
   it('never reintroduces fabricated schema types (Review, AggregateRating, SearchAction)', () => {
     const pageSeoSource = readFileSync(`${projectRoot}/src/lib/pageSeo.ts`, 'utf8')
 

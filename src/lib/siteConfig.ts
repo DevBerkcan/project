@@ -6,8 +6,9 @@ export const siteConfig = {
   // Approved for public use by the owner (2026-11-09); same number as in the imprint.
   phone: { display: '+49 175 4701892', e164: '+491754701892' },
   founder: { name: 'Berk-Can Atesoglu', jobTitle: 'Founder & Lead Developer' },
-  // Verified social profiles only (exact URLs). Empty until supplied.
-  sameAs: [] as string[],
+  // Verified social profiles only (exact URLs). Instagram confirmed by the owner (2026-12-12).
+  sameAs: ['https://www.instagram.com/gentlegroupstudios/'] as string[],
+  instagram: 'https://www.instagram.com/gentlegroupstudios/',
   defaultImage: 'https://www.gentlegroup.de/og-default.png',
   defaultImageAlt: 'Gentle Group Studios — individuelle Software, Web-Apps, Websites und KI-Automatisierung',
   logo: 'https://www.gentlegroup.de/logo/gentle-group-studios-navy.png',

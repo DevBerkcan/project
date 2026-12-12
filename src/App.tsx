@@ -21,6 +21,7 @@ import Nav from './components/Nav'
 import { setLenis, scrollToTop } from './lib/scroll'
 import Seo from './components/Seo'
 import { watchConsent } from './lib/consent'
+import { watchContactClicks } from './lib/analytics'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -48,6 +49,7 @@ export default function App() {
   }, [])
 
   useEffect(() => watchConsent(), [])
+  useEffect(() => watchContactClicks(), [])
 
   return (
     <>

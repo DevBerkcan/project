@@ -137,7 +137,8 @@ describe('SEO contract', () => {
     for (const service of allServices) {
       expect(llms).toContain(`${siteConfig.url}/leistungen/${service.slug}`)
     }
-    expect(llms).toContain('Kein Büro in Düsseldorf')
+    expect(llms).toContain('Sitz: Wuppertal')
+    expect(llms).not.toMatch(/d(?:ü|ue|u)sseldorf/i)
   })
 
   it('publishes a full-text llms-full.txt covering every service, case study and article (GEO)', () => {

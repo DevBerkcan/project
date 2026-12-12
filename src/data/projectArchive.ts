@@ -93,7 +93,7 @@ export const projectArchive: ArchivedProject[] = [
   },
   {
     title: 'VIPShuttle24',
-    description: 'Elegante Landing Page für erstklassigen Chauffeur-Service in Düsseldorf und NRW. Diskretion, Pünktlichkeit und Komfort im Mittelpunkt.',
+    description: 'Elegante Landing Page für erstklassigen Chauffeur-Service in NRW. Diskretion, Pünktlichkeit und Komfort im Mittelpunkt.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Vercel'],
     services: ['Professionelle Landing Page', 'Next.js für schnelle Ladezeiten', 'Responsives Design', 'TypeScript'],
     href: 'https://vipshuttle-24.de/',

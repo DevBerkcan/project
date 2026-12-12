@@ -223,6 +223,24 @@ function webPageNode(pathname: string, name: string, type: 'WebPage' | 'ContactP
   }
 }
 
+function itemListNode(
+  name: string,
+  entries: readonly { title: string; slug: string }[],
+  route: (slug: string) => string,
+): JsonLdNode {
+  return {
+    '@type': 'ItemList',
+    name,
+    numberOfItems: entries.length,
+    itemListElement: entries.map(({ title, slug }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: title,
+      url: absoluteUrl(route(slug)),
+    })),
+  }
+}
+
 function faqPageNode(items: FaqItem[]): JsonLdNode {
   return {
     '@type': 'FAQPage',
@@ -306,6 +324,7 @@ export function getPageMeta(pathname: string): PageMeta {
           { name: 'Start', path: routes.home },
           { name: 'Projekte', path: routes.projects },
         ]),
+        itemListNode('Projekte', workProjects, routes.project),
       ],
     }
   }
@@ -398,6 +417,7 @@ export function getPageMeta(pathname: string): PageMeta {
           { name: 'Start', path: routes.home },
           { name: 'Leistungen', path: routes.services },
         ]),
+        itemListNode('Leistungen', allServices, routes.service),
       ],
     }
   }
@@ -429,6 +449,7 @@ export function getPageMeta(pathname: string): PageMeta {
           { name: 'Start', path: routes.home },
           { name: 'Blog', path: routes.blog },
         ]),
+        itemListNode('Blog', blogPosts, routes.post),
       ],
     }
   }

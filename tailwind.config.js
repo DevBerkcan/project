@@ -8,6 +8,7 @@ module.exports = {
         brand: {
           primary: "var(--color-brand-primary)",
           secondary: "var(--color-brand-secondary)",
+          "secondary-dark": "var(--color-brand-secondary-dark)",
           dark: "var(--color-brand-dark)",
           light: "var(--color-brand-light)",
         },

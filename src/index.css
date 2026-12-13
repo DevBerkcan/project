@@ -56,6 +56,8 @@
 :root {
   --color-brand-primary: #d7ff3f;
   --color-brand-secondary: #a97aff;
+  /* Deeper Tropical Indigo for secondary text on light surfaces (AA on Ghost White). */
+  --color-brand-secondary-dark: #6834bb;
   --color-brand-dark: #010a30;
   --color-brand-light: #f0eff4;
   --color-background: var(--color-brand-dark);
@@ -361,5 +363,5 @@ a:focus-visible {
 /* Keep the lighter violet on dark surfaces. On light sections the
  * secondary text, including small links, needs a deeper shade. */
 :where(#products, #team, #faq).bg-brand-light :is(span, a).text-brand-secondary {
-  color: #6834bb;
+  color: var(--color-brand-secondary-dark);
 }

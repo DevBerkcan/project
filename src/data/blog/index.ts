@@ -17,6 +17,9 @@ import softwareagenturFindenWoraufAchten from './posts/softwareagentur-finden-wo
 import webAppOderNativeApp from './posts/web-app-oder-native-app'
 import webagenturOderSoftwareagentur from './posts/webagentur-oder-softwareagentur'
 import excelDurchIndividuelleSoftwareErsetzen from './posts/excel-durch-individuelle-software-ersetzen'
+import kiAgentOderChatbot from './posts/ki-agent-oder-chatbot'
+import schnittstellenApiEntwicklung from './posts/schnittstellen-api-entwicklung'
+import kundenportalEntwickelnLassen from './posts/kundenportal-entwickeln-lassen'
 
 export const blogPosts: BlogPost[] = [
   individuelleSoftwareVsStandardsoftware,
@@ -37,6 +40,9 @@ export const blogPosts: BlogPost[] = [
   webAppOderNativeApp,
   webagenturOderSoftwareagentur,
   excelDurchIndividuelleSoftwareErsetzen,
+  kiAgentOderChatbot,
+  schnittstellenApiEntwicklung,
+  kundenportalEntwickelnLassen,
 ].sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 
 export type { BlogPost, BlogBlock } from './types'

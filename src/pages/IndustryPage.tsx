@@ -70,8 +70,8 @@ export default function IndustryPage() {
         </section>
 
         <section className="mt-28 border-t border-brand-light/15 pt-12" aria-labelledby="industry-cta">
-          <h2 id="industry-cta" className="max-w-4xl font-display font-semibold text-3xl md:text-5xl leading-tight">Website, Online-Buchung oder Preisrechner für Ihr Studio?</h2>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-brand-light/75">Im kostenlosen Erstgespräch klären wir, was Ihr Studio wirklich braucht: eine neue Website, eine Online-Buchung, einen Preisrechner oder eine Kombination daraus – und in welcher Reihenfolge sich die Umsetzung lohnt.</p>
+          <h2 id="industry-cta" className="max-w-4xl font-display font-semibold text-3xl md:text-5xl leading-tight">{industry.ctaHeading}</h2>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-brand-light/75">{industry.ctaText}</p>
           <Link to={routes.projectStart} onClick={() => trackEvent('projectCtaClicked', { location: `industry-${industry.slug}-end` })} className="mt-8 inline-flex rounded-full bg-brand-primary px-7 py-4 text-sm uppercase tracking-[0.14em] text-brand-dark transition-colors hover:bg-brand-secondary">Kostenloses Erstgespräch anfragen ↗</Link>
         </section>
 
@@ -82,7 +82,9 @@ export default function IndustryPage() {
               {services.map((service) => (
                 <li key={service.id}><Link to={routes.service(service.slug)} className="font-display font-semibold text-xl md:text-2xl hover:text-brand-primary transition-colors">{service.title} →</Link></li>
               ))}
-              <li><Link to={routes.gentlesuite} className="font-display font-semibold text-xl md:text-2xl hover:text-brand-primary transition-colors">GentleSuite: GentleBook & GentleCalc →</Link></li>
+              {industry.extraLinks?.map((link) => (
+                <li key={link.to}><Link to={link.to} className="font-display font-semibold text-xl md:text-2xl hover:text-brand-primary transition-colors">{link.text} →</Link></li>
+              ))}
             </ul>
           </div>
           <div className="border-t border-brand-light/15 pt-8">

@@ -3,13 +3,14 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'website-relaunch-wann-er-sich-lohnt',
   title: 'Website-Relaunch: Wann er sich lohnt und wie er gelingt',
-  seoTitle: 'Website-Relaunch: Wann er sich lohnt und wie er gelingt',
+  seoTitle: 'Website-Relaunch: Wann er sich lohnt + SEO-Checkliste',
   category: 'Webdesign',
   excerpt:
     'Nicht jede ältere Website braucht einen Relaunch. Woran Sie erkennen, dass Anpassungen nicht mehr reichen, und worauf es ankommt, damit Sichtbarkeit bei Google erhalten bleibt.',
   metaDescription:
     'Website-Relaunch oder Überarbeitung? Woran Sie erkennen, dass sich ein Relaunch lohnt, und wie Sie Rankings, Inhalte und Anfragen dabei sicher mitnehmen.',
   datePublished: '2026-11-27',
+  dateModified: '2026-12-13',
   relatedServiceIds: ['web'],
   body: [
     {
@@ -28,7 +29,7 @@ const post: BlogPost = {
         'Barrierefreiheit wurde bisher nicht berücksichtigt.',
       ],
     },
-    { type: 'heading', text: 'Sichtbarkeit bei Google mitnehmen' },
+    { type: 'heading', text: 'SEO-Checkliste: Relaunch ohne Ranking-Verlust' },
     {
       type: 'paragraph',
       text: 'Der häufigste Fehler bei einem Relaunch ist der Verlust von Rankings. Er entsteht, wenn sich Adressen ändern, ohne dass alte URLs weitergeleitet werden, oder wenn gut rankende Inhalte wegfallen. Vor dem Start gehört deshalb eine Bestandsaufnahme dazu: Welche Seiten bringen heute Besucher und Anfragen?',

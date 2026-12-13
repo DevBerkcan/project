@@ -3,13 +3,14 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'web-app-oder-native-app',
   title: 'Web-App oder native App? Eine Entscheidungshilfe für Unternehmen',
-  seoTitle: 'Web-App oder native App? Eine Entscheidungshilfe',
+  seoTitle: 'Web-App vs. native App: Unterschiede & Entscheidungshilfe',
   category: 'Web-Apps',
   excerpt:
     'Eine Web-App läuft im Browser auf jedem Gerät, eine native App wird für Android und iOS installiert. Wann welche Variante passt – und warum oft beides auf einer gemeinsamen Datenbasis sinnvoll ist.',
   metaDescription:
     'Web-App oder native App für Android und iOS? Unterschiede bei Zugriff, Gerätefunktionen und Pflege – und wann beide auf einer Datenbasis sinnvoll sind.',
   datePublished: '2026-11-27',
+  dateModified: '2026-12-13',
   relatedServiceIds: ['webapp', 'mobile'],
   relatedProjectSlugs: ['emma-solution', 'teretnjaci'],
   body: [

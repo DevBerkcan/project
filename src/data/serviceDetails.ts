@@ -25,13 +25,13 @@ export interface ServiceDetail {
 
 export const serviceDetails: Record<string, ServiceDetail> = {
   software: {
-    seoTitle: 'Individuelle Software aus Wuppertal für NRW | Gentle Group Studios',
+    seoTitle: 'Individualsoftware aus Wuppertal für NRW | Gentle Group Studios',
     metaDescription:
-      'Softwareagentur aus Wuppertal: individuelle Software, Portale und Schnittstellen für Unternehmen in NRW. Mit Analyse, Etappen und Betrieb.',
+      'Individualsoftware aus Wuppertal: Business-Software, Portale und Schnittstellen für Unternehmen in NRW – mit Analyse, Etappen und Betrieb.',
     eyebrow: 'Leistung 01 — Softwareentwicklung',
     h1: 'Softwareagentur aus Wuppertal für individuelle Softwareentwicklung',
     lead:
-      'Wenn wichtige Abläufe über Excel-Listen, E-Mails und mehrere Programme laufen oder Standardsoftware Ihren Prozess nur mit Umwegen abbildet, entwickeln wir eine Software, die genau zu Ihrem Unternehmen passt. Als Softwareagentur aus Wuppertal begleiten wir Unternehmen in Wuppertal und ganz NRW von der ersten Analyse über die Umsetzung bis zum laufenden Betrieb – remote und bei Bedarf vor Ort.',
+      'Wenn wichtige Abläufe über Excel-Listen, E-Mails und mehrere Programme laufen oder Standardsoftware Ihren Prozess nur mit Umwegen abbildet, entwickeln wir eine Individualsoftware, die genau zu Ihrem Unternehmen passt. Als Softwareagentur aus Wuppertal begleiten wir Unternehmen in Wuppertal und ganz NRW von der ersten Analyse über die Umsetzung bis zum laufenden Betrieb – remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Welche Probleme individuelle Software löst',
@@ -50,7 +50,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           'Kunden- und Partnerportale mit Rollen und Rechten',
           'Dashboards, die relevante Daten an einem Ort zusammenführen',
           'Schnittstellen (APIs) und Integrationen zu bestehenden Systemen',
-          'Die Ablösung gewachsener Excel- oder Access-Lösungen durch eine wartbare Anwendung',
+          'Die Ablösung gewachsener Excel- oder Access-Lösungen durch eine wartbare Anwendung – wie das gelingt, zeigt unser Artikel [Excel durch individuelle Software ersetzen](/blog/excel-durch-individuelle-software-ersetzen)',
           'Betrieb und Weiterentwicklung Ihrer Software nach dem Launch',
         ],
       },
@@ -58,7 +58,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         heading: 'Aus der Praxis: Catering-Software für Daily Gourmet',
         paragraphs: [
           'Bei Daily Gourmet liefen Speiseplanung, Bestellungen, Produktion, Einkauf und Auslieferung als getrennte Abläufe. Wir haben eine [individuelle Catering-Software für Daily Gourmet](/projekte/daily-gourmet) entwickelt, die alle Schritte in einem zentralen System verbindet: Speisepläne werden wöchentlich veröffentlicht, Einrichtungen bestellen ihre Portionen, das System berechnet den Zutatenbedarf und unterstützt die Planung der Lieferrouten.',
-          'Das Ergebnis ist ein durchgängiger digitaler Prozess mit einer zentralen Datenbasis statt mehrerer getrennter Werkzeuge.',
+          'Das Ergebnis ist ein durchgängiger digitaler Prozess mit einer zentralen Datenbasis statt mehrerer getrennter Werkzeuge. Weitere Beispiele nach Branche finden Sie auf unseren Seiten zu [Logistiksoftware](/branchen/logistik-transport) und [Catering-Software](/branchen/catering-gemeinschaftsverpflegung).',
         ],
       },
       {
@@ -117,9 +117,9 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     metaDescription:
       'Webdesign aus Wuppertal: Website erstellen lassen mit Strategie, UX/UI-Design und Entwicklung – schnell, barrierearm und gut auffindbar. Für NRW.',
     eyebrow: 'Leistung 02 — Websites',
-    h1: 'Webdesign & Webentwicklung aus Wuppertal',
+    h1: 'Webdesign aus Wuppertal: Website erstellen lassen',
     lead:
-      'Eine Unternehmenswebsite soll verständlich erklären, was Sie anbieten, und Interessenten zu einer Anfrage führen. Wir verbinden Strategie, Design und Entwicklung zu Websites, die schnell laden, auf allen Geräten funktionieren und gefunden werden. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
+      'Eine Unternehmenswebsite soll verständlich erklären, was Sie anbieten, und Interessenten zu einer Anfrage führen. Als Webdesign-Studio aus Wuppertal verbinden wir Strategie, Design und Entwicklung zu Websites, die schnell laden, auf allen Geräten funktionieren und gefunden werden. Sie haben von der ersten Struktur bis zum Launch feste Ansprechpartner – für Unternehmen in Wuppertal und ganz NRW, remote und bei Bedarf vor Ort.',
     sections: [
       {
         heading: 'Typische Ausgangslagen',
@@ -139,6 +139,39 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           'Technisches SEO: saubere Metadaten, strukturierte Daten, Sitemap und Canonicals',
           'Barrierearme Umsetzung mit semantischem HTML, Tastaturbedienung und ausreichenden Kontrasten',
           'Klare Kontaktwege und Anfrageformulare',
+        ],
+      },
+      {
+        heading: 'Website erstellen lassen: So läuft es ab',
+        items: [
+          'Kostenloses Erstgespräch: Wir klären Ziel, Zielgruppen, Umfang und den Stand Ihrer heutigen Website.',
+          'Struktur und Inhalte: Wir legen fest, welche Seiten es gibt, welche Fragen sie beantworten und wohin sie Besucher führen.',
+          'Design: Sie sehen Entwürfe der wichtigsten Seiten auf Desktop und Smartphone, bevor entwickelt wird.',
+          'Entwicklung: Wir setzen die Website schnell, barrierearm und suchmaschinenfreundlich um.',
+          'Launch: Wir übernehmen Inhalte, richten Weiterleitungen alter Adressen ein und reichen die Sitemap bei Google ein.',
+          'Nach dem Launch: Auf Wunsch übernehmen wir Hosting, Updates und Erweiterungen.',
+        ],
+      },
+      {
+        heading: 'Neue Website oder Relaunch?',
+        paragraphs: [
+          'Wenn Sie bereits eine Website haben, muss nicht immer alles neu entstehen. Manchmal reicht es, Inhalte und Struktur gezielt zu überarbeiten. Woran Sie erkennen, dass sich ein kompletter Neustart lohnt, und wie Ihre Rankings dabei erhalten bleiben, beschreibt unser Artikel [Website-Relaunch: Wann er sich lohnt](/blog/website-relaunch-wann-er-sich-lohnt).',
+        ],
+      },
+      {
+        heading: 'Mehr als eine digitale Visitenkarte',
+        paragraphs: [
+          'Eine Website kann mit Ihrem Geschäft mitwachsen. Für das Ästhetikstudio Skinbloom Aesthetics haben wir zum Beispiel ein [Buchungssystem mit Studioverwaltung](/projekte/skinbloom-buchungssystem) entwickelt, auf das Interessierte direkt zugreifen können. Wie das für Studios aussieht, zeigt unsere Seite [Webdesign für Kosmetikstudios](/branchen/beauty-kosmetik).',
+          'Ob Online-Buchung, Kundenbereich oder Preisrechner: Wenn solche Funktionen absehbar sind, planen wir die Website von Anfang an so, dass sie sich später ohne Neubeginn erweitern lässt.',
+        ],
+      },
+      {
+        heading: 'Was Sie für den Start vorbereiten können',
+        items: [
+          'Ihr Ziel: Was sollen Besucher auf der Website tun – anrufen, anfragen, buchen oder sich informieren?',
+          'Ihre Leistungen und Zielgruppen, gern als Stichpunkte',
+          'Vorhandene Texte, Bilder und Ihr Logo',
+          'Zugänge zu Domain, bisherigem Hosting und, falls vorhanden, zur Google Search Console',
         ],
       },
       {
@@ -165,6 +198,16 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         question: 'Warum Next.js statt WordPress?',
         answer:
           'Next.js eignet sich besonders, wenn Ladezeit, individuelle Gestaltung und spätere Erweiterungen wichtig sind. WordPress kann sinnvoll sein, wenn viele Personen ohne technische Unterstützung Inhalte pflegen. Wir empfehlen die Lösung, die zu Ihrem Team passt.',
+      },
+      {
+        question: 'Arbeiten Sie nur für Unternehmen aus Wuppertal?',
+        answer:
+          'Nein. Unser Sitz ist in Wuppertal, wir erstellen Websites für Unternehmen in ganz NRW und darüber hinaus. Abstimmungen laufen per Video oder Telefon und bei Bedarf persönlich vor Ort.',
+      },
+      {
+        question: 'Können wir die Inhalte nach dem Launch selbst ändern?',
+        answer:
+          'Das klären wir zu Beginn. Wenn Ihr Team Inhalte regelmäßig selbst pflegen möchte, planen wir eine passende Pflegemöglichkeit ein. Alternativ übernehmen wir Änderungen für Sie.',
       },
     ],
     relatedIds: ['webapp', 'booking', 'operations'],

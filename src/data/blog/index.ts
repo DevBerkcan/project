@@ -16,6 +16,7 @@ import websiteRelaunchWannErSichLohnt from './posts/website-relaunch-wann-er-sic
 import softwareagenturFindenWoraufAchten from './posts/softwareagentur-finden-worauf-achten'
 import webAppOderNativeApp from './posts/web-app-oder-native-app'
 import webagenturOderSoftwareagentur from './posts/webagentur-oder-softwareagentur'
+import excelDurchIndividuelleSoftwareErsetzen from './posts/excel-durch-individuelle-software-ersetzen'
 
 export const blogPosts: BlogPost[] = [
   individuelleSoftwareVsStandardsoftware,
@@ -35,6 +36,7 @@ export const blogPosts: BlogPost[] = [
   softwareagenturFindenWoraufAchten,
   webAppOderNativeApp,
   webagenturOderSoftwareagentur,
+  excelDurchIndividuelleSoftwareErsetzen,
 ].sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 
 export type { BlogPost, BlogBlock } from './types'

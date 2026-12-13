@@ -205,6 +205,80 @@ export const industries: IndustryPage[] = [
       },
     ],
   },
+  {
+    slug: 'catering-gemeinschaftsverpflegung',
+    name: 'Catering & Gemeinschaftsverpflegung',
+    linkText: 'Catering-Software entwickeln lassen',
+    teaser:
+      'Catering-Software, die Speiseplanung, Bestellungen, Produktion, Einkauf und Auslieferung verbindet – mit dem Praxisbeispiel Daily Gourmet.',
+    seoTitle: 'Catering-Software entwickeln lassen | Gentle Group Studios',
+    metaDescription:
+      'Catering-Software aus Wuppertal: Speisepläne, Portionsbestellungen, Zutatenbedarf und Lieferrouten in einem System – Praxisbeispiel Daily Gourmet.',
+    eyebrow: 'Branche — Catering & Gemeinschaftsverpflegung',
+    h1: 'Catering-Software für Caterer und Gemeinschaftsverpflegung',
+    lead:
+      'Im Catering hängt jeder Schritt am vorherigen: Der Speiseplan bestimmt die Bestellungen, die Bestellungen bestimmen Produktion und Einkauf, und am Ende muss alles pünktlich bei den Einrichtungen ankommen. Laufen diese Schritte in Tabellen, E-Mails und getrennten Programmen, wird jede Woche neu abgeglichen. Wir entwickeln Catering-Software, die den gesamten Ablauf in einem System verbindet. Entwickelt in Wuppertal.',
+    casesHeading: 'Catering-Software in der Praxis: Daily Gourmet',
+    casesIntro:
+      'Für Daily Gourmet haben wir eine Plattform entwickelt, die den Catering-Prozess vom Speiseplan bis zur Auslieferung abbildet.',
+    cases: [
+      {
+        projectSlug: 'daily-gourmet',
+        heading: 'Vom wöchentlichen Speiseplan bis zur Lieferroute',
+        paragraphs: [
+          'Bei Daily Gourmet liefen Speiseplanung, Bestellungen, Produktion, Einkauf und Auslieferung als getrennte, nicht miteinander verbundene Abläufe. Wir haben eine [individuelle Catering-Software für Daily Gourmet](/projekte/daily-gourmet) entwickelt, die diese Schritte in einem zentralen System zusammenführt.',
+          'Wöchentliche Speisepläne werden im System veröffentlicht, und die belieferten Einrichtungen bestellen darauf ihre Portionen. Aus den Bestellungen berechnet die Software den Zutatenbedarf für Produktion und Einkauf und unterstützt die Planung der Lieferrouten.',
+          'Statt mehrerer getrennter Werkzeuge gibt es einen durchgängigen digitalen Prozess mit einer gemeinsamen Datenbasis.',
+        ],
+      },
+    ],
+    challenges: [
+      {
+        heading: 'Bestellungen kommen über viele Kanäle',
+        text: 'Wenn Einrichtungen per E-Mail, Telefon oder Formular bestellen, müssen Portionen von Hand zusammengetragen werden. Bestellen sie direkt auf den veröffentlichten Speiseplan, liegen alle Bestellungen vollständig und im selben Format vor.',
+      },
+      {
+        heading: 'Der Zutatenbedarf wird jede Woche neu gerechnet',
+        text: 'Aus Speiseplan und bestellten Portionen lässt sich der Zutatenbedarf automatisch ermitteln. Produktion und Einkauf arbeiten mit denselben Zahlen, statt Mengen aus mehreren Listen abzuleiten.',
+      },
+      {
+        heading: 'Die Auslieferung wird getrennt geplant',
+        text: 'Wenn Lieferrouten auf denselben Bestelldaten aufbauen, muss niemand Adressen und Mengen in ein weiteres Werkzeug übertragen. Änderungen an Bestellungen kommen so auch in der Tourenplanung an.',
+      },
+      {
+        heading: 'Standardsoftware passt nicht zum eigenen Ablauf',
+        text: 'Jeder Caterer arbeitet etwas anders: mit eigenen Bestellfristen, Menülinien oder Lieferzeiten. Wann sich eine Eigenentwicklung gegenüber fertiger Software lohnt, beschreibt unser Artikel [Individuelle Software vs. Standardsoftware](/blog/individuelle-software-vs-standardsoftware).',
+      },
+    ],
+    ctaHeading: 'Catering-Software für Ihren Betrieb planen?',
+    ctaText:
+      'Im kostenlosen Erstgespräch klären wir, welcher Schritt zwischen Speiseplan und Auslieferung heute den meisten Abstimmungsaufwand verursacht und womit eine Umsetzung sinnvoll beginnt.',
+    serviceIds: ['software', 'webapp', 'operations'],
+    projectSlugs: ['daily-gourmet'],
+    postSlugs: ['individuelle-software-vs-standardsoftware', 'was-kostet-individuelle-software'],
+    faqs: [
+      {
+        question: 'Für welche Betriebe eignet sich eine individuelle Catering-Software?',
+        answer:
+          'Für Caterer und Anbieter von Gemeinschaftsverpflegung, die regelmäßig Einrichtungen beliefern und Speiseplanung, Bestellungen, Produktion und Auslieferung aufeinander abstimmen müssen. Je mehr Einrichtungen und Menülinien es gibt, desto größer ist der Nutzen eines verbundenen Systems.',
+      },
+      {
+        question: 'Können unsere Kunden ihre Bestellungen selbst online aufgeben?',
+        answer:
+          'Ja. Belieferte Einrichtungen können auf den veröffentlichten Speiseplan ihre Portionen bestellen. Die Bestellungen stehen danach direkt für Produktion, Einkauf und Auslieferung zur Verfügung.',
+      },
+      {
+        question: 'Muss alles auf einmal umgestellt werden?',
+        answer:
+          'Nein. Wir starten mit dem Ablauf, der heute den meisten manuellen Aufwand verursacht, zum Beispiel der Bestellannahme, und erweitern das System danach in Etappen. Vorhandene Werkzeuge können über Schnittstellen angebunden bleiben.',
+      },
+      {
+        question: 'Arbeiten Sie nur für Caterer aus Wuppertal?',
+        answer:
+          'Nein. Unser Sitz ist in Wuppertal, wir arbeiten für Unternehmen in ganz NRW und setzen Softwareprojekte auch deutschlandweit um – remote und bei Bedarf vor Ort.',
+      },
+    ],
+  },
 ]
 
 export function findIndustry(slug: string): IndustryPage | undefined {

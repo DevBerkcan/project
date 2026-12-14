@@ -54,7 +54,8 @@ export function validateInquiry(input: unknown): ValidationResult {
       fields.push(key)
       continue
     }
-    let text = (raw ?? '').trim()
+    // Explicit check instead of narrowing: Vercel compiles api/ without strictNullChecks.
+    let text = typeof raw === 'string' ? raw.trim() : ''
     if (key !== 'description') text = text.replace(/[\r\n]+/g, ' ')
     if (text.length > MAX_LENGTH[key]) fields.push(key)
     value[key] = text

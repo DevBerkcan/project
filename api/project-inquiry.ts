@@ -52,7 +52,9 @@ export async function POST(request: Request): Promise<Response> {
   if (typeof honeypot === 'string' && honeypot.trim() !== '') return json(200, { ok: true })
 
   const result = validateInquiry(payload)
-  if (!result.ok) return json(400, { error: 'invalid', fields: result.fields })
+  // `in` check instead of `!result.ok`: Vercel compiles api/ without strictNullChecks,
+  // where narrowing on the boolean discriminant does not work.
+  if ('fields' in result) return json(400, { error: 'invalid', fields: result.fields })
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, INQUIRY_FROM, INQUIRY_TO } = process.env
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {

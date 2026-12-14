@@ -31,26 +31,40 @@ export default function ContactPage() {
           <span className="mt-6 block text-xl md:text-3xl font-normal leading-snug tracking-normal text-brand-light/80">Gentle Group Studios · Softwareagentur in Wuppertal</span>
         </h1>
         <p className="mt-10 max-w-3xl text-xl leading-relaxed text-brand-light/80">
-          Sie planen eine Software, Web-App, Website oder KI-Automatisierung? Schreiben Sie uns oder rufen Sie an. Wir arbeiten von Wuppertal aus für Unternehmen in ganz NRW und deutschlandweit.
+          Sie planen eine Software, Web-App, Website oder KI-Automatisierung? Schreiben Sie uns per WhatsApp, buchen Sie ein kostenloses Erstgespräch oder beschreiben Sie Ihr Vorhaben im Projektformular. Wir arbeiten von Wuppertal aus für Unternehmen in ganz NRW und deutschlandweit.
         </p>
 
-        <section className="mt-20 grid gap-px bg-brand-light/15 md:grid-cols-3" aria-label="Kontaktdaten">
-          <div className="bg-brand-dark p-6 md:p-8">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">E-Mail</h2>
-            <a href={`mailto:${siteConfig.email}`} className="mt-4 block font-display font-semibold text-2xl md:text-3xl [overflow-wrap:anywhere] hover:text-brand-primary transition-colors">{siteConfig.email}</a>
+        <section className="mt-20" aria-label="Kontaktwege">
+          <div className="grid gap-px bg-brand-light/15 md:grid-cols-2">
+            <div className="bg-brand-dark p-6 md:p-8">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">WhatsApp</h2>
+              <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-4 block font-display font-semibold text-2xl md:text-3xl hover:text-brand-primary transition-colors">Nachricht schreiben ↗<span className="sr-only"> (WhatsApp, öffnet in neuem Tab)</span></a>
+              <p className="mt-3 text-brand-light/70 leading-relaxed">Für kurze Fragen und eine schnelle erste Abstimmung.</p>
+            </div>
+            <div className="bg-brand-dark p-6 md:p-8">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">Erstgespräch</h2>
+              <a href="#erstgespraech" className="mt-4 block font-display font-semibold text-2xl md:text-3xl hover:text-brand-primary transition-colors">Termin wählen ↓</a>
+              <p className="mt-3 text-brand-light/70 leading-relaxed">Kostenlos per Video oder Telefon, zu einem Termin, der Ihnen passt.</p>
+            </div>
           </div>
-          <div className="bg-brand-dark p-6 md:p-8">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">Telefon</h2>
-            <a href={`tel:${siteConfig.phone.e164}`} className="mt-4 block font-display font-semibold text-2xl md:text-3xl hover:text-brand-primary transition-colors">{siteConfig.phone.display}</a>
-          </div>
-          <div className="bg-brand-dark p-6 md:p-8">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">Adresse</h2>
-            <address className="mt-4 not-italic text-xl leading-relaxed">
-              {siteConfig.name}<br />
-              {location.streetAddress}<br />
-              {location.postalCode} {location.locality}
-            </address>
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm uppercase tracking-[0.14em] text-brand-primary hover:text-brand-light transition-colors">In Google Maps öffnen ↗</a>
+          <div className="mt-px grid gap-px bg-brand-light/15 md:grid-cols-3">
+            <div className="bg-brand-dark p-6 md:px-8">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">E-Mail</h2>
+              <a href={`mailto:${siteConfig.email}`} className="mt-2 block text-lg [overflow-wrap:anywhere] hover:text-brand-primary transition-colors">{siteConfig.email}</a>
+            </div>
+            <div className="bg-brand-dark p-6 md:px-8">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">Telefon</h2>
+              <a href={`tel:${siteConfig.phone.e164}`} className="mt-2 block text-lg hover:text-brand-primary transition-colors">{siteConfig.phone.display}</a>
+            </div>
+            <div className="bg-brand-dark p-6 md:px-8">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-brand-light/60">Adresse</h2>
+              <address className="mt-2 not-italic text-lg leading-relaxed">
+                {siteConfig.name}<br />
+                {location.streetAddress}<br />
+                {location.postalCode} {location.locality}
+              </address>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm uppercase tracking-[0.14em] text-brand-primary hover:text-brand-light transition-colors">In Google Maps öffnen ↗</a>
+            </div>
           </div>
         </section>
 

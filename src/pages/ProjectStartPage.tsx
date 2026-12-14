@@ -4,60 +4,30 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { siteConfig } from '../lib/siteConfig'
 import { routes } from '../lib/routes'
 import { trackEvent } from '../lib/analytics'
+import {
+  EMAIL_PATTERN,
+  EMPTY_INQUIRY,
+  HONEYPOT_FIELD,
+  PROJECT_TYPES,
+  buildInquiryMailto,
+  type ProjectInquiry,
+} from '../lib/projectInquiry'
 
-const PROJECT_TYPES = ['Software', 'Website', 'KI / Automatisierung', 'Mobile App', 'Sonstiges'] as const
-
-type FormState = {
-  projectType: string
-  description: string
-  budget: string
-  startDate: string
-  name: string
-  company: string
-  email: string
-}
-
-const EMPTY_FORM: FormState = {
-  projectType: PROJECT_TYPES[0],
-  description: '',
-  budget: '',
-  startDate: '',
-  name: '',
-  company: '',
-  email: '',
-}
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+type FormState = ProjectInquiry
+type SendStatus = 'idle' | 'sending' | 'sent' | 'failed'
 
 const STEPS = ['Projektart', 'Anforderungen', 'Rahmenbedingungen', 'Kontakt', 'Zusammenfassung'] as const
-
-function buildMailto(form: FormState): string {
-  const subject = `Projektanfrage: ${form.projectType} — ${form.name || 'Gentle Group Studios'}`
-  const bodyLines = [
-    `Projektart: ${form.projectType}`,
-    '',
-    'Projektbeschreibung:',
-    form.description,
-    '',
-    form.budget ? `Budgetrahmen: ${form.budget}` : null,
-    form.startDate ? `Gewünschter Start: ${form.startDate}` : null,
-    '',
-    `Name: ${form.name}`,
-    form.company ? `Unternehmen: ${form.company}` : null,
-    `E-Mail: ${form.email}`,
-  ].filter((line): line is string => line !== null)
-
-  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`
-}
 
 const inputClass = 'mt-1.5 w-full rounded-xl border border-brand-light/20 bg-transparent px-4 py-2.5 text-brand-light placeholder:text-brand-light/40 focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-2'
 const labelClass = 'text-xs uppercase tracking-[0.15em] text-brand-light/60'
 
 export default function ProjectStartPage() {
   const [step, setStep] = useState(0)
-  const [form, setForm] = useState<FormState>(EMPTY_FORM)
+  const [form, setForm] = useState<FormState>(EMPTY_INQUIRY)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<SendStatus>('idle')
+  const [honeypot, setHoneypot] = useState('')
+  const sent = status === 'sent'
 
   useEffect(() => {
     trackEvent('contactStarted')
@@ -87,10 +57,27 @@ export default function ProjectStartPage() {
 
   const goBack = () => setStep((current) => Math.max(current - 1, 0))
 
-  const handleSubmit = () => {
-    trackEvent('contactSubmitted', { projectType: form.projectType })
-    window.location.href = buildMailto(form)
-    setSent(true)
+  const handleSubmit = async () => {
+    if (status === 'sending') return
+    setStatus('sending')
+    try {
+      const response = await fetch('/api/project-inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, [HONEYPOT_FIELD]: honeypot }),
+      })
+      if (!response.ok) throw new Error(String(response.status))
+      setStatus('sent')
+      trackEvent('contactSubmitted', { projectType: form.projectType })
+    } catch {
+      setStatus('failed')
+      trackEvent('formError', { step: String(STEPS.length), fields: 'send' })
+    }
+  }
+
+  const openMailProgram = () => {
+    trackEvent('contactMailtoOpened', { projectType: form.projectType })
+    window.location.href = buildInquiryMailto(form, siteConfig.email)
   }
 
   const progress = ((step + 1) / STEPS.length) * 100
@@ -183,6 +170,11 @@ export default function ProjectStartPage() {
                 {step === 3 && (
                   <div>
                     <h2 className="font-display font-semibold text-xl md:text-2xl">Ihre Kontaktdaten</h2>
+                    {/* Spam trap: hidden from people and assistive technology, often filled in by bots. */}
+                    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                      <label htmlFor={HONEYPOT_FIELD}>Website</label>
+                      <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
+                    </div>
                     <div className="mt-4 space-y-4">
                       <div>
                         <label htmlFor="name" className={labelClass}>Name *</label>
@@ -241,12 +233,40 @@ export default function ProjectStartPage() {
                       ))}
                     </dl>
 
-                    {sent ? (
-                      <p className="mt-5 text-brand-primary">Ihr E-Mail-Programm sollte sich mit der vorausgefüllten Anfrage geöffnet haben. Falls nicht, senden Sie die Angaben gerne direkt an {siteConfig.email}.</p>
-                    ) : (
+                    <div aria-live="polite">
+                      {sent && (
+                        <div className="mt-5">
+                          <p className="text-brand-primary font-semibold">Vielen Dank, Ihre Anfrage ist bei uns angekommen.</p>
+                          <p className="mt-2 text-sm text-brand-light/75 leading-relaxed">Wir melden uns per E-Mail bei Ihnen. Wenn Sie vorher sprechen möchten, buchen Sie gerne direkt ein <Link to={routes.contactBooking} className="underline underline-offset-4 hover:text-brand-primary">kostenloses Erstgespräch</Link>.</p>
+                        </div>
+                      )}
+                      {status === 'failed' && (
+                        <div className="mt-5" role="alert">
+                          <p className="text-brand-secondary font-semibold">Die Anfrage konnte gerade nicht gesendet werden.</p>
+                          <p className="mt-2 text-sm text-brand-light/75 leading-relaxed">Bitte versuchen Sie es erneut oder nutzen Sie einen anderen Weg. Ihre Angaben bleiben erhalten.</p>
+                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                            <button type="button" onClick={openMailProgram} className="underline underline-offset-4 hover:text-brand-primary">Über Ihr E-Mail-Programm senden</button>
+                            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-brand-primary">Per WhatsApp schreiben<span className="sr-only"> (öffnet in neuem Tab)</span></a>
+                            <Link to={routes.contactBooking} className="underline underline-offset-4 hover:text-brand-primary">Erstgespräch buchen</Link>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    {!sent && (
                       <>
-                        <button type="button" onClick={handleSubmit} className="mt-5 inline-flex rounded-full bg-brand-primary px-6 py-3 text-sm uppercase tracking-[0.14em] text-brand-dark hover:bg-brand-secondary">Anfrage per E-Mail senden ↗</button>
-                        <p className="mt-2.5 text-sm text-brand-light/60">Öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht an {siteConfig.email}.</p>
+                        <button
+                          type="button"
+                          onClick={handleSubmit}
+                          disabled={status === 'sending'}
+                          aria-busy={status === 'sending'}
+                          className="mt-5 inline-flex rounded-full bg-brand-primary px-6 py-3 text-sm uppercase tracking-[0.14em] text-brand-dark hover:bg-brand-secondary disabled:opacity-60 disabled:cursor-wait"
+                        >
+                          {status === 'sending' ? 'Wird gesendet …' : status === 'failed' ? 'Erneut senden' : 'Anfrage senden'}
+                        </button>
+                        <p className="mt-2.5 text-sm text-brand-light/60">
+                          Ihre Angaben gehen per E-Mail an {siteConfig.email} und werden nur zur Bearbeitung Ihrer Anfrage verwendet. Details in der{' '}
+                          <Link to={routes.legal.datenschutz} className="underline underline-offset-4 hover:text-brand-light">Datenschutzerklärung</Link>.
+                        </p>
                       </>
                     )}
                   </div>
@@ -256,7 +276,7 @@ export default function ProjectStartPage() {
 
             {!sent && (
               <div className="mt-6 flex items-center justify-between">
-                <button type="button" onClick={goBack} disabled={step === 0} className="text-sm uppercase tracking-[0.14em] text-brand-light/60 hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none">← Zurück</button>
+                <button type="button" onClick={goBack} disabled={step === 0 || status === 'sending'} className="text-sm uppercase tracking-[0.14em] text-brand-light/60 hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none">← Zurück</button>
                 {step < STEPS.length - 1 && (
                   <button type="button" onClick={goNext} className="inline-flex rounded-full border border-brand-light/20 px-5 py-2.5 text-sm uppercase tracking-[0.14em] hover:border-brand-primary hover:text-brand-primary">Weiter →</button>
                 )}

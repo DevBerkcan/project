@@ -76,11 +76,12 @@ export default function Footer() {
         <div className="mt-20 md:mt-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-t border-brand-light/15 pt-10">
           <div>
             <div className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60 mb-4">Kontakt</div>
-            <a href={`mailto:${siteConfig.email}`} data-cursor className="block [overflow-wrap:anywhere] hover:text-brand-primary transition-colors">{siteConfig.email}</a>
-            <a href={`tel:${siteConfig.phone.e164}`} data-cursor className="block mt-1 hover:text-brand-primary transition-colors">{siteConfig.phone.display}</a>
-            <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" data-cursor className="block mt-1 hover:text-brand-primary transition-colors">Instagram<span className="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
-            <Link to={routes.projectStart} data-cursor className="block mt-3 text-brand-primary hover:text-brand-light transition-colors" onClick={() => trackEvent('projectCtaClicked', { location: 'footer-kontakt' })}>Projekt starten ↗</Link>
+            <Link to={routes.projectStart} data-cursor className="block text-brand-primary hover:text-brand-light transition-colors" onClick={() => trackEvent('projectCtaClicked', { location: 'footer-kontakt' })}>Projekt starten ↗</Link>
             <Link to={routes.contactBooking} data-cursor className="block mt-1 hover:text-brand-primary transition-colors">Erstgespräch buchen →</Link>
+            <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" data-cursor className="block mt-1 hover:text-brand-primary transition-colors">WhatsApp<span className="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
+            <a href={`mailto:${siteConfig.email}`} data-cursor className="block mt-4 text-brand-light/70 [overflow-wrap:anywhere] hover:text-brand-primary transition-colors">{siteConfig.email}</a>
+            <a href={`tel:${siteConfig.phone.e164}`} data-cursor className="block mt-1 text-brand-light/70 hover:text-brand-primary transition-colors">{siteConfig.phone.display}</a>
+            <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" data-cursor className="block mt-1 text-brand-light/70 hover:text-brand-primary transition-colors">Instagram<span className="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
           </div>
           <div>
             <div className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60 mb-4">Region</div>

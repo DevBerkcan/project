@@ -42,7 +42,7 @@ export default function RegionPage() {
         <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="region-location">
           <div className="lg:col-span-5">
             <h2 id="region-location" className="font-display font-semibold text-3xl md:text-5xl leading-tight">Von Wuppertal aus für NRW.</h2>
-            <p className="mt-6 max-w-md text-brand-light/70 leading-relaxed">Wir arbeiten von unserem Büro in Wuppertal aus. Von hier betreuen wir Unternehmen im Umkreis persönlich und Projekte in ganz NRW und Deutschland remote.</p>
+            <p className="mt-6 max-w-md text-brand-light/70 leading-relaxed">Wir arbeiten von unserem Büro in Wuppertal aus. Von hier betreuen wir Unternehmen im Umkreis persönlich und Projekte in ganz NRW und Deutschland remote. Wie das in der Praxis funktioniert, beschreibt unser Artikel{' '}<Link to={routes.post('ortsunabhaengige-softwareentwicklung-nrw')} className="text-brand-primary hover:text-brand-light">Ortsunabhängige Softwareentwicklung für NRW →</Link></p>
             <address className="mt-8 not-italic leading-relaxed text-brand-light/85">
               {siteConfig.name}<br />
               {siteConfig.location.streetAddress}<br />

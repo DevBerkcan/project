@@ -8,6 +8,8 @@ export const routes = {
   gentlesuite: '/gentlesuite',
   region: '/leistungsgebiet',
   contact: '/kontakt',
+  /** Booking section on the contact page. */
+  contactBooking: '/kontakt#erstgespraech',
   about: '/ueber-uns',
   industry: (slug: string) => `/branchen/${slug}`,
   blog: '/blog',

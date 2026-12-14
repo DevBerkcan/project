@@ -73,7 +73,7 @@ export default function ContactPage() {
           </ol>
         </section>
 
-        <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="contact-booking">
+        <section id="erstgespraech" className="mt-28 scroll-mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="contact-booking">
           <div className="lg:col-span-5">
             <h2 id="contact-booking" className="font-display font-semibold text-3xl md:text-5xl leading-tight">Erstgespräch direkt buchen.</h2>
             <p className="mt-6 max-w-md text-brand-light/70 leading-relaxed">Sie sprechen lieber zuerst persönlich? Wählen Sie einen freien Termin für ein kostenloses Erstgespräch per Video oder Telefon.</p>

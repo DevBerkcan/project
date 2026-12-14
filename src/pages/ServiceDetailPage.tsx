@@ -49,6 +49,7 @@ export default function ServiceDetailPage() {
             {relatedProjects.length > 0 && (
               <a href="#referenzen" className="inline-flex rounded-full border border-brand-light/20 px-6 py-4 text-xs uppercase tracking-[0.18em] transition-colors hover:border-brand-primary hover:text-brand-primary">Referenzen ansehen ↓</a>
             )}
+            <Link to={routes.contactBooking} className="py-4 text-sm text-brand-light/80 underline underline-offset-4 decoration-brand-light/30 transition-colors hover:text-brand-primary hover:decoration-brand-primary">Oder Erstgespräch buchen</Link>
           </div>
         </section>
 

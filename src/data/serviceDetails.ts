@@ -134,10 +134,10 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         heading: 'Was zu einer Website von uns gehört',
         items: [
           'Strategie und Seitenstruktur, abgeleitet aus Ihren Zielgruppen und Zielen',
-          'UX/UI-Design und, wo sinnvoll, ein wiederverwendbares Designsystem',
+          'UX/UI-Design und, wo sinnvoll, ein wiederverwendbares [Designsystem](/blog/ux-ui-designsysteme-strategie-vor-pixeln)',
           'Responsive Entwicklung mit Fokus auf Ladezeit und Core Web Vitals',
           'Technisches SEO: saubere Metadaten, strukturierte Daten, Sitemap und Canonicals',
-          'Barrierearme Umsetzung mit semantischem HTML, Tastaturbedienung und ausreichenden Kontrasten',
+          'Barrierearme Umsetzung mit semantischem HTML, Tastaturbedienung und ausreichenden Kontrasten – warum sich das früh lohnt, zeigt unser Artikel [Barrierefreiheit im Web](/blog/barrierefreiheit-im-web-warum-frueh-mitdenken)',
           'Klare Kontaktwege und Anfrageformulare',
         ],
       },

@@ -240,4 +240,15 @@ describe('SEO contract', () => {
     expect(hosts.size).toBeGreaterThan(0)
     expect([...hosts].filter((host) => !allowed(host))).toEqual([])
   })
+
+  it('keeps the privacy policy in line with the contact channels the site uses', () => {
+    const privacy = readFileSync(`${projectRoot}/src/data/legal/privacy.html`, 'utf8')
+    // Legal Cockpit exports still carry the former domain; the site uses the current address.
+    expect(privacy).toContain(`E-Mail: ${siteConfig.email}`)
+    expect(privacy).not.toContain('gentle-webdesign')
+    // The site links WhatsApp and Google Calendar booking, so both need a section.
+    expect(siteConfig.whatsapp).toMatch(/^https:\/\/wa\.me\//)
+    expect(privacy).toContain('<h2>Kommunikation via WhatsApp</h2>')
+    expect(privacy).toContain('<h2>Google Calendar</h2>')
+  })
 })

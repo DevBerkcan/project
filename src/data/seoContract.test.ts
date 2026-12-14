@@ -208,4 +208,36 @@ describe('SEO contract', () => {
     expect(footer).not.toContain('siteConfig.url}/projekt-starten')
     expect(hero).not.toContain('siteConfig.url}/projekt-starten')
   })
+
+  it('allows every external script host from index.html in the Content Security Policy', () => {
+    const vercel = JSON.parse(readFileSync(`${projectRoot}/vercel.json`, 'utf8')) as {
+      headers: { source: string; headers: { key: string; value: string }[] }[]
+    }
+    const csp = vercel.headers
+      .find((entry) => entry.source === '/(.*)')
+      ?.headers.find((header) => /^Content-Security-Policy(-Report-Only)?$/.test(header.key))?.value
+    expect(csp).toBeDefined()
+    const scriptSrc = csp!
+      .split(';')
+      .map((directive) => directive.trim().split(/\s+/))
+      .find(([name]) => name === 'script-src')!
+      .slice(1)
+    const ownHost = new URL(siteConfig.url).hostname
+    const allowed = (host: string) =>
+      (host === ownHost && scriptSrc.includes("'self'")) ||
+      scriptSrc.some((source) =>
+        source.startsWith('https://*.') ? host.endsWith(source.slice('https://*'.length)) : source === `https://${host}`,
+      )
+
+    const html = readFileSync(`${projectRoot}/index.html`, 'utf8')
+    // Script tags only, without JSON-LD: their URLs are data, not loaded code.
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(
+      ([, attributes]) => !attributes.includes('application/ld+json'),
+    )
+    const hosts = new Set(
+      scripts.flatMap(([tag]) => [...tag.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map(([, host]) => host)),
+    )
+    expect(hosts.size).toBeGreaterThan(0)
+    expect([...hosts].filter((host) => !allowed(host))).toEqual([])
+  })
 })

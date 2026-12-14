@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { routes } from '../lib/routes'
 import { siteConfig } from '../lib/siteConfig'
 import { trackEvent } from '../lib/analytics'
+import BookingOptions from '../components/BookingOptions'
 
 const nextSteps = [
   ['Anfrage', 'Sie beschreiben Ihr Vorhaben über das Projektformular oder per E-Mail. Stichpunkte reichen für den Anfang.'],
@@ -70,6 +71,16 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="contact-booking">
+          <div className="lg:col-span-5">
+            <h2 id="contact-booking" className="font-display font-semibold text-3xl md:text-5xl leading-tight">Erstgespräch direkt buchen.</h2>
+            <p className="mt-6 max-w-md text-brand-light/70 leading-relaxed">Sie sprechen lieber zuerst persönlich? Wählen Sie einen freien Termin für ein kostenloses Erstgespräch per Video oder Telefon.</p>
+          </div>
+          <div className="lg:col-span-7">
+            <BookingOptions location="contact-page" />
+          </div>
         </section>
 
         <section className="mt-28 max-w-3xl" aria-labelledby="contact-region">

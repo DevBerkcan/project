@@ -9,6 +9,7 @@ const contactSignals: Partial<Record<AnalyticsEvent, string>> = {
   phoneClicked: 'phone_click',
   emailClicked: 'email_click',
   formError: 'project_form_error',
+  bookingClicked: 'booking_click',
 }
 
 export type AnalyticsEvent =
@@ -25,6 +26,8 @@ export type AnalyticsEvent =
   | 'emailClicked'
   /** Validation errors in the project form; payload names the fields, never their values. */
   | 'formError'
+  /** Click on a Google Calendar booking link; payload is the page path and the first name only. */
+  | 'bookingClicked'
 
 /**
  * Sends interaction events to the Google Tag Manager dataLayer, but only after the

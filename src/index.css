@@ -361,7 +361,7 @@ a:focus-visible {
 }
 
 /* Keep the lighter violet on dark surfaces. On light sections the
- * secondary text, including small links, needs a deeper shade. */
-:where(#products, #team, #faq).bg-brand-light :is(span, a).text-brand-secondary {
+ * secondary text, including small links and the team profile name, needs a deeper shade. */
+:where(#products, #team, #faq).bg-brand-light :is(span, a, h3).text-brand-secondary {
   color: var(--color-brand-secondary-dark);
 }

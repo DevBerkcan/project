@@ -68,6 +68,24 @@ Opening a mail client is not proof that an inquiry was sent.
 For future supported embeds, use vendor placeholders instead of live iframes,
 e.g. `<div data-service="Youtube" data-id="VIDEO_ID" data-autoscale></div>`.
 
+## Content Security Policy
+
+`vercel.json` sends a `Content-Security-Policy-Report-Only` header (since 2026-12-14).
+It blocks nothing; browsers only log violations in the developer console. There is no
+report endpoint, so violations are not collected anywhere.
+
+When you add a script, pixel, embed or tracking endpoint, add its host to the matching
+directive (`script-src`, `img-src`, `connect-src`, `frame-src`). A test in
+`src/data/seoContract.test.ts` fails when `index.html` loads a script host that
+`script-src` does not allow. Tags added inside the GTM container are not covered by
+that test: check the browser console for `[Report Only]` messages after publishing
+the container.
+
+Switch to the enforcing `Content-Security-Policy` header only after the report-only
+policy has run without violations, including with consent given. `'unsafe-inline'`
+in `script-src` is needed for the inline Consent Mode and GTM snippets and for scripts
+that GTM injects.
+
 ## Browser verification before release
 
 - Fresh visit, reject optional, selective accept, accept all, reload, and revoke.

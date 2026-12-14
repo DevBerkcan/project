@@ -6,11 +6,14 @@ export interface PhotoStackItem {
   name: string
   role?: string
   description?: string
+  /** Public booking page; shows a booking link in the profile panel. */
+  bookingUrl?: string
 }
 
 interface InteractivePhotoStackProps {
   items: PhotoStackItem[]
   title?: ReactNode
+  onBookingClick?: (item: PhotoStackItem) => void
 }
 
 const buildSpreadOffsets = (count: number) =>
@@ -23,7 +26,7 @@ const buildSpreadOffsets = (count: number) =>
     }
   })
 
-export function InteractivePhotoStack({ items, title }: InteractivePhotoStackProps) {
+export function InteractivePhotoStack({ items, title, onBookingClick }: InteractivePhotoStackProps) {
   const [isSpread, setIsSpread] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
@@ -87,7 +90,18 @@ export function InteractivePhotoStack({ items, title }: InteractivePhotoStackPro
                 <h3 className="font-display text-3xl font-semibold text-brand-secondary md:text-4xl">{selected.name}</h3>
                 {selected.role ? <p className="mt-2 text-sm text-brand-dark/60">{selected.role}</p> : null}
                 {selected.description ? <p className="mt-5 leading-relaxed text-brand-dark/70">{selected.description}</p> : null}
-                <button type="button" onClick={() => setSelectedIndex(null)} className="mt-7 text-[11px] uppercase tracking-[0.16em] text-brand-dark/60 hover:text-brand-secondary">Zur Auswahl zurück ↗</button>
+                {selected.bookingUrl ? (
+                  <a
+                    href={selected.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => onBookingClick?.(selected)}
+                    className="mt-6 inline-flex rounded-full bg-brand-primary px-6 py-3 text-sm uppercase tracking-[0.14em] text-brand-dark transition-colors hover:bg-brand-dark hover:text-brand-light"
+                  >
+                    Termin mit {selected.name} buchen ↗<span className="sr-only"> (Google Kalender, öffnet in neuem Tab)</span>
+                  </a>
+                ) : null}
+                <button type="button" onClick={() => setSelectedIndex(null)} className="mt-7 block text-[11px] uppercase tracking-[0.16em] text-brand-dark/60 hover:text-brand-secondary">Zur Auswahl zurück ↗</button>
               </motion.div>
             ) : (
               <motion.div key={isSpread ? 'spread-hint' : 'collapsed-hint'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

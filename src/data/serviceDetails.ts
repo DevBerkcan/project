@@ -64,7 +64,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         heading: 'So läuft ein Softwareprojekt ab',
         items: [
-          'Kostenloses Erstgespräch: Per Video oder Telefon klären wir Ziel, Ausgangslage und Rahmen Ihres Vorhabens.',
+          'Kostenloses Erstgespräch: Per Video oder Telefon klären wir Ziel, Ausgangslage und Rahmen Ihres Vorhabens. Wie die Zusammenarbeit auch ohne Büro in Ihrer Nähe gelingt, beschreibt der Artikel [Ortsunabhängige Softwareentwicklung](/blog/ortsunabhaengige-softwareentwicklung-nrw).',
           'Analyse: Wir sehen uns den Ablauf an, den die Software unterstützen soll – wer damit arbeitet, wo welche Daten entstehen und welche Systeme beteiligt sind.',
           'Konzeption: Daraus entsteht ein Konzept mit klarem Umfang, Prioritäten und einer Einschätzung des Aufwands.',
           'Design und Entwicklung in Etappen: Sie sehen regelmäßig funktionierende Zwischenstände und entscheiden auf dieser Grundlage über die nächsten Schritte.',

@@ -17,6 +17,13 @@ import { HONEYPOT_FIELD, buildInquiryMail, validateInquiry } from '../src/lib/pr
 const MAX_BODY_BYTES = 20_000
 const DEFAULT_TO = 'office@gentlegroup.de'
 
+// Connection problems are retried once; the mail server answers in well under a second,
+// so these are short network hiccups (seen in production as ETIMEDOUT). Wrong credentials
+// (EAUTH) or a rejected message are not retried.
+const MAX_ATTEMPTS = 2
+const RETRY_DELAY_MS = 1_500
+const TRANSIENT_CODES = new Set(['ETIMEDOUT', 'ECONNECTION', 'ECONNRESET', 'ESOCKET', 'EDNS', 'ECONNREFUSED'])
+
 function json(status: number, body: Record<string, unknown>): Response {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 }
@@ -63,31 +70,37 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const port = Number(SMTP_PORT ?? 465)
-  const transport = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure: port === 465,
-    requireTLS: port !== 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
-  })
-
   const { subject, text } = buildInquiryMail(result.value)
-  try {
-    await transport.sendMail({
-      from: { name: 'Website · Gentle Group Studios', address: INQUIRY_FROM || SMTP_USER },
-      to: INQUIRY_TO || DEFAULT_TO,
-      replyTo: { name: result.value.name, address: result.value.email },
-      subject,
-      text,
-    })
-  } catch (error) {
-    const code = (error as { code?: string; responseCode?: number }) ?? {}
-    console.error('[project-inquiry] sending failed', code.code ?? '', code.responseCode ?? '')
-    return json(502, { error: 'send_failed' })
+  const message = {
+    from: { name: 'Website · Gentle Group Studios', address: INQUIRY_FROM || SMTP_USER },
+    to: INQUIRY_TO || DEFAULT_TO,
+    replyTo: { name: result.value.name, address: result.value.email },
+    subject,
+    text,
   }
 
-  return json(200, { ok: true })
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    // A fresh transport per attempt, so a broken connection is not reused.
+    const transport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      requireTLS: port !== 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    })
+    try {
+      await transport.sendMail(message)
+      if (attempt > 1) console.warn('[project-inquiry] sent on attempt', attempt)
+      return json(200, { ok: true })
+    } catch (error) {
+      const { code, responseCode } = (error ?? {}) as { code?: string; responseCode?: number }
+      console.error('[project-inquiry] sending failed', code ?? '', responseCode ?? '', `attempt ${attempt}/${MAX_ATTEMPTS}`)
+      if (attempt === MAX_ATTEMPTS || !code || !TRANSIENT_CODES.has(code)) return json(502, { error: 'send_failed' })
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS))
+    }
+  }
+  return json(502, { error: 'send_failed' })
 }

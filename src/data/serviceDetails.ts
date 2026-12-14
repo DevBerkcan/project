@@ -47,9 +47,9 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         heading: 'Wofür Sie uns anfragen können',
         items: [
           'Business-Software und interne Verwaltungssysteme, die Ihre Abläufe abbilden',
-          'Kunden- und Partnerportale mit Rollen und Rechten',
+          'Kunden- und Partnerportale mit Rollen und Rechten – worauf es dabei ankommt, beschreibt der Artikel [Kundenportal entwickeln lassen](/blog/kundenportal-entwickeln-lassen)',
           'Dashboards, die relevante Daten an einem Ort zusammenführen',
-          'Schnittstellen (APIs) und Integrationen zu bestehenden Systemen',
+          'Schnittstellen (APIs) und Integrationen zu bestehenden Systemen, mehr dazu im Artikel [Schnittstellen und API-Entwicklung](/blog/schnittstellen-api-entwicklung)',
           'Die Ablösung gewachsener Excel- oder Access-Lösungen durch eine wartbare Anwendung – wie das gelingt, zeigt unser Artikel [Excel durch individuelle Software ersetzen](/blog/excel-durch-individuelle-software-ersetzen)',
           'Betrieb und Weiterentwicklung Ihrer Software nach dem Launch',
         ],
@@ -218,7 +218,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     metaDescription:
       'KI-Automatisierung aus Wuppertal: Anfragen vorsortieren, Belege auslesen, Angebote erstellen – mit Ihren Systemen und menschlicher Freigabe.',
     eyebrow: 'Leistung 03 — KI & Automatisierung',
-    h1: 'KI-Automatisierung für Unternehmen',
+    h1: 'KI-Automatisierung und KI-Agenten für Unternehmen',
     lead:
       'Viele Teams verlieren täglich Zeit mit wiederkehrenden Aufgaben: Anfragen sortieren, Daten übertragen, Dokumente erstellen. Wir automatisieren solche Abläufe auf Basis Ihrer bestehenden Systeme und setzen KI dort ein, wo sie Texte und Dokumente zuverlässig verarbeitet – mit einer menschlichen Freigabe an den Stellen, an denen es darauf ankommt. Von Wuppertal aus arbeiten wir für Unternehmen in ganz NRW – remote und bei Bedarf vor Ort.',
     sections: [
@@ -260,6 +260,13 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           'Bisher manuell: Antworten werden in Handbüchern, SharePoint-Ordnern und PDFs gesucht oder bei Kolleginnen und Kollegen erfragt.',
           'Beteiligte Systeme: Ihre freigegebenen Dokumente als Quelle und ein KI-Assistent, der nur auf diese Inhalte zugreift, bereitgestellt als Web-App oder in Microsoft Teams.',
           'Menschliche Freigabe: Der Assistent nennt die Quelle jeder Antwort. Verbindliche Auskünfte an Kunden prüft weiterhin Ihr Team.',
+        ],
+      },
+      {
+        heading: 'KI-Agenten: wenn ein Ablauf mehrere Schritte hat',
+        paragraphs: [
+          'Ein Chatbot beantwortet Fragen. Ein KI-Agent erledigt Arbeitsschritte: Er liest eine Anfrage, schlägt Daten in Ihren Systemen nach, bereitet einen Entwurf vor und legt ihn zur Freigabe vor. Dafür bekommt er Zugriff auf festgelegte Schnittstellen und klare Grenzen, was er lesen und was er ändern darf.',
+          'Wir setzen Agenten so auf, dass sie zunächst nur vorbereiten und Ihr Team entscheidet. Erst wenn die Ergebnisse zuverlässig sind, übernimmt der Agent weitere Schritte. Den Unterschied zwischen beiden Ansätzen erklärt der Artikel [KI-Agent oder Chatbot?](/blog/ki-agent-oder-chatbot)',
         ],
       },
       {

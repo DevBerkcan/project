@@ -265,6 +265,13 @@ export default function ProjectStartPage() {
           </div>
         </div>
       </main>
+      {/* The focused form has no full footer; the legal links must still be reachable from this page.
+          Bottom padding keeps them clear of the fixed "Cookie-Einstellungen" shortcut. */}
+      <nav aria-label="Rechtliches" className="shrink-0 flex flex-wrap gap-x-4 gap-y-1 px-6 md:px-10 pt-2 pb-16 text-[11px] tracking-[0.15em] uppercase text-brand-light/60">
+        <Link to={routes.legal.impressum} className="hover:text-brand-light">Impressum</Link>
+        <Link to={routes.legal.datenschutz} className="hover:text-brand-light">Datenschutz</Link>
+        <Link to={routes.legal.barrierefreiheit} className="hover:text-brand-light">Barrierefreiheit</Link>
+      </nav>
     </div>
   )
 }

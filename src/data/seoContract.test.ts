@@ -250,5 +250,18 @@ describe('SEO contract', () => {
     expect(siteConfig.whatsapp).toMatch(/^https:\/\/wa\.me\//)
     expect(privacy).toContain('<h2>Kommunikation via WhatsApp</h2>')
     expect(privacy).toContain('<h2>Google Calendar</h2>')
+    // Every tracker the consent banner can enable needs its own section.
+    const html = readFileSync(`${projectRoot}/index.html`, 'utf8')
+    const categories = [...html.matchAll(/data-cookiecategory="([^"]+)"/g)].map(([, category]) => category)
+    expect(categories.length).toBeGreaterThan(0)
+    const sections: Record<string, string> = {
+      'Google Tag Manager': '<h3>Google Tag Manager</h3>',
+      Microsoft: '<h3>Microsoft Clarity</h3>',
+      'Google Analytics': '<h3>Google Analytics</h3>',
+    }
+    for (const category of categories) {
+      expect(sections[category], `no privacy section mapped for consent category ${category}`).toBeDefined()
+      expect(privacy).toContain(sections[category])
+    }
   })
 })

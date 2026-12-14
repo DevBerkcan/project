@@ -18,16 +18,18 @@ import IndustryPage from './pages/IndustryPage'
 import NotFoundPage from './pages/NotFoundPage'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
-import { setLenis, scrollToTop } from './lib/scroll'
+import { setLenis, scrollToHash, scrollToTop } from './lib/scroll'
 import Seo from './components/Seo'
 import { watchConsent } from './lib/consent'
 import { watchContactClicks } from './lib/analytics'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
+    // Links like /kontakt#erstgespraech land on their section, other navigations start at the top.
+    if (hash && scrollToHash(hash)) return
     scrollToTop(true)
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 

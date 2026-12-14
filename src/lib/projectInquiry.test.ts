@@ -142,9 +142,34 @@ describe('POST /api/project-inquiry', () => {
     sendMail.mockRejectedValue(Object.assign(new Error('auth'), { code: 'EAUTH', responseCode: 535 }))
     const response = await POST(post(valid))
     expect(response.status).toBe(502)
+    // Wrong credentials are not retried.
+    expect(sendMail).toHaveBeenCalledTimes(1)
     const logged = JSON.stringify((console.error as unknown as { mock: { calls: unknown[] } }).mock.calls)
     expect(logged).toContain('EAUTH')
     expect(logged).not.toContain('erika@example.com')
     expect(logged).not.toContain('Erika')
+  })
+
+  it('retries once after a connection timeout and then succeeds', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout'] })
+    sendMail.mockRejectedValueOnce(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })).mockResolvedValueOnce({})
+    const pending = POST(post(valid))
+    await vi.advanceTimersByTimeAsync(1_500)
+    const response = await pending
+    vi.useRealTimers()
+    expect(response.status).toBe(200)
+    expect(sendMail).toHaveBeenCalledTimes(2)
+    expect(createTransport).toHaveBeenCalledTimes(2)
+  })
+
+  it('gives up after two connection timeouts', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout'] })
+    sendMail.mockRejectedValue(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' }))
+    const pending = POST(post(valid))
+    await vi.advanceTimersByTimeAsync(1_500)
+    const response = await pending
+    vi.useRealTimers()
+    expect(response.status).toBe(502)
+    expect(sendMail).toHaveBeenCalledTimes(2)
   })
 })

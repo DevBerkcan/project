@@ -21,6 +21,8 @@ export interface TeamProfile {
   /** Only set once the person has approved the text. */
   description?: string
   src: string
+  /** Public Google Calendar booking page for a free initial consultation. Opens in a new tab. */
+  bookingUrl?: string
 }
 
 export const teamProfiles: TeamProfile[] = [
@@ -29,12 +31,14 @@ export const teamProfiles: TeamProfile[] = [
     label: 'Profil 01',
     role: 'Founder & Lead Developer',
     src: '/berk-can_founder.webp',
+    bookingUrl: 'https://calendar.app.google/NKTDowEPMRFjvDWV9',
   },
   {
     name: 'Medin',
     label: 'Profil 02',
     role: 'Backend Specialist',
     src: '/medin_co-founder.webp',
+    bookingUrl: 'https://calendar.app.google/zwXoTnXiZbopiSva7',
   },
   {
     name: 'Alanur',

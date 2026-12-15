@@ -1,10 +1,14 @@
-# Reports new and changed pages to IndexNow (Bing and others) once Vercel has finished a
-# production deployment. The fingerprints of the last run are kept in the Actions cache,
-# so only pages whose content changed are reported. See scripts/indexnow.mjs.
+# Reports new and changed pages to IndexNow (Bing and others) once Vercel has finished the
+# production deployment of a push to main. The fingerprints of the last run are kept in the
+# Actions cache, so only pages whose content changed are reported. See scripts/indexnow.mjs.
+#
+# Triggered by push rather than deployment_status: the Actions cache needs a branch ref,
+# and deployment_status events have none, so the state would never be restored or saved.
 name: IndexNow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       all:
@@ -14,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
   group: indexnow
@@ -21,12 +26,32 @@ concurrency:
 
 jobs:
   submit:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
+      - name: Wait for the Vercel production deployment of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 1 80); do
+            id=$(gh api "repos/$REPO/deployments?sha=$SHA&environment=Production" --jq '.[0].id // empty')
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state // empty')
+              echo "Deployment $id: ${state:-pending}"
+              case "$state" in
+                success) exit 0 ;;
+                failure|error|inactive) echo "::error::Production deployment ended with state $state"; exit 1 ;;
+              esac
+            else
+              echo "No production deployment for $SHA yet"
+            fi
+            sleep 15
+          done
+          echo "::error::Timed out waiting for the production deployment"
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

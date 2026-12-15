@@ -52,12 +52,14 @@ jobs:
           done
           echo "::error::Timed out waiting for the production deployment"
           exit 1
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+          # Nothing is installed here, so no dependency cache is needed.
+          package-manager-cache: false
       # Restores the newest state; a new entry is saved after a successful run.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .indexnow
           key: indexnow-state-${{ github.run_id }}

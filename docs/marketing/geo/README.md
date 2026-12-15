@@ -80,7 +80,7 @@ Reihenfolge nach Wirkung. Überall exakt dieselben Angaben verwenden: **Gentle G
 
 1. **Bing Webmaster Tools** einrichten (Import aus der Search Console möglich) und Sitemap einreichen. ChatGPT-Suche und Copilot greifen auf den Bing-Index zurück.
 2. **Google-Unternehmensprofil** vollständig ausfüllen (Kategorie, Leistungen, Fotos, Beschreibung oben) und echte Bewertungen sammeln.
-3. **Agenturverzeichnisse**, die KI-Assistenten bei „Agentur empfehlen“-Fragen häufig zitieren: Sortlist, Clutch, GoodFirms, DesignRush. Profile mit Leistungen, Fallstudien und Bewertungen.
+3. **Agenturverzeichnisse**, die KI-Assistenten bei „Agentur empfehlen“-Fragen häufig zitieren: Sortlist, Clutch, GoodFirms, DesignRush. Profile mit Leistungen, Fallstudien und Bewertungen. Texte zum Einfügen und Status: [Agentur- und Branchenverzeichnisse](../verzeichnisse/README.md).
 4. **Lokale Verzeichnisse:** Das Örtliche, Gelbe Seiten, golocal, kennstdueinen, 11880, Apple Business Connect, Bing Places.
 5. **LinkedIn-Unternehmensseite** und Gründerprofil mit Link zur Website.
 6. **Regionale Erwähnungen:** IHK Wuppertal-Solingen-Remscheid, Wirtschaftsförderung Wuppertal, Bergische Netzwerke, Fachbeiträge oder Vorträge, die online dokumentiert werden.

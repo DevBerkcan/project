@@ -9,8 +9,13 @@ export const siteConfig = {
   whatsapp: `https://wa.me/491754701892?text=${encodeURIComponent('Hallo Gentle Group Studios, ich interessiere mich für ein Projekt.')}`,
   founder: { name: 'Berk-Can Atesoglu', jobTitle: 'Founder & Lead Developer' },
   // Verified social profiles only (exact URLs). Instagram confirmed by the owner (2026-12-12),
-  // LinkedIn company page confirmed by the owner (2026-12-16).
-  sameAs: ['https://www.instagram.com/gentlegroupstudios/', 'https://www.linkedin.com/company/gentlegroupstudios/'] as string[],
+  // LinkedIn company page and the verified Google Business Profile (permanent Maps CID link)
+  // confirmed by the owner (2026-12-16).
+  sameAs: [
+    'https://www.instagram.com/gentlegroupstudios/',
+    'https://www.linkedin.com/company/gentlegroupstudios/',
+    'https://maps.google.com/?cid=896538338114558197',
+  ] as string[],
   instagram: 'https://www.instagram.com/gentlegroupstudios/',
   linkedin: 'https://www.linkedin.com/company/gentlegroupstudios/',
   defaultImage: 'https://www.gentlegroup.de/og-default.png',

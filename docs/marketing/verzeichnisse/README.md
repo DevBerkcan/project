@@ -95,6 +95,6 @@ Nur veröffentlichte Fallstudien verwenden (Quelle: `workProjects` in `src/data/
 | Google-Unternehmensprofil | https://maps.google.com/?cid=896538338114558197 | ja | – | bestätigt 16.12.2026 |
 | LinkedIn | https://www.linkedin.com/company/gentlegroupstudios/ | ja | – | bestätigt 16.12.2026 |
 | Sortlist | – | nein | – | Altprofil „GentleWebdesign“ mit derselben Telefonnummer gefunden; Beitritt mit office@gentlegroup.de vorbereitet. Nach dem Beitritt auf „Gentle Group Studios“ umbenennen und alle Angaben ersetzen |
-| Clutch | https://clutch.co/profile/gentle-group-studios | nein, erst nach Freischaltung | Referenz Daily Gourmet angelegt, unvollständig | in Prüfung bei Clutch (16.12.2026) |
+| Clutch | https://clutch.co/profile/gentle-group-studios | ja | Referenz Daily Gourmet angelegt, unvollständig | freigeschaltet (16.12.2026) |
 | Bing Places | – | – | – | offen |
 | Das Örtliche, Gelbe Seiten, 11880 | – | – | – | offen |

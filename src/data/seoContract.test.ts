@@ -175,6 +175,7 @@ describe('SEO contract', () => {
     expect(organization.sameAs).toEqual([
       'https://www.instagram.com/gentlegroupstudios/',
       'https://www.linkedin.com/company/gentlegroupstudios/',
+      'https://maps.google.com/?cid=896538338114558197',
     ])
     // Every profile linked in the footer must also be a confirmed sameAs entry.
     expect(organization.sameAs).toEqual(expect.arrayContaining([siteConfig.instagram, siteConfig.linkedin]))

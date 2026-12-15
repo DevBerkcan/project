@@ -7,6 +7,7 @@ import { allServices, workProjects } from '../data/siteContent'
 import { routes } from '../lib/routes'
 import { trackEvent } from '../lib/analytics'
 import FaqList from '../components/FaqList'
+import { locations } from '../data/locations'
 
 // Served regions as confirmed by the owner; no further office locations.
 const servedRegions = [
@@ -57,6 +58,21 @@ export default function RegionPage() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="mt-28" aria-labelledby="region-places">
+          <h2 id="region-places" className="font-display font-semibold text-3xl md:text-5xl leading-tight">Orte im Leistungsgebiet.</h2>
+          <p className="mt-6 max-w-2xl text-brand-light/70 leading-relaxed">Unser einziger Standort ist Wuppertal. Für diese Städte und Regionen beschreiben wir, welche Vorhaben dort typisch sind und wie die Zusammenarbeit von Wuppertal aus funktioniert.</p>
+          <ul className="mt-10 grid gap-px bg-brand-light/15 sm:grid-cols-2 lg:grid-cols-4">
+            {locations.map((location) => (
+              <li key={location.slug} className="bg-brand-dark">
+                <Link to={routes.location(location.slug)} className="group block p-6 md:p-8">
+                  <span className="font-display font-semibold text-2xl transition-colors group-hover:text-brand-primary">{location.name} →</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-brand-light/65">{location.focusHeading.replace(/\.$/, '')}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-28 grid gap-12 lg:grid-cols-12" aria-labelledby="region-services">

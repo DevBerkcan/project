@@ -7,6 +7,7 @@ export const routes = {
   service: (slug: string) => `/leistungen/${slug}`,
   gentlesuite: '/gentlesuite',
   region: '/leistungsgebiet',
+  location: (slug: string) => `/leistungsgebiet/${slug}`,
   contact: '/kontakt',
   /** Booking section on the contact page. */
   contactBooking: '/kontakt#erstgespraech',

@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# IndexNow state of local runs (CI keeps it in the Actions cache)
+.indexnow/

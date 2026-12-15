@@ -70,6 +70,7 @@ Bewertung je Plattform: Anteil der Prompts mit Nennung (Presence), Richtigkeit d
 | Seiten „Über uns“ und „Kontakt“ mit eindeutigen Fakten | `/ueber-uns`, `/kontakt` |
 | Alle Crawler erlaubt, auch GPTBot, ClaudeBot, PerplexityBot, Google-Extended | `public/robots.txt` (`Allow: /`) |
 | Tests sichern Vollständigkeit von `llms-full.txt` und Schema | `src/data/seoContract.test.ts` |
+| IndexNow: Nach jedem Produktions-Deployment werden neue und geänderte Seiten an Bing (und Yandex, Seznam, Naver) gemeldet; Bing speist die ChatGPT-Suche und Copilot. Manuell: Actions → IndexNow → „Run workflow“ (optional alle URLs) | `.github/workflows/indexnow.yml`, `scripts/indexnow.mjs`, Schlüsseldatei `public/b12d459f80dac80c4012b0adad8dfc8d.txt` |
 
 ## 5. Außerhalb der Website (größter Hebel, Aufgabe des Inhabers)
 

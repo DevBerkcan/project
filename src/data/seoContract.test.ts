@@ -172,7 +172,12 @@ describe('SEO contract', () => {
 
   it('links only owner-confirmed social profiles from the organization schema', () => {
     const organization = getPageMeta('/').jsonLd[0] as { sameAs?: string[] }
-    expect(organization.sameAs).toEqual(['https://www.instagram.com/gentlegroupstudios/'])
+    expect(organization.sameAs).toEqual([
+      'https://www.instagram.com/gentlegroupstudios/',
+      'https://www.linkedin.com/company/gentlegroupstudios/',
+    ])
+    // Every profile linked in the footer must also be a confirmed sameAs entry.
+    expect(organization.sameAs).toEqual(expect.arrayContaining([siteConfig.instagram, siteConfig.linkedin]))
   })
 
   it('never reintroduces fabricated schema types (Review, AggregateRating, SearchAction)', () => {

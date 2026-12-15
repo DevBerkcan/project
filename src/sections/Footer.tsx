@@ -82,6 +82,7 @@ export default function Footer() {
             <a href={`mailto:${siteConfig.email}`} data-cursor className="block mt-4 text-brand-light/70 [overflow-wrap:anywhere] hover:text-brand-primary transition-colors">{siteConfig.email}</a>
             <a href={`tel:${siteConfig.phone.e164}`} data-cursor className="block mt-1 text-brand-light/70 hover:text-brand-primary transition-colors">{siteConfig.phone.display}</a>
             <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" data-cursor className="block mt-1 text-brand-light/70 hover:text-brand-primary transition-colors">Instagram<span className="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
+            <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" data-cursor className="block mt-1 text-brand-light/70 hover:text-brand-primary transition-colors">LinkedIn<span className="sr-only"> (öffnet in neuem Tab)</span> ↗</a>
           </div>
           <div>
             <div className="text-[11px] tracking-[0.25em] uppercase text-brand-light/60 mb-4">Region</div>

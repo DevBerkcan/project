@@ -19,7 +19,16 @@ Die Texte sind zum Einfügen vorbereitet: Sortlist auf Deutsch, Clutch auf Engli
 
 Quelle der Stammdaten: `src/lib/siteConfig.ts`. Ändern sich dort Angaben, alle Verzeichniseinträge nachziehen.
 
-**Vom Inhaber auszufüllen** – nicht im Projekt belegt, deshalb hier bewusst offen: Gründungsjahr, Teamgröße, Stundensatz bzw. Spanne, Mindest-Projektbudget. Keine geschätzten oder geschönten Werte eintragen.
+**Unternehmensangaben** – nicht aus der Website ableitbar, deshalb hier mit Quelle festgehalten. Keine geschätzten oder geschönten Werte eintragen.
+
+| Feld | Angabe | Quelle |
+| --- | --- | --- |
+| Teamgröße | 3 Personen (passt zum Team-Bereich der Website: Berk-Can, Medin, Alanur) | vom Inhaber bestätigt, 16.12.2026 |
+| Mindest-Projektbudget | 1.000 € (Clutch: 1.000 USD+) | vom Inhaber bestätigt, 16.12.2026 |
+| Gründungsjahr | 2021 | im Clutch-Profil eingetragen, 16.12.2026 |
+| Stundensatz | 100–149 USD (Clutch-Spanne) | im Clutch-Profil eingetragen, 16.12.2026 |
+
+Plattformen mit festen Spannen (z. B. Clutch „2–9 Mitarbeitende“) wählen die Spanne, in der die 3 Personen liegen.
 
 ## 2. Sortlist (sortlist.de)
 
@@ -85,7 +94,7 @@ Nur veröffentlichte Fallstudien verwenden (Quelle: `workProjects` in `src/data/
 | --- | --- | --- | --- | --- |
 | Google-Unternehmensprofil | https://maps.google.com/?cid=896538338114558197 | ja | – | bestätigt 16.12.2026 |
 | LinkedIn | https://www.linkedin.com/company/gentlegroupstudios/ | ja | – | bestätigt 16.12.2026 |
-| Sortlist | – | nein | – | offen |
-| Clutch | – | nein | – | offen |
+| Sortlist | – | nein | – | Altprofil „GentleWebdesign“ mit derselben Telefonnummer gefunden; Beitritt mit office@gentlegroup.de vorbereitet. Nach dem Beitritt auf „Gentle Group Studios“ umbenennen und alle Angaben ersetzen |
+| Clutch | https://clutch.co/profile/gentle-group-studios | nein, erst nach Freischaltung | Referenz Daily Gourmet angelegt, unvollständig | in Prüfung bei Clutch (16.12.2026) |
 | Bing Places | – | – | – | offen |
 | Das Örtliche, Gelbe Seiten, 11880 | – | – | – | offen |

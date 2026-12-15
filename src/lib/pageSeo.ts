@@ -5,6 +5,7 @@ import { serviceDetails } from '../data/serviceDetails'
 import { faqs, regionFaqs, type FaqItem } from '../data/faqContent'
 import { blogPosts, type BlogPost } from '../data/blog'
 import { industries } from '../data/industries'
+import { locations, type LocationPage } from '../data/locations'
 
 export type JsonLdNode = Record<string, unknown>
 
@@ -282,6 +283,19 @@ function blogPostingNode(post: BlogPost, pathname: string): JsonLdNode {
   }
 }
 
+/** Services offered to one city or region; the provider stays the Wuppertal organization. */
+function locationServiceNode(location: LocationPage, pathname: string): JsonLdNode {
+  return {
+    '@type': 'Service',
+    name: location.h1,
+    description: location.metaDescription,
+    url: absoluteUrl(pathname),
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': location.kind === 'Stadt' ? 'City' : 'Place', name: location.name },
+    availableLanguage: 'de',
+  }
+}
+
 /** Every route that is prerendered at build time, including noindex pages. */
 export function getStaticRoutes(): string[] {
   return [
@@ -289,6 +303,7 @@ export function getStaticRoutes(): string[] {
     routes.projects,
     routes.projectStart,
     routes.region,
+    ...locations.map((location) => routes.location(location.slug)),
     routes.contact,
     routes.about,
     ...industries.map((industry) => routes.industry(industry.slug)),
@@ -358,6 +373,28 @@ export function getPageMeta(pathname: string): PageMeta {
         ]),
         faqPageNode(regionFaqs),
       ],
+    }
+  }
+
+  const locationMatch = path.match(/^\/leistungsgebiet\/([^/]+)$/)
+  if (locationMatch) {
+    const location = locations.find((item) => item.slug === locationMatch[1])
+    if (location) {
+      return {
+        title: location.seoTitle,
+        description: location.metaDescription,
+        jsonLd: [
+          ...base,
+          breadcrumbNode([
+            { name: 'Start', path: routes.home },
+            { name: 'Leistungsgebiet', path: routes.region },
+            { name: location.name, path },
+          ]),
+          webPageNode(path, location.h1),
+          locationServiceNode(location, path),
+          faqPageNode(location.faqs),
+        ],
+      }
     }
   }
 

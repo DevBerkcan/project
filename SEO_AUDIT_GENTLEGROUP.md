@@ -13,6 +13,7 @@ Stand: 2026-11-02 · Branch: `seo/vollstaendige-optimierung` · Domain: `https:/
 **Geschäftliche Klärungen mit dem Auftraggeber:**
 
 - Sitz ist **Wuppertal**. Düsseldorf/NRW ist Leistungsgebiet; es gibt **kein Büro in Düsseldorf**. Deshalb gibt es keine künstlichen Seiten wie `/softwareentwicklung-duesseldorf`; Düsseldorf wird ehrlich über `/leistungsgebiet` bedient.
+  - **Update 15.12.2026 (Entscheidung des Inhabers):** Unter `/leistungsgebiet/<ort>` gibt es jetzt Ortsseiten für Düsseldorf, Köln, Essen, Dortmund, Hagen, Solingen, Remscheid und das Ruhrgebiet (`src/data/locations.ts`). Regeln: jede Seite mit eigenem regionalem Kontext, eigenen Vorhaben und FAQs; Sitz Wuppertal wird offen genannt; kein Büro, keine Adresse und kein Unternehmensprofil außerhalb Wuppertals; keine Seiten, die nur den Ortsnamen austauschen (Doorway-Risiko). Die llms.txt nennt weiterhin nur Wuppertal als Sitz.
 - Als echte Angebote bestätigt: individuelle CRM-Systeme, Microsoft Power Platform, Next.js als Hauptstack und SaaS-Produktentwicklung.
 - Markenname in allen Titeln und strukturierten Daten: **Gentle Group Studios** (laut AGENTS.md).
 - Preloader: nur noch einmal pro Browser-Sitzung und kürzer.

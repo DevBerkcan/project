@@ -20,6 +20,12 @@ import excelDurchIndividuelleSoftwareErsetzen from './posts/excel-durch-individu
 import kiAgentOderChatbot from './posts/ki-agent-oder-chatbot'
 import schnittstellenApiEntwicklung from './posts/schnittstellen-api-entwicklung'
 import kundenportalEntwickelnLassen from './posts/kundenportal-entwickeln-lassen'
+import websiteErstellenLassen from './posts/website-erstellen-lassen'
+import lokalesSeoInDerRegionGefundenWerden from './posts/lokales-seo-in-der-region-gefunden-werden'
+import inKiSucheGefundenWerden from './posts/in-ki-suche-gefunden-werden'
+import agileSoftwareentwicklungAuftraggeber from './posts/agile-softwareentwicklung-auftraggeber'
+import appEntwickelnLassen from './posts/app-entwickeln-lassen'
+import digitalisierungMittelstandWoAnfangen from './posts/digitalisierung-mittelstand-wo-anfangen'
 
 export const blogPosts: BlogPost[] = [
   individuelleSoftwareVsStandardsoftware,
@@ -43,6 +49,12 @@ export const blogPosts: BlogPost[] = [
   kiAgentOderChatbot,
   schnittstellenApiEntwicklung,
   kundenportalEntwickelnLassen,
+  websiteErstellenLassen,
+  lokalesSeoInDerRegionGefundenWerden,
+  inKiSucheGefundenWerden,
+  agileSoftwareentwicklungAuftraggeber,
+  appEntwickelnLassen,
+  digitalisierungMittelstandWoAnfangen,
 ].sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 
 export type { BlogPost, BlogBlock } from './types'

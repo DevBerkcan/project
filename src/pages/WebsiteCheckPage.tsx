@@ -19,7 +19,7 @@ export default function WebsiteCheckPage() {
           <span>Website-Check</span>
         </nav>
         <h1 lang="de" className="mt-10 max-w-5xl font-display font-semibold text-4xl sm:text-5xl md:text-[5vw] leading-[0.95] tracking-[-0.02em]">Wie gut ist Ihre Website? Kostenlos prüfen.</h1>
-        <p className="mt-8 max-w-3xl text-xl leading-relaxed text-brand-light/80">Adresse eingeben und sofort sehen, wie Ihre Website bei Google, in KI-Antworten, auf dem Smartphone und bei der Barrierefreiheit abschneidet.</p>
+        <p className="mt-8 max-w-3xl text-xl leading-relaxed text-brand-light/80">Adresse eingeben und sofort sehen, wie gut Ihre Website für Google, KI-Assistenten, Smartphones und Barrierefreiheit vorbereitet ist.</p>
 
         <WebsiteCheck />
 

@@ -1,7 +1,7 @@
 // PDF report of the website check (pure JavaScript, no browser needed) and the mail that carries it.
 
 import { PDFDocument, PDFOperator, PDFOperatorNames, StandardFonts, closePath, lineTo, moveTo, popGraphicsState, pushGraphicsState, rgb, setFillingColor, type PDFFont, type PDFPage, type RGB } from 'pdf-lib'
-import { SEVERITY_LABELS, missingAreasNote, ratingLabel, type CheckSeverity, type WebsiteCheckReport } from '../src/lib/websiteCheck.js'
+import { SEVERITY_LABELS, areaLabel, coverageNote, isComplete, overallLabel, pagesLabel, ratingLabel, type CheckSeverity, type WebsiteCheckReport } from '../src/lib/websiteCheck.js'
 import { siteConfig } from '../src/lib/siteConfig.js'
 import { routes } from '../src/lib/routes.js'
 import { LOGO_PATH } from './_logoPath.js'
@@ -136,44 +136,77 @@ export async function buildReportPdf({ host, result }: WebsiteCheckReport): Prom
   w.y -= 44
   w.page.drawText(String(result.score), { x: MARGIN, y: w.y - 40, size: 46, font: w.bold, color: LIGHT })
   const scoreWidth = w.bold.widthOfTextAtSize(String(result.score), 46)
-  w.page.drawText(`von 100 Punkten · ${ratingLabel(result.score)}`, { x: MARGIN + scoreWidth + 12, y: w.y - 24, size: 12, font: w.bold, color: LIGHT })
-  w.page.drawText(`Geprüft am ${formatDate(result.checkedAt)}, ${result.pages} ${result.pages === 1 ? 'Seite' : 'Seiten'}`, { x: MARGIN + scoreWidth + 12, y: w.y - 40, size: 10, font: w.regular, color: LIGHT })
+  w.page.drawText(`von 100 Punkten · ${overallLabel(result)}`, { x: MARGIN + scoreWidth + 12, y: w.y - 24, size: 12, font: w.bold, color: LIGHT })
+  const coverage = typeof result.coverage === 'number' ? ` · Messabdeckung ${result.coverage} %` : ''
+  w.page.drawText(`${formatDate(result.checkedAt)} · ${pagesLabel(result)}${coverage}`, { x: MARGIN + scoreWidth + 12, y: w.y - 40, size: 10, font: w.regular, color: LIGHT })
   w.y = A4[1] - band - 26
 
   // Areas
-  w.heading('Die vier Bereiche')
+  w.heading('Überblick')
+  const note = coverageNote(result)
+  if (note) w.text(note, { gap: 8, font: isComplete(result) ? w.regular : w.bold })
   for (const area of result.areas) {
     w.ensure(40)
     const score = area.score ?? null
+    const value = score === null ? 'nicht ausreichend messbar' : `${score} · ${areaLabel(area)}`
     w.page.drawText(w.clean(area.title), { x: MARGIN, y: w.y - 10, size: 11, font: w.bold, color: INK })
-    const value = score === null ? 'nicht messbar' : `${score} · ${ratingLabel(score)}`
     w.page.drawText(value, { x: A4[0] - MARGIN - w.bold.widthOfTextAtSize(value, 11), y: w.y - 10, size: 11, font: w.bold, color: INK })
-    w.page.drawRectangle({ x: MARGIN, y: w.y - 23, width: WIDTH, height: 5, color: SURFACE })
-    if (score) w.page.drawRectangle({ x: MARGIN, y: w.y - 23, width: (WIDTH * score) / 100, height: 5, color: INK })
-    w.y -= 38
+    w.page.drawRectangle({ x: MARGIN, y: w.y - 21, width: WIDTH, height: 5, color: SURFACE })
+    if (score) w.page.drawRectangle({ x: MARGIN, y: w.y - 21, width: (WIDTH * score) / 100, height: 5, color: INK })
+    if (typeof area.weight === 'number') w.page.drawText(`Anteil am Gesamtergebnis ${area.weight} % · davon gemessen ${area.coverage ?? 0} %`, { x: MARGIN, y: w.y - 33, size: 8.5, font: w.regular, color: MUTED })
+    w.y -= 44
   }
-  const missing = missingAreasNote(result.areas)
-  if (missing) w.text(missing, { gap: 4 })
-  w.text('Ladezeit und Barrierefreiheit sind Messwerte von Google Lighthouse (Startseite, Mobilgerät). Auffindbarkeit und KI-Sichtbarkeit bewerten wir nach eigener Gewichtung der gefundenen Punkte.', { size: 8.5, color: MUTED })
+  w.text('Skala: 90–100 Hervorragend, 75–89 Gut, 60–74 Optimierungsbedarf, 40–59 Deutlicher Handlungsbedarf, 0–39 Kritisch. Bereiche, die zu weniger als 80 % gemessen sind, weisen wir als Teilergebnis aus.', { size: 8.5, color: MUTED })
 
-  // Findings
-  w.heading('Was wir gefunden haben')
-  if (result.findings.length === 0) w.text('Keine technischen Auffälligkeiten auf den geprüften Seiten.')
-  result.findings.forEach((finding, index) => {
-    w.ensure(74)
-    if (index > 0) {
-      w.rule()
-      w.y -= 10
+  // To-do list: already sorted by what brings the most
+  const rows = result.findings.slice(0, 10)
+  if (rows.length > 0) {
+    w.heading('Ihr Maßnahmenplan')
+    w.text('Sortiert nach Wirkung auf das Ergebnis. Der Aufwand ist eine grobe Einschätzung und hängt von Ihrem System ab.', { color: MUTED, gap: 8 })
+    const title = (key: string) => result.areas.find((area) => area.key === key)?.title ?? ''
+    rows.forEach((finding, index) => {
+      w.ensure(40)
+      w.page.drawText(String(index + 1), { x: MARGIN, y: w.y - 12, size: 14, font: w.bold, color: INK })
+      w.text(finding.title, { size: 11, font: w.bold, x: MARGIN + 28 })
+      w.text([SEVERITY_LABELS[finding.severity], title(finding.area), finding.effort && `Aufwand ${finding.effort}`].filter(Boolean).join(' · '), { size: 8.5, x: MARGIN + 28, color: SEVERITY_COLORS[finding.severity], gap: 7 })
+    })
+    if (result.findings.length > rows.length) w.text(`${result.findings.length - rows.length} weitere Punkte stehen in den einzelnen Bereichen.`, { size: 8.5, color: MUTED })
+  }
+
+  // One evaluation per area
+  for (const area of result.areas) {
+    const findings = result.findings.filter((finding) => finding.area === area.key)
+    const passed = (result.passed ?? []).filter((item) => item.area === area.key)
+    const unchecked = (result.unchecked ?? []).filter((item) => item.area === area.key)
+    if (findings.length + passed.length + unchecked.length === 0) continue
+    w.heading(area.title)
+    const measured = typeof area.coverage === 'number' ? ` · zu ${area.coverage} % gemessen` : ''
+    w.text(typeof area.score === 'number' ? `${area.score} von 100 Punkten · ${areaLabel(area)}${measured}` : `Keine Punktzahl, weil zu wenig messbar war${measured}`, { font: w.bold, color: MUTED, gap: 8 })
+    findings.forEach((finding, index) => {
+      w.ensure(96)
+      if (index > 0) {
+        w.rule()
+        w.y -= 10
+      }
+      const facts = [SEVERITY_LABELS[finding.severity], finding.effort && `Aufwand ${finding.effort}`, finding.count > 1 && `${finding.count} Fälle`].filter(Boolean).join(' · ')
+      w.text(facts, { size: 8.5, font: w.bold, color: SEVERITY_COLORS[finding.severity] })
+      w.text(finding.title, { size: 12, font: w.bold, gap: 2 })
+      w.text(`Auswirkung: ${finding.why}`, { gap: 2 })
+      if (finding.solution) w.text(`Lösung: ${finding.solution}`, { gap: 3 })
+      for (const example of finding.examples) {
+        const line = [example.url, example.detail].filter(Boolean).join(' – ')
+        if (line) w.text(line, { size: 8.5, x: MARGIN + 12, color: MUTED })
+      }
+      if (finding.count > finding.examples.length && finding.examples.length > 0) w.text(`und ${finding.count - finding.examples.length} weitere`, { size: 8.5, x: MARGIN + 12, color: MUTED })
+      w.y -= 8
+    })
+    if (passed.length > 0) {
+      w.ensure(30)
+      w.text(`In Ordnung: ${passed.map((item) => item.title).join(', ')}.`, { gap: 5 })
     }
-    w.text(`${SEVERITY_LABELS[finding.severity]}${finding.count > 1 ? ` · ${finding.count}-mal` : ''}`, { size: 8.5, font: w.bold, color: SEVERITY_COLORS[finding.severity] })
-    w.text(finding.title, { size: 12, font: w.bold, gap: 1 })
-    w.text(finding.why, { color: MUTED, gap: 3 })
-    for (const example of finding.examples) {
-      const line = [example.url, example.detail].filter(Boolean).join(' – ')
-      if (line) w.text(line, { size: 8.5, x: MARGIN + 12 })
-    }
-    w.y -= 8
-  })
+    for (const item of unchecked) w.text(`Ungeprüft: ${item.title}. ${item.reason ?? ''}`, { color: MUTED, gap: 2 })
+    w.y -= 6
+  }
 
   // Load time
   if (result.performance) {
@@ -199,13 +232,18 @@ export async function buildReportPdf({ host, result }: WebsiteCheckReport): Prom
     w.text('Automatische Tests finden nur einen Teil der Barrieren. Dieses Ergebnis ist keine Aussage darüber, ob die Website gesetzliche Anforderungen wie das BFSG erfüllt.', { size: 8.5, color: MUTED })
   }
 
+  // Method
+  w.heading('So entsteht die Punktzahl')
+  w.text('Jeder Bereich besteht aus gewichteten Einzelprüfungen. Die Punktzahl ist der erreichte Anteil der messbaren Punkte. Ungeprüfte Punkte zählen weder positiv noch negativ, sie senken nur die Messabdeckung. Prüfungen, die zu einer Website nicht passen, lassen wir weg.', { gap: 4 })
+  w.text('Ladezeit und automatische Barrierefreiheitstests sind Messwerte von Google Lighthouse (Startseite, Mobilgerät). Alles andere ist unsere eigene Bewertung und kein offizieller Wert von Google oder einem KI-Anbieter.', { gap: 4 })
+
   // Next step
   w.heading('Ergebnis besprechen')
   w.text('Gerne gehen wir das Ergebnis mit Ihnen durch und sagen Ihnen, was sich zuerst lohnt. Das Erstgespräch ist kostenlos.', { gap: 6 })
   w.text(`Termin: ${bookingUrl}`)
   w.text(`E-Mail: ${siteConfig.email}`)
   w.text(`Telefon: ${siteConfig.phone.display}`, { gap: 10 })
-  w.text(`Der Check ist eine automatische Momentaufnahme von höchstens zehn Seiten und ersetzt keine vollständige Prüfung.`, { size: 8.5, color: MUTED })
+  w.text(`Der Check ist eine automatische Momentaufnahme von höchstens 75 Seiten und ersetzt keine vollständige Prüfung.`, { size: 8.5, color: MUTED })
 
   const pages = doc.getPages()
   pages.forEach((page, index) => {
@@ -222,7 +260,7 @@ export function buildReportMail({ host, result }: WebsiteCheckReport): { subject
     text: [
       'Guten Tag,',
       '',
-      `im Anhang finden Sie den Bericht zum Website-Check für ${host}. Das Gesamtergebnis: ${result.score} von 100 Punkten.`,
+      `im Anhang finden Sie den Bericht zum Website-Check für ${host}. ${isComplete(result) ? `Das Gesamtergebnis: ${result.score} von 100 Punkten (${ratingLabel(result.score)}).` : `Vorläufiges Teilergebnis: ${result.score} von 100 Punkten. Für eine Gesamtbewertung fehlen Messwerte, die Einzelheiten stehen im Bericht.`}`,
       '',
       `Wenn Sie das Ergebnis besprechen möchten, antworten Sie einfach auf diese E-Mail oder buchen Sie ein kostenloses Erstgespräch: ${bookingUrl}`,
       '',

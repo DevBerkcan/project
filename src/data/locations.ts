@@ -97,7 +97,7 @@ export const locations: LocationPage[] = [
     slug: 'koeln',
     name: 'Köln',
     kind: 'Stadt',
-    seoTitle: 'Softwareagentur für Köln: Software & Web-Apps | Gentle Group Studios',
+    seoTitle: 'Softwareagentur für Köln: Web-Apps | Gentle Group Studios',
     metaDescription:
       'Web-Apps, SaaS, Content-Plattformen und individuelle Software für Unternehmen in Köln. Gentle Group Studios aus Wuppertal: remote und vor Ort.',
     h1: 'Web-Apps und individuelle Software für Unternehmen in Köln',
@@ -205,7 +205,7 @@ export const locations: LocationPage[] = [
     slug: 'dortmund',
     name: 'Dortmund',
     kind: 'Stadt',
-    seoTitle: 'Softwareentwicklung Dortmund: Logistik & Web | Gentle Group Studios',
+    seoTitle: 'Softwareentwicklung Dortmund | Gentle Group Studios',
     metaDescription:
       'Logistiksoftware, Web-Apps, mobile Apps und Schnittstellen für Unternehmen in Dortmund – entwickelt von Gentle Group Studios aus Wuppertal.',
     h1: 'Softwareentwicklung für Logistik und Mittelstand in Dortmund',

@@ -330,7 +330,7 @@ export function getPageMeta(pathname: string): PageMeta {
 
   if (path === routes.home) {
     return {
-      title: 'Softwareagentur Wuppertal für Software & KI | Gentle Group Studios',
+      title: 'Softwareagentur Wuppertal: Web & KI | Gentle Group Studios',
       description:
         'Softwareagentur aus Wuppertal: individuelle Software, Web-Apps, Websites und KI-Automatisierung für Unternehmen in NRW. Projekt anfragen.',
       jsonLd: [...base, faqPageNode(faqs)],
@@ -355,7 +355,7 @@ export function getPageMeta(pathname: string): PageMeta {
 
   if (path === routes.projectStart) {
     return {
-      title: 'Projekt anfragen – Softwareagentur Wuppertal | Gentle Group Studios',
+      title: 'Projekt anfragen: Software & Web | Gentle Group Studios',
       description:
         'Beschreiben Sie Ihr Vorhaben in wenigen Schritten: Software, Web-App, Website oder KI-Automatisierung. Gentle Group Studios meldet sich zur Abstimmung.',
       jsonLd: [...base, webPageNode(path, 'Projekt anfragen')],

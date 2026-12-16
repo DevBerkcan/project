@@ -16,6 +16,7 @@ import ContactPage from './pages/ContactPage'
 import AboutPage from './pages/AboutPage'
 import IndustryPage from './pages/IndustryPage'
 import LocationPage from './pages/LocationPage'
+import WebsiteCheckPage from './pages/WebsiteCheckPage'
 import NotFoundPage from './pages/NotFoundPage'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
@@ -77,6 +78,7 @@ export default function App() {
         <Route path="/leistungen/:slug" element={<ServiceDetailPage />} />
         <Route path="/blog" element={<BlogIndexPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/tools/website-check" element={<WebsiteCheckPage />} />
         <Route path="/gentlesuite" element={<GentleSuiteIndexPage />} />
         <Route path="/projects" element={<Navigate to="/projekte" replace />} />
         <Route path="/projekte/:slug" element={<ProjectPage />} />

@@ -13,6 +13,9 @@ const contactSignals: Partial<Record<AnalyticsEvent, string>> = {
   formError: 'project_form_error',
   bookingClicked: 'booking_click',
   whatsappClicked: 'whatsapp_click',
+  websiteCheckStarted: 'website_check_start',
+  websiteCheckFinished: 'website_check_result',
+  websiteCheckReportSent: 'website_check_report',
 }
 
 export type AnalyticsEvent =
@@ -35,6 +38,11 @@ export type AnalyticsEvent =
   | 'bookingClicked'
   /** Click on a WhatsApp link; payload is the page path only, never the number. */
   | 'whatsappClicked'
+  /** Website check; payloads never name the checked website. */
+  | 'websiteCheckStarted'
+  | 'websiteCheckFinished'
+  /** The report was mailed; the visitor is now a lead in GentleHub. */
+  | 'websiteCheckReportSent'
 
 /**
  * Sends interaction events to the Google Tag Manager dataLayer, but only after the

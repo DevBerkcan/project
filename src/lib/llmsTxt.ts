@@ -50,6 +50,7 @@ export function buildLlmsTxt(): string {
     `- [Alle Leistungen](${url(routes.services)})`,
     `- [Alle Projekte](${url(routes.projects)})`,
     `- [Alle Fachartikel](${url(routes.blog)})`,
+    `- [Kostenloser Website-Check](${url(routes.websiteCheck)}): prüft Auffindbarkeit, KI-Sichtbarkeit, mobile Ladezeit und Barrierefreiheit einer Website`,
     `- [Leistungsgebiet Wuppertal & NRW](${url(routes.region)})`,
     ...industries.map((industry) => `- [${industry.h1}](${url(routes.industry(industry.slug))})`),
     `- [Über uns](${url(routes.about)})`,

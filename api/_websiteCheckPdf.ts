@@ -17,7 +17,7 @@ const MUTED = hex('#4D5370')
 const LINE = hex('#D9D8E0')
 const SURFACE = hex('#F0EFF4')
 const LIGHT = hex('#F0EFF4')
-const PRIMARY = hex('#D7FF3F')
+const PRIMARY = hex('#01FFA9')
 const SEVERITY_COLORS: Record<CheckSeverity, RGB> = { critical: hex('#B3261E'), warning: hex('#8A5300'), info: hex('#4D5370') }
 
 const bookingUrl = `${siteConfig.url}${routes.contactBooking}`

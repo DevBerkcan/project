@@ -156,7 +156,7 @@ Feldwerte (CrUX/INP) konnten lokal nicht gemessen werden. INP lässt sich nur mi
 
 1. **Redaktionelle Freigabe** der neuen Leistungstexte (`src/data/serviceDetails.ts`) und FAQs. Sie enthalten keine Preise, Garantien oder Ergebnisse, beschreiben aber das Angebot und müssen fachlich bestätigt werden.
 2. **Technologie-Listen** auf den Leistungsseiten (Next.js, React, TypeScript, Azure, Vercel, Power Apps …) bestätigen; .NET/C# vom alten Auftritt wurden bewusst nicht übernommen.
-3. **Markenfarbe:** `--color-brand-primary` steht noch auf dem alten Acid-Lime `#d7ff3f` statt Aquamarine `#01FFA9` (AGENTS.md). Nicht geändert, weil das eine sichtbare Designentscheidung ist.
+3. **Markenfarbe:** Erledigt am 16.12.2026: `--color-brand-primary` steht jetzt auf Aquamarine `#01FFA9` (AGENTS.md). Auf Wunsch des Inhabers sind auch alle Logo-Dateien (`public/logo/*`, Favicons, App-Icons) und der Website-Check-PDF umgefärbt: Aquamarine auf dunklem und transparentem Grund, Oxford Blue in der Weiß-Variante. Die Navigation wechselt das Logo je nach Hintergrund (Aquamarine/Oxford Blue) statt `mix-blend-difference`.
 4. **Kontrast:** Tropical Indigo `#A97AFF` auf Ghost White (Überschriften-Akzente in GentleSuite, FAQ und Team) erreicht nur 2,65:1 statt 3:1. Lösung erfordert eine Designentscheidung.
 5. **Impressum:** Unter „Verantwortlich für journalistisch-redaktionelle Inhalte“ steht noch `office@gentle-webdesign.com`. Das sollte rechtlich geprüft und vereinheitlicht werden; nicht verändert.
 6. **Barrierefreiheitserklärung** fehlt noch (Seite bleibt `noindex`).

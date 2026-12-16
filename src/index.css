@@ -54,7 +54,7 @@
 @tailwind utilities;
 
 :root {
-  --color-brand-primary: #d7ff3f;
+  --color-brand-primary: #01ffa9;
   --color-brand-secondary: #a97aff;
   /* Deeper Tropical Indigo for secondary text on light surfaces (AA on Ghost White). */
   --color-brand-secondary-dark: #6834bb;

@@ -35,7 +35,7 @@ if (!existsSync(ssrEntry)) {
 }
 const { blogPosts, blogImagePath } = await import(pathToFileURL(ssrEntry).href)
 
-const COLORS = { background: '#010A30', foreground: '#F0EFF4', accent: '#D7FF3F', muted: 'rgba(240, 239, 244, 0.62)', rule: 'rgba(240, 239, 244, 0.16)' }
+const COLORS = { background: '#010A30', foreground: '#F0EFF4', accent: '#01FFA9', muted: 'rgba(240, 239, 244, 0.62)', rule: 'rgba(240, 239, 244, 0.16)' }
 
 const logoSvg = await readFile(join(logoDir, 'gentle-group-studios-vector.svg'), 'utf8')
 const logoViewBox = logoSvg.match(/viewBox="([^"]+)"/)[1]

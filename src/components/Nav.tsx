@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { scrollToTop } from '../lib/scroll'
@@ -14,8 +14,34 @@ const links: { label: string; index: string; href?: string; route?: string }[] =
   { label: 'Kontakt', index: '06', route: routes.contact },
 ]
 
+type Tone = 'dark' | 'light'
+
+/**
+ * Tone of the page behind the fixed header: the first opaque background under the logo.
+ * Replaces the former mix-blend-difference, which turned the Aquamarine logo red on light sections.
+ */
+function backdropTone(header: HTMLElement): Tone {
+  const { bottom } = header.getBoundingClientRect()
+  for (const element of document.elementsFromPoint(48, bottom / 2)) {
+    if (header.contains(element)) continue
+    const [r, g, b, alpha = 1] = (getComputedStyle(element).backgroundColor.match(/[\d.]+/g) ?? []).map(Number)
+    if (r === undefined || alpha < 0.5) continue
+    const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+    return luminance > 0.5 ? 'light' : 'dark'
+  }
+  return 'dark'
+}
+
+// Opacity via `opacity-*`: Tailwind generates no `/60` variants for the CSS-variable brand colours.
+const headerTones = {
+  dark: { text: 'text-brand-light opacity-70', line: 'bg-brand-light' },
+  light: { text: 'text-brand-dark opacity-80', line: 'bg-brand-dark' },
+} as const
+
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  const [backdrop, setBackdrop] = useState<Tone>('dark')
+  const headerRef = useRef<HTMLElement>(null)
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
@@ -43,6 +69,32 @@ export default function Nav() {
     }
   }
 
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      if (headerRef.current) setBackdrop(backdropTone(headerRef.current))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    schedule()
+    // A new page renders and scrolls to the top shortly after the route change.
+    const settle = setTimeout(schedule, 150)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(settle)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [pathname])
+
+  // The open menu fills the screen with the primary colour, a light surface.
+  const tone: Tone = open ? 'light' : backdrop
+  const style = headerTones[tone]
+
   const goHome = (e: React.MouseEvent) => {
     e.preventDefault()
     if (pathname !== '/') {
@@ -54,24 +106,32 @@ export default function Nav() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-[200] mix-blend-difference">
+      <header ref={headerRef} className="fixed top-0 left-0 right-0 z-[200]">
         <div className="flex items-center justify-between px-6 md:px-10 py-6">
           <a
             href="/"
             data-cursor
             onClick={goHome}
-            className="brand-logo block"
+            className="brand-logo relative block"
           >
+            {/* Aquamarine on dark, Oxford Blue on light backgrounds (AGENTS.md, logo system). */}
             <img
               src="/logo/gentle-group-studios-vector.svg"
               alt="Gentle Group Studios"
               width={1044}
               height={729}
-              className="h-10 md:h-12 w-auto"
+              className={`h-10 md:h-12 w-auto transition-opacity duration-200 motion-reduce:transition-none ${tone === 'dark' ? 'opacity-100' : 'opacity-0'}`}
+            />
+            <img
+              src="/logo/gentle-group-studios-vector-oxford.svg"
+              alt=""
+              width={1044}
+              height={729}
+              className={`absolute inset-0 h-10 md:h-12 w-auto transition-opacity duration-200 motion-reduce:transition-none ${tone === 'light' ? 'opacity-100' : 'opacity-0'}`}
             />
           </a>
           <div className="flex items-center gap-8">
-            <span className="hidden md:block text-[11px] tracking-[0.25em] uppercase text-white/60">Software — Design — Betrieb</span>
+            <span className={`hidden md:block text-[11px] tracking-[0.25em] uppercase transition-[color,opacity] duration-200 ${style.text}`}>Software — Design — Betrieb</span>
             <button
               data-cursor
               onClick={() => setOpen(!open)}
@@ -81,12 +141,12 @@ export default function Nav() {
               aria-controls="site-menu"
             >
               <motion.span
-                className="block h-[2px] bg-white"
+                className={`block h-[2px] transition-colors duration-200 ${style.line}`}
                 animate={{ width: open ? 32 : 40, rotate: open ? 45 : 0, y: open ? 4 : 0 }}
                 transition={{ duration: 0.3 }}
               />
               <motion.span
-                className="block h-[2px] bg-white"
+                className={`block h-[2px] transition-colors duration-200 ${style.line}`}
                 animate={{ width: open ? 32 : 24, rotate: open ? -45 : 0, y: open ? -4 : 0 }}
                 transition={{ duration: 0.3 }}
               />

@@ -6,6 +6,7 @@ import { faqs, regionFaqs, type FaqItem } from '../data/faqContent'
 import { blogPosts, type BlogPost } from '../data/blog'
 import { industries } from '../data/industries'
 import { locations, type LocationPage } from '../data/locations'
+import { websiteCheckFaqs } from '../data/websiteCheckContent'
 
 export type JsonLdNode = Record<string, unknown>
 
@@ -309,6 +310,7 @@ export function getStaticRoutes(): string[] {
     ...industries.map((industry) => routes.industry(industry.slug)),
     routes.services,
     routes.gentlesuite,
+    routes.websiteCheck,
     ...LEGAL_PAGES.map((page) => page.path),
     ...workProjects.map((project) => routes.project(project.slug)),
     ...allServices.map((service) => routes.service(service.slug)),
@@ -477,6 +479,32 @@ export function getPageMeta(pathname: string): PageMeta {
           { name: 'Start', path: routes.home },
           { name: 'GentleSuite', path: routes.gentlesuite },
         ]),
+      ],
+    }
+  }
+
+  if (path === routes.websiteCheck) {
+    return {
+      title: 'Kostenloser Website-Check | Gentle Group Studios',
+      description:
+        'Website kostenlos prüfen: Auffindbarkeit bei Google, KI-Sichtbarkeit, mobile Ladezeit und Barrierefreiheit. Ergebnis sofort, Bericht als PDF.',
+      jsonLd: [
+        ...base,
+        breadcrumbNode([
+          { name: 'Start', path: routes.home },
+          { name: 'Website-Check', path: routes.websiteCheck },
+        ]),
+        {
+          '@type': 'WebApplication',
+          name: 'Website-Check',
+          url: absoluteUrl(path),
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          inLanguage: 'de-DE',
+          provider: { '@id': ORGANIZATION_ID },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        },
+        faqPageNode(websiteCheckFaqs),
       ],
     }
   }

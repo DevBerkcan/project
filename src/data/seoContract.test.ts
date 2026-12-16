@@ -115,7 +115,7 @@ describe('SEO contract', () => {
   it('covers the findings of the external audit (2026-11-09)', () => {
     const html = readFileSync(`${projectRoot}/index.html`, 'utf8')
     const app = readFileSync(`${projectRoot}/src/App.tsx`, 'utf8')
-    const photoStack = readFileSync(`${projectRoot}/src/components/ui/photo-stack.tsx`, 'utf8')
+    const teamCards = readFileSync(`${projectRoot}/src/components/TeamCards.tsx`, 'utf8')
 
     // Social previews need a raster image.
     expect(html).toContain('og-default.png')
@@ -126,9 +126,8 @@ describe('SEO contract', () => {
     // Skip link and manifest.
     expect(app).toContain('href="#main"')
     expect(html).toContain('site.webmanifest')
-    // Hidden team cards use inert, never aria-hidden on a focusable button.
-    expect(photoStack).not.toContain('aria-hidden={')
-    expect(photoStack).toContain('inert=')
+    // Team cards are always visible (the former photo stack hid cards with inert); nothing focusable may be aria-hidden.
+    expect(teamCards).not.toContain('aria-hidden')
   })
 
   it('publishes an llms.txt profile with every indexable service', () => {

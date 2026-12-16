@@ -13,6 +13,7 @@ export const routes = {
   contactBooking: '/kontakt#erstgespraech',
   about: '/ueber-uns',
   industry: (slug: string) => `/branchen/${slug}`,
+  websiteCheck: '/tools/website-check',
   blog: '/blog',
   post: (slug: string) => `/blog/${slug}`,
   legal: {

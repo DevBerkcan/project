@@ -50,6 +50,7 @@ const menu: { label: string; href: string }[] = [
   ...industries.map((industry) => ({ label: industry.name, href: routes.industry(industry.slug) })),
   { label: 'Über uns', href: routes.about },
   { label: 'Kontakt', href: routes.contact },
+  { label: 'Website-Check', href: routes.websiteCheck },
   { label: 'Blog', href: routes.blog },
   { label: 'Projekt starten', href: routes.projectStart },
 ]

@@ -29,6 +29,7 @@ const post: BlogPost = {
         'Barrierefreiheit wurde bisher nicht berücksichtigt.',
       ],
     },
+    { type: 'link', text: 'Eigene Website kostenlos prüfen', to: '/tools/website-check' },
     { type: 'heading', text: 'SEO-Checkliste: Relaunch ohne Ranking-Verlust' },
     {
       type: 'paragraph',

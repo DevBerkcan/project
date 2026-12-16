@@ -4,7 +4,7 @@ import { routes } from '../lib/routes'
 import { siteConfig } from '../lib/siteConfig'
 import { trackEvent } from '../lib/analytics'
 import { EMAIL_PATTERN } from '../lib/projectInquiry'
-import { HONEYPOT_FIELD, SEVERITY_LABELS, looksLikeWebsite, missingAreasNote, ratingLabel, type CheckState, type CheckSummary } from '../lib/websiteCheck'
+import { HONEYPOT_FIELD, SEVERITY_LABELS, areaLabel, coverageNote, isComplete, looksLikeWebsite, overallLabel, pagesLabel, type CheckState, type CheckSummary } from '../lib/websiteCheck'
 
 const POLL_MS = 2_500
 // GentleHub gives up after six minutes; a little longer covers the last request.
@@ -127,7 +127,7 @@ export default function WebsiteCheck() {
             {running && (
               <div className="mt-6">
                 <div className="h-1 overflow-hidden rounded-full bg-brand-light/15"><div className="h-1 w-full rounded-full bg-brand-primary motion-safe:animate-pulse" /></div>
-                <p className="mt-4 text-brand-light/80">Wir lesen Ihre Seiten und messen die Ladezeit. Das dauert meist unter einer Minute. Bitte lassen Sie diese Seite geöffnet.</p>
+                <p className="mt-4 text-brand-light/80">Wir lesen bis zu 75 Ihrer Seiten und messen die Ladezeit. Das dauert meist ein bis zwei Minuten. Bitte lassen Sie diese Seite geöffnet.</p>
               </div>
             )}
           </div>
@@ -150,28 +150,46 @@ export default function WebsiteCheck() {
 }
 
 function Result({ summary, headingRef }: { summary: CheckSummary; headingRef: React.RefObject<HTMLHeadingElement | null> }) {
-  const missing = missingAreasNote(summary.areas)
+  const note = coverageNote(summary)
+  const unchecked = summary.unchecked ?? []
   return (
     <div>
       <h2 ref={headingRef} tabIndex={-1} className="font-display font-semibold text-2xl md:text-4xl leading-tight [overflow-wrap:anywhere] focus:outline-none">Ergebnis für {summary.host}</h2>
       <p className="mt-6 flex flex-wrap items-baseline gap-x-4">
         <span className="font-display font-semibold text-7xl md:text-8xl leading-none text-brand-primary">{summary.score}</span>
-        <span className="text-lg text-brand-light/80">von 100 Punkten · {ratingLabel(summary.score)}</span>
+        <span className="text-lg text-brand-light/80">von 100 Punkten · {overallLabel(summary)}</span>
       </p>
-      <p className="mt-3 text-sm text-brand-light/60">{summary.pages === 1 ? 'Eine Seite' : `${summary.pages} Seiten`} geprüft</p>
+      <p className="mt-3 text-sm text-brand-light/70">
+        {pagesLabel(summary)}{typeof summary.coverage === 'number' && ` · Messabdeckung ${summary.coverage} %`}
+      </p>
+      {note && <p className={`mt-5 max-w-3xl leading-relaxed ${isComplete(summary) ? 'text-sm text-brand-light/70' : 'border-l-2 border-brand-secondary pl-4 text-brand-light/90'}`}>{note}</p>}
 
       <dl className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
         {summary.areas.map((area) => (
           <div key={area.key}>
             <div className="flex items-baseline justify-between gap-4">
               <dt>{area.title}</dt>
-              <dd className="shrink-0 text-sm text-brand-light/80">{typeof area.score === 'number' && <strong className="mr-2 text-lg text-brand-light">{area.score}</strong>}{ratingLabel(area.score)}</dd>
+              <dd className="shrink-0 text-sm text-brand-light/80">{typeof area.score === 'number' && <strong className="mr-2 text-lg text-brand-light">{area.score}</strong>}{areaLabel(area)}</dd>
             </div>
             <div aria-hidden="true" className="mt-2 h-1.5 rounded-full bg-brand-light/15"><div className="h-1.5 rounded-full bg-brand-primary" style={{ width: `${area.score ?? 0}%` }} /></div>
+            {typeof area.coverage === 'number' && area.coverage < 100 && <dd className="mt-1.5 text-xs text-brand-light/60">zu {area.coverage} % gemessen</dd>}
           </div>
         ))}
       </dl>
-      {missing && <p className="mt-6 text-sm text-brand-light/70">{missing}</p>}
+
+      {unchecked.length > 0 && (
+        <details className="mt-10 border-t border-brand-light/15 pt-5">
+          <summary className="cursor-pointer font-semibold hover:text-brand-primary">Ungeprüft: {unchecked.length === 1 ? 'ein Punkt' : `${unchecked.length} Punkte`}</summary>
+          <ul className="mt-4 grid gap-4 md:grid-cols-2 md:gap-x-10">
+            {unchecked.map((item) => (
+              <li key={`${item.area}-${item.title}`}>
+                <p className="text-brand-light/90">{item.title}</p>
+                {item.reason && <p className="mt-0.5 text-sm leading-relaxed text-brand-light/60">{item.reason}</p>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {summary.findings.length > 0 ? (
         <>
@@ -179,7 +197,7 @@ function Result({ summary, headingRef }: { summary: CheckSummary; headingRef: Re
           <ul className="mt-4">
             {summary.findings.map((finding) => (
               <li key={finding.title} className="border-t border-brand-light/15 py-5">
-                <p className="text-xs uppercase tracking-[0.15em] text-brand-secondary">{SEVERITY_LABELS[finding.severity]}{finding.count > 1 && ` · ${finding.count}-mal`}</p>
+                <p className="text-xs uppercase tracking-[0.15em] text-brand-secondary">{SEVERITY_LABELS[finding.severity]}{finding.count > 1 && ` · ${finding.count} Fälle`}</p>
                 <p className="mt-1.5 text-lg font-semibold">{finding.title}</p>
                 <p className="mt-1 max-w-3xl leading-relaxed text-brand-light/75">{finding.why}</p>
               </li>
@@ -187,7 +205,7 @@ function Result({ summary, headingRef }: { summary: CheckSummary; headingRef: Re
           </ul>
         </>
       ) : (
-        <p className="mt-12 text-lg">Auf den geprüften Seiten gibt es keine technischen Auffälligkeiten.</p>
+        <p className="mt-12 text-lg">Bei den gemessenen Punkten ist uns nichts aufgefallen.</p>
       )}
     </div>
   )
@@ -262,7 +280,7 @@ function ReportForm({ token, moreFindings, hasFindings }: { token: string; moreF
       <h3 className="font-display font-semibold text-2xl">Ausführlichen Bericht als PDF anfordern</h3>
       <p className="mt-3 max-w-2xl leading-relaxed text-brand-light/75">
         {moreFindings > 0 && `Der Bericht enthält ${moreFindings === 1 ? 'einen weiteren Punkt' : `${moreFindings} weitere Punkte`}. `}
-        {hasFindings ? 'Sie sehen darin, auf welchen Seiten die Auffälligkeiten liegen.' : 'Der Bericht fasst alle Ergebnisse zum Weitergeben zusammen.'}
+        {hasFindings ? 'Sie sehen darin zu jedem Punkt die betroffenen Seiten, die Lösung und den ungefähren Aufwand.' : 'Der Bericht fasst alle Ergebnisse zum Weitergeben zusammen.'}
       </p>
       <Honeypot id="report-fax" value={honeypot} onChange={setHoneypot} />
       <div className="mt-6 grid gap-5 sm:grid-cols-2">

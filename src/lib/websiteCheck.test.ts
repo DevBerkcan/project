@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PDFDocument } from 'pdf-lib'
-import { looksLikeWebsite, ratingLabel, type WebsiteCheckReport } from './websiteCheck'
+import { areaLabel, coverageNote, isComplete, looksLikeWebsite, overallLabel, pagesLabel, ratingLabel, type WebsiteCheckReport } from './websiteCheck'
 
 const sendMail = vi.fn()
 vi.mock('nodemailer', () => ({ default: { createTransport: () => ({ sendMail }) } }))
@@ -48,7 +48,22 @@ describe('website check helpers', () => {
   })
 
   it('names the rating, also without a value', () => {
-    expect([95, 89, 49, null, undefined].map(ratingLabel)).toEqual(['Gut', 'Ausbaufähig', 'Handlungsbedarf', 'Nicht messbar', 'Nicht messbar'])
+    expect([90, 89, 75, 74, 60, 59, 40, 39, null, undefined].map(ratingLabel)).toEqual(['Hervorragend', 'Gut', 'Gut', 'Optimierungsbedarf', 'Optimierungsbedarf', 'Deutlicher Handlungsbedarf', 'Deutlicher Handlungsbedarf', 'Kritisch', 'Nicht messbar', 'Nicht messbar'])
+  })
+
+  it('gives no overall rating when too much is unmeasured, also for results from before the new scoring', () => {
+    const areas = report.result.areas
+    expect(overallLabel({ areas, score: 98, coverage: 66 })).toBe('vorläufiges Teilergebnis')
+    expect(coverageNote({ areas, coverage: 66 })).toContain('Mobile Ladezeit')
+    expect(overallLabel({ areas, score: 98, coverage: 85 })).toBe('Hervorragend')
+    expect(areaLabel({ ...areas[0], score: 100, coverage: 72 })).toBe('Teilergebnis')
+    expect(areaLabel({ ...areas[0], score: 100, coverage: 92 })).toBe('Hervorragend')
+    expect(isComplete({ areas })).toBe(false)
+    expect(isComplete({ areas: areas.filter((area) => typeof area.score === 'number') })).toBe(true)
+  })
+
+  it('says how many of the known pages were checked', () => {
+    expect([{ pages: 25, knownPages: 63 }, { pages: 4, knownPages: 4 }, { pages: 1 }].map(pagesLabel)).toEqual(['25 von 63 Seiten geprüft', '4 Seiten geprüft', 'Eine Seite geprüft'])
   })
 })
 
@@ -57,6 +72,23 @@ describe('website check PDF', () => {
     const pdf = await PDFDocument.load(await buildReportPdf(report))
     expect(pdf.getPageCount()).toBeGreaterThanOrEqual(1)
     expect(pdf.getTitle()).toBe('Website-Check www.muster.de')
+  })
+
+  it('accepts the full result with coverage, solutions and unchecked points', async () => {
+    const { result } = report
+    const full: WebsiteCheckReport = {
+      host: report.host,
+      result: {
+        ...result,
+        coverage: 66,
+        knownPages: 63,
+        areas: result.areas.map((area) => ({ ...area, weight: 20, coverage: 80 })),
+        findings: Array.from({ length: 14 }, (_, i) => ({ ...result.findings[0], title: `Punkt ${i}`, count: 9, solution: 'Link korrigieren.', effort: 'gering' })),
+        passed: [{ area: 'seo', title: 'Vollständige Sitemap' }],
+        unchecked: [{ area: 'geo', title: 'Nennungen in ChatGPT', reason: 'Nicht messbar.' }],
+      },
+    }
+    expect((await PDFDocument.load(await buildReportPdf(full))).getPageCount()).toBeGreaterThan(2)
   })
 })
 

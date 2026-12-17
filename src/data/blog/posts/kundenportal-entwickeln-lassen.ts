@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'kundenportal-entwickeln-lassen',
   title: 'Kundenportal entwickeln lassen: Was es braucht und wann es sich lohnt',
-  seoTitle: 'Kundenportal entwickeln lassen: Was es braucht',
+  seoTitle: 'Kundenportal entwickeln lassen: Leitfaden',
   category: 'Softwareentwicklung',
   excerpt:
     'Ein Kundenportal gibt Kunden und Partnern einen eigenen Zugang zu ihren Daten, Bestellungen oder Dokumenten. Welche Funktionen typisch sind, worauf es bei Rollen und Sicherheit ankommt und wie ein Portalprojekt beginnt.',

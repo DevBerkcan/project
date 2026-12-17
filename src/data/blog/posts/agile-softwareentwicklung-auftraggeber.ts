@@ -19,6 +19,10 @@ const post: BlogPost = {
     },
     { type: 'heading', text: 'Was heißt „agil“ in einem Kundenprojekt konkret?' },
     {
+      type: 'paragraph',
+      text: 'Konkret heißt agil: Sie bekommen alle ein bis drei Wochen einen Zwischenstand zum Ausprobieren und bestimmen mit, was als Nächstes umgesetzt wird. Dafür sorgen vier Bausteine:',
+    },
+    {
       type: 'list',
       items: [
         'Etappen: Die Arbeit wird in kurze Abschnitte von meist ein bis drei Wochen geteilt, oft Sprints genannt.',

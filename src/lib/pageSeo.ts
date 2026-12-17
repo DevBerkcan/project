@@ -81,11 +81,11 @@ export function clampDescription(text: string, max = 155): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s—–-]+$/, '')}…`
 }
 
-/** Appends the brand to the first candidate that stays within 70 characters; candidates go from long to short. */
+/** Appends the brand to the first candidate that stays within 65 characters; candidates go from long to short. */
 function withBrand(...candidates: string[]): string {
   for (const candidate of candidates) {
     const branded = `${candidate} | ${siteConfig.name}`
-    if (branded.length <= 70) return branded
+    if (branded.length <= 65) return branded
   }
   return candidates[candidates.length - 1]
 }
@@ -122,6 +122,7 @@ function organizationNode(): JsonLdNode {
       addressRegion: siteConfig.location.region,
       addressCountry: siteConfig.location.country,
     },
+    hasMap: siteConfig.googleBusinessProfile,
     areaServed: siteConfig.areaServed.map((name) => ({ '@type': name === 'Deutschland' ? 'Country' : 'Place', name })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -454,7 +455,7 @@ export function getPageMeta(pathname: string): PageMeta {
 
   if (path === routes.services) {
     return {
-      title: 'Leistungen: Software, Webdesign & KI in NRW | Gentle Group Studios',
+      title: 'Leistungen: Software, Websites & KI in NRW | Gentle Group Studios',
       description:
         'Softwareentwicklung, Web-Apps & SaaS, Webdesign, KI-Automatisierung, CRM- und Buchungssysteme, Power Platform, Cloud-Betrieb und Apps.',
       jsonLd: [

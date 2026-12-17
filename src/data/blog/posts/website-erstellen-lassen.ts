@@ -20,7 +20,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'Baukasten oder Agentur: Was passt zu Ihrem Unternehmen?' },
     {
       type: 'paragraph',
-      text: 'Website-Baukästen sind günstig und schnell eingerichtet. Für eine einfache Visitenkarte im Netz können sie genügen. Eine Agentur lohnt sich, wenn die Website Anfragen bringen soll, in der Suche gefunden werden muss, Funktionen wie Terminbuchung oder Preisrechner braucht oder eine Marke hochwertig darstellen soll. Dann zählen Struktur, Ladezeit und technische Qualität mehr als die Optik einer Vorlage.',
+      text: 'Für eine einfache Visitenkarte genügt ein Baukasten, für eine Website, die Anfragen bringen soll, lohnt sich eine Agentur. Website-Baukästen sind günstig und schnell eingerichtet. Für eine einfache Visitenkarte im Netz können sie genügen. Eine Agentur lohnt sich, wenn die Website Anfragen bringen soll, in der Suche gefunden werden muss, Funktionen wie Terminbuchung oder Preisrechner braucht oder eine Marke hochwertig darstellen soll. Dann zählen Struktur, Ladezeit und technische Qualität mehr als die Optik einer Vorlage.',
     },
     { type: 'heading', text: 'Wie läuft es ab, wenn man eine Website erstellen lässt?' },
     {
@@ -56,6 +56,10 @@ const post: BlogPost = {
       text: 'Seit Juni 2025 gilt in Deutschland das Barrierefreiheitsstärkungsgesetz für bestimmte digitale Angebote an Verbraucher, etwa Online-Shops und Buchungsstrecken. Ob es Ihre Website betrifft, sollte im Einzelfall geprüft werden. Warum Barrierefreiheit unabhängig davon sinnvoll ist, erklärt unser Artikel [Barrierefreiheit im Web](/blog/barrierefreiheit-im-web-warum-frueh-mitdenken).',
     },
     { type: 'heading', text: 'Woran erkennen Sie eine gute Unternehmenswebsite?' },
+    {
+      type: 'paragraph',
+      text: 'Eine gute Unternehmenswebsite ist schnell verständlich, beantwortet Kundenfragen und führt zur Anfrage. Im Einzelnen:',
+    },
     {
       type: 'list',
       items: [

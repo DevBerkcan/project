@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'lokales-seo-in-der-region-gefunden-werden',
   title: 'Lokales SEO: So wird Ihr Unternehmen in Ihrer Stadt und Region gefunden',
-  seoTitle: 'Lokales SEO: In Ihrer Region gefunden werden',
+  seoTitle: 'Lokales SEO: In der Region gefunden werden',
   category: 'SEO',
   excerpt:
     'Wer „Webdesign Wuppertal“ oder „Steuerberater in der Nähe“ sucht, will einen Anbieter aus der Region. Welche Maßnahmen dafür sorgen, dass Ihr Unternehmen bei solchen Suchen erscheint, und welche Abkürzungen mehr schaden als nützen.',
@@ -19,7 +19,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'Wie funktioniert die lokale Suche?' },
     {
       type: 'paragraph',
-      text: 'Bei Suchanfragen mit Ortsbezug zeigt Google zwei Arten von Ergebnissen: oben häufig eine Karte mit Unternehmenseinträgen aus Google Maps und darunter die normalen Suchergebnisse. Für die Karte zählen laut Google vor allem Relevanz, Entfernung und Bekanntheit eines Unternehmens. Für die normalen Ergebnisse zählen die Inhalte und die Qualität Ihrer Website. Lokales SEO arbeitet an beiden Stellen.',
+      text: 'Die lokale Suche zeigt Unternehmen in der Nähe – in der Karte und in den normalen Ergebnissen. Bei Suchanfragen mit Ortsbezug zeigt Google zwei Arten von Ergebnissen: oben häufig eine Karte mit Unternehmenseinträgen aus Google Maps und darunter die normalen Suchergebnisse. Für die Karte zählen laut Google vor allem Relevanz, Entfernung und Bekanntheit eines Unternehmens. Für die normalen Ergebnisse zählen die Inhalte und die Qualität Ihrer Website. Lokales SEO arbeitet an beiden Stellen.',
     },
     { type: 'heading', text: '1. Das Google-Unternehmensprofil vollständig pflegen' },
     {

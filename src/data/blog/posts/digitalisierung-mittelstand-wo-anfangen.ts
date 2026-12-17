@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'digitalisierung-mittelstand-wo-anfangen',
   title: 'Digitalisierung im Mittelstand: Wo anfangen? Ein Leitfaden in fünf Schritten',
-  seoTitle: 'Digitalisierung im Mittelstand: Wo anfangen?',
+  seoTitle: 'Digitalisierung Mittelstand: Wo anfangen?',
   category: 'Softwareentwicklung',
   excerpt:
     'Viele mittelständische Unternehmen wissen, dass sie digitaler werden müssen, aber nicht, wo sie anfangen sollen. Ein praktischer Leitfaden: vom ersten Überblick über die Auswahl des richtigen Ablaufs bis zur Umsetzung in Etappen.',

@@ -56,7 +56,7 @@ describe('SEO contract', () => {
   it('gives every indexable page a unique title and description within SERP limits', () => {
     const metas = getIndexableRoutes().map((route) => ({ ...getPageMeta(route), route }))
     const problems = metas.flatMap((meta) => [
-      ...(meta.title.length > 70 ? [`${meta.route}: title has ${meta.title.length} chars`] : []),
+      ...(meta.title.length > 65 ? [`${meta.route}: title has ${meta.title.length} chars`] : []),
       // Article headlines may drop the suffix: Google shows the site name separately.
       ...(!meta.title.includes('Gentle Group Studios') && !meta.route.startsWith('/blog/') ? [`${meta.route}: title lacks brand (${meta.title})`] : []),
       ...(meta.description.length < 50 || meta.description.length > 155

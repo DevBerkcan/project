@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'ki-agent-oder-chatbot',
   title: 'KI-Agent oder Chatbot? Der Unterschied und wann Unternehmen welchen brauchen',
-  seoTitle: 'KI-Agent oder Chatbot? Der Unterschied erklärt',
+  seoTitle: 'KI-Agent oder Chatbot? Der Unterschied',
   category: 'KI',
   excerpt:
     'Ein Chatbot beantwortet Fragen, ein KI-Agent erledigt Aufgaben über mehrere Schritte und Systeme hinweg. Was beide unterscheidet, wo sie sinnvoll sind und welche Grenzen Sie von Anfang an festlegen sollten.',

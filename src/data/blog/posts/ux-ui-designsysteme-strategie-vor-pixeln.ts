@@ -3,6 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'ux-ui-designsysteme-strategie-vor-pixeln',
   title: 'UX/UI und Designsysteme: Strategie vor Pixeln',
+  seoTitle: 'UX/UI und Designsysteme: Strategie zuerst',
   category: 'Webdesign',
   excerpt:
     'Ein gutes Design entsteht nicht am Bildschirm allein. Strategie, UX/UI, Designsystem und Entwicklung greifen ineinander — in dieser Reihenfolge.',

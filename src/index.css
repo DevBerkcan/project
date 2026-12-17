@@ -60,6 +60,13 @@
   --color-brand-secondary-dark: #6834bb;
   --color-brand-dark: #010a30;
   --color-brand-light: #f0eff4;
+  /* RGB channels of the brand colours, so Tailwind can apply opacity modifiers like `text-brand-light/60`.
+     Keep them in sync with the hex values above. */
+  --color-brand-primary-rgb: 1 255 169;
+  --color-brand-secondary-rgb: 169 122 255;
+  --color-brand-secondary-dark-rgb: 104 52 187;
+  --color-brand-dark-rgb: 1 10 48;
+  --color-brand-light-rgb: 240 239 244;
   --color-background: var(--color-brand-dark);
   --color-foreground: var(--color-brand-light);
   --color-surface: #07143d;

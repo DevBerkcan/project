@@ -18,7 +18,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'failed'
 
 const STEPS = ['Projektart', 'Anforderungen', 'Rahmenbedingungen', 'Kontakt', 'Zusammenfassung'] as const
 
-const inputClass = 'mt-1.5 w-full rounded-xl border border-brand-light/20 bg-transparent px-4 py-2.5 text-brand-light placeholder:text-brand-light/40 focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-2'
+const inputClass = 'mt-1.5 w-full rounded-xl border border-brand-light/50 bg-transparent px-4 py-2.5 text-brand-light placeholder:text-brand-light/60 focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-2'
 const labelClass = 'text-xs uppercase tracking-[0.15em] text-brand-light/60'
 
 export default function ProjectStartPage() {
@@ -123,7 +123,7 @@ export default function ProjectStartPage() {
                           key={type}
                           type="button"
                           onClick={() => update('projectType')(type)}
-                          className={`rounded-full border px-4 py-2.5 text-sm transition-colors ${form.projectType === type ? 'border-brand-primary bg-brand-primary text-brand-dark' : 'border-brand-light/20 text-brand-light hover:border-brand-primary'}`}
+                          className={`rounded-full border px-4 py-2.5 text-sm transition-colors ${form.projectType === type ? 'border-brand-primary bg-brand-primary text-brand-dark' : 'border-brand-light/40 text-brand-light hover:border-brand-primary'}`}
                         >
                           {type}
                         </button>
@@ -278,7 +278,7 @@ export default function ProjectStartPage() {
               <div className="mt-6 flex items-center justify-between">
                 <button type="button" onClick={goBack} disabled={step === 0 || status === 'sending'} className="text-sm uppercase tracking-[0.14em] text-brand-light/60 hover:text-brand-primary disabled:opacity-30 disabled:pointer-events-none">← Zurück</button>
                 {step < STEPS.length - 1 && (
-                  <button type="button" onClick={goNext} className="inline-flex rounded-full border border-brand-light/20 px-5 py-2.5 text-sm uppercase tracking-[0.14em] hover:border-brand-primary hover:text-brand-primary">Weiter →</button>
+                  <button type="button" onClick={goNext} className="inline-flex rounded-full border border-brand-light/40 px-5 py-2.5 text-sm uppercase tracking-[0.14em] hover:border-brand-primary hover:text-brand-primary">Weiter →</button>
                 )}
               </div>
             )}

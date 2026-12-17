@@ -5,12 +5,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Channel variables with <alpha-value>: plain var() colours get no opacity variants (`/60`).
         brand: {
-          primary: "var(--color-brand-primary)",
-          secondary: "var(--color-brand-secondary)",
-          "secondary-dark": "var(--color-brand-secondary-dark)",
-          dark: "var(--color-brand-dark)",
-          light: "var(--color-brand-light)",
+          primary: "rgb(var(--color-brand-primary-rgb) / <alpha-value>)",
+          secondary: "rgb(var(--color-brand-secondary-rgb) / <alpha-value>)",
+          "secondary-dark": "rgb(var(--color-brand-secondary-dark-rgb) / <alpha-value>)",
+          dark: "rgb(var(--color-brand-dark-rgb) / <alpha-value>)",
+          light: "rgb(var(--color-brand-light-rgb) / <alpha-value>)",
         },
         background: "var(--color-background)",
         foreground: "var(--color-foreground)",

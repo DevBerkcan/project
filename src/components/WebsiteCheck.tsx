@@ -11,7 +11,7 @@ const POLL_MS = 2_500
 const MAX_WAIT_MS = 6.5 * 60_000
 const UNAVAILABLE = 'Der Website-Check ist gerade nicht erreichbar. Bitte versuchen Sie es später noch einmal.'
 
-const inputClass = 'mt-1.5 w-full rounded-xl border border-brand-light/30 bg-transparent px-4 py-3 text-brand-light placeholder:text-brand-light/50 focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-2'
+const inputClass = 'mt-1.5 w-full rounded-xl border border-brand-light/50 bg-transparent px-4 py-3 text-brand-light placeholder:text-brand-light/60 focus-visible:outline-2 focus-visible:outline-brand-primary focus-visible:outline-offset-2'
 const labelClass = 'text-xs uppercase tracking-[0.15em] text-brand-light/70'
 const buttonClass = 'inline-flex justify-center rounded-full bg-brand-primary px-7 py-4 text-sm uppercase tracking-[0.14em] text-brand-dark transition-colors hover:bg-brand-secondary disabled:opacity-60 disabled:cursor-wait'
 

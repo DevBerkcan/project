@@ -32,10 +32,9 @@ function backdropTone(header: HTMLElement): Tone {
   return 'dark'
 }
 
-// Opacity via `opacity-*`: Tailwind generates no `/60` variants for the CSS-variable brand colours.
 const headerTones = {
-  dark: { text: 'text-brand-light opacity-70', line: 'bg-brand-light' },
-  light: { text: 'text-brand-dark opacity-80', line: 'bg-brand-dark' },
+  dark: { text: 'text-brand-light/70', line: 'bg-brand-light' },
+  light: { text: 'text-brand-dark/80', line: 'bg-brand-dark' },
 } as const
 
 export default function Nav() {
@@ -131,7 +130,7 @@ export default function Nav() {
             />
           </a>
           <div className="flex items-center gap-8">
-            <span className={`hidden md:block text-[11px] tracking-[0.25em] uppercase transition-[color,opacity] duration-200 ${style.text}`}>Software — Design — Betrieb</span>
+            <span className={`hidden md:block text-[11px] tracking-[0.25em] uppercase transition-colors duration-200 ${style.text}`}>Software — Design — Betrieb</span>
             <button
               data-cursor
               onClick={() => setOpen(!open)}

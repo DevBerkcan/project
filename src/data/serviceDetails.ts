@@ -113,7 +113,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   },
 
   web: {
-    seoTitle: 'Webdesign Wuppertal: Website erstellen lassen | Gentle Group Studios',
+    seoTitle: 'Webdesign Wuppertal & Website-Erstellung | Gentle Group Studios',
     metaDescription:
       'Webdesign aus Wuppertal: Website erstellen lassen mit Strategie, UX/UI-Design und Entwicklung – schnell, barrierearm und gut auffindbar. Für NRW.',
     eyebrow: 'Leistung 02 — Websites',
@@ -155,7 +155,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         heading: 'Neue Website oder Relaunch?',
         paragraphs: [
-          'Wenn Sie bereits eine Website haben, muss nicht immer alles neu entstehen. Manchmal reicht es, Inhalte und Struktur gezielt zu überarbeiten. Woran Sie erkennen, dass sich ein kompletter Neustart lohnt, und wie Ihre Rankings dabei erhalten bleiben, beschreibt unser Artikel [Website-Relaunch: Wann er sich lohnt](/blog/website-relaunch-wann-er-sich-lohnt).',
+          'Das hängt vom Zustand Ihrer jetzigen Website ab: Oft reicht ein gezielter Relaunch statt eines Neubaus. Wenn Sie bereits eine Website haben, muss nicht immer alles neu entstehen. Manchmal reicht es, Inhalte und Struktur gezielt zu überarbeiten. Woran Sie erkennen, dass sich ein kompletter Neustart lohnt, und wie Ihre Rankings dabei erhalten bleiben, beschreibt unser Artikel [Website-Relaunch: Wann er sich lohnt](/blog/website-relaunch-wann-er-sich-lohnt).',
         ],
       },
       {

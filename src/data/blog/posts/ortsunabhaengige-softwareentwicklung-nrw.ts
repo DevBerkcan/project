@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'ortsunabhaengige-softwareentwicklung-nrw',
   title: 'Ortsunabhängige Softwareentwicklung aus Wuppertal für Unternehmen in NRW',
-  seoTitle: 'Ortsunabhängige Softwareentwicklung für NRW',
+  seoTitle: 'Ortsunabhängige Softwareentwicklung NRW',
   category: 'GEO',
   excerpt:
     'Nicht jedes Digitalprojekt braucht eine Agentur mit Büro vor Ort. Wie ortsunabhängige Zusammenarbeit in der Praxis funktioniert — und wo sie an Grenzen stößt.',

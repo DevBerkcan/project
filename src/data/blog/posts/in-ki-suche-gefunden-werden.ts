@@ -19,7 +19,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'Was bedeuten GEO und AEO?' },
     {
       type: 'paragraph',
-      text: 'Generative Engine Optimization (GEO) bezeichnet Maßnahmen, mit denen Inhalte von KI-gestützten Suchsystemen wie ChatGPT, Perplexity, Gemini, Claude, Copilot oder den Google AI Overviews gefunden, verstanden und zitiert werden. Answer Engine Optimization (AEO) meint fast dasselbe mit Fokus auf direkte Antworten: Inhalte so aufzubereiten, dass sie eine konkrete Frage vollständig beantworten. Beide bauen auf klassischem SEO auf, ersetzen es aber nicht.',
+      text: 'GEO und AEO sorgen dafür, dass KI-Suchen Ihre Inhalte finden und als Antwort zitieren. Generative Engine Optimization (GEO) bezeichnet Maßnahmen, mit denen Inhalte von KI-gestützten Suchsystemen wie ChatGPT, Perplexity, Gemini, Claude, Copilot oder den Google AI Overviews gefunden, verstanden und zitiert werden. Answer Engine Optimization (AEO) meint fast dasselbe mit Fokus auf direkte Antworten: Inhalte so aufzubereiten, dass sie eine konkrete Frage vollständig beantworten. Beide bauen auf klassischem SEO auf, ersetzen es aber nicht.',
     },
     { type: 'heading', text: 'Wie wählen KI-Assistenten Unternehmen aus?' },
     {
@@ -47,7 +47,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'Braucht man eine llms.txt?' },
     {
       type: 'paragraph',
-      text: 'Die llms.txt ist ein vorgeschlagener Standard: eine Textdatei, die einer KI eine kompakte Übersicht über Ihre Website gibt. Ob und wie stark die großen Anbieter sie auswerten, ist derzeit nicht verlässlich belegt. Der Aufwand ist allerdings gering, und sie schadet nicht. Wir haben sie für gentlegroup.de umgesetzt; wie, beschreibt unser Praxisartikel [Generative Engine Optimization in der Praxis](/blog/generative-engine-optimization-gentlegroup).',
+      text: 'Nicht zwingend, aber sie kostet wenig und schadet nicht. Die llms.txt ist ein vorgeschlagener Standard: eine Textdatei, die einer KI eine kompakte Übersicht über Ihre Website gibt. Ob und wie stark die großen Anbieter sie auswerten, ist derzeit nicht verlässlich belegt. Der Aufwand ist allerdings gering, und sie schadet nicht. Wir haben sie für gentlegroup.de umgesetzt; wie, beschreibt unser Praxisartikel [Generative Engine Optimization in der Praxis](/blog/generative-engine-optimization-gentlegroup).',
     },
     { type: 'heading', text: 'Was nicht funktioniert' },
     {

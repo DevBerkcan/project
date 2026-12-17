@@ -17,6 +17,8 @@ export const siteConfig = {
     'https://maps.google.com/?cid=896538338114558197',
     'https://clutch.co/profile/gentle-group-studios',
   ] as string[],
+  // Verified Google Business Profile (2026-12-16); used as hasMap in the LocalBusiness data.
+  googleBusinessProfile: 'https://maps.google.com/?cid=896538338114558197',
   instagram: 'https://www.instagram.com/gentlegroupstudios/',
   linkedin: 'https://www.linkedin.com/company/gentlegroupstudios/',
   defaultImage: 'https://www.gentlegroup.de/og-default.png',

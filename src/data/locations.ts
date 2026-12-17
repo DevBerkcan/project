@@ -421,7 +421,7 @@ export const locations: LocationPage[] = [
     slug: 'ruhrgebiet',
     name: 'Ruhrgebiet',
     kind: 'Region',
-    seoTitle: 'Softwareagentur Ruhrgebiet: Individualsoftware | Gentle Group Studios',
+    seoTitle: 'Softwareagentur Ruhrgebiet: Software & Web | Gentle Group Studios',
     metaDescription:
       'Individualsoftware, Web-Apps und KI-Automatisierung für Unternehmen im Ruhrgebiet, agil und in Etappen entwickelt von Gentle Group Studios.',
     h1: 'Individualsoftware für Unternehmen im Ruhrgebiet',

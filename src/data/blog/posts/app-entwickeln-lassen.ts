@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 const post: BlogPost = {
   slug: 'app-entwickeln-lassen',
   title: 'App entwickeln lassen: Ablauf, Kostenfaktoren und die richtige Technologie',
-  seoTitle: 'App entwickeln lassen: Ablauf & Kostenfaktoren',
+  seoTitle: 'App entwickeln lassen: Ablauf & Kosten',
   category: 'Web-Apps',
   excerpt:
     'Eine eigene App für Kunden oder Mitarbeitende klingt verlockend. Bevor Sie eine App entwickeln lassen, sollten drei Fragen geklärt sein: Braucht es wirklich eine App, für welche Plattformen, und was kostet sie nach dem Launch?',
@@ -20,7 +20,7 @@ const post: BlogPost = {
     { type: 'heading', text: 'Braucht Ihr Vorhaben wirklich eine App?' },
     {
       type: 'paragraph',
-      text: 'Eine App muss installiert werden. Das ist eine Hürde für Kunden, die Ihr Angebot nur gelegentlich nutzen. Eine Web-App funktioniert dagegen sofort im Browser, auf jedem Gerät und ohne Store. Eine native oder plattformübergreifende App spielt ihre Stärken aus, wenn sie täglich genutzt wird, unterwegs ohne Netz funktionieren muss oder tief auf Gerätefunktionen zugreift. Eine ausführliche Entscheidungshilfe bietet der Artikel [Web-App oder native App?](/blog/web-app-oder-native-app)',
+      text: 'Nicht immer – für viele Vorhaben reicht eine Web-App. Eine App muss installiert werden. Das ist eine Hürde für Kunden, die Ihr Angebot nur gelegentlich nutzen. Eine Web-App funktioniert dagegen sofort im Browser, auf jedem Gerät und ohne Store. Eine native oder plattformübergreifende App spielt ihre Stärken aus, wenn sie täglich genutzt wird, unterwegs ohne Netz funktionieren muss oder tief auf Gerätefunktionen zugreift. Eine ausführliche Entscheidungshilfe bietet der Artikel [Web-App oder native App?](/blog/web-app-oder-native-app)',
     },
     { type: 'heading', text: 'Nativ, plattformübergreifend oder Progressive Web App?' },
     {

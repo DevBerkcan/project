@@ -252,6 +252,8 @@ describe('SEO contract', () => {
     // Legal Cockpit exports still carry the former domain; the site uses the current address.
     expect(privacy).toContain(`E-Mail: ${siteConfig.email}`)
     expect(privacy).not.toContain('gentle-webdesign')
+    // Hosts GentleHub, which stores the website check and its leads.
+    expect(privacy).toContain('MonsterASP.NET s.r.o.<br />')
     // The site links WhatsApp and Google Calendar booking, so both need a section.
     expect(siteConfig.whatsapp).toMatch(/^https:\/\/wa\.me\//)
     expect(privacy).toContain('<h2>Kommunikation via WhatsApp</h2>')
